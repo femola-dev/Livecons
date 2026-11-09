@@ -43,8 +43,9 @@ export function normalizeSvg(
   // Clean attributes and replace colors with currentColor
   let cleaned = svgContent
     // Replace black or hex fills/strokes with currentColor
-    .replace(/fill=["'](?:black|#000(?:000)?|#1[0-9a-fA-F]{5})["']/gi, 'fill="currentColor"')
-    .replace(/stroke=["'](?:black|#000(?:000)?|#1[0-9a-fA-F]{5})["']/gi, 'stroke="currentColor"')
+    // (#1xxxxx and #2xxxxx cover near-black Figma greys such as #231F20)
+    .replace(/fill=["'](?:black|#000(?:000)?|#[12][0-9a-fA-F]{5})["']/gi, 'fill="currentColor"')
+    .replace(/stroke=["'](?:black|#000(?:000)?|#[12][0-9a-fA-F]{5})["']/gi, 'stroke="currentColor"')
     // Remove figma metadata, comments, or ids
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/id=["'][^"']*["']/gi, "");

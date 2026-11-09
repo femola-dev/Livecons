@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Arrow Up",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0.8,
+  "parts": [
+    {
+      "id": "arrow",
+      "label": "Arrow",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "up",
+        "distance": 3,
+        "overshoot": 0.3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "ring",
+      "label": "Ring",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.04,
+        "squash": 0
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.05
+    }
+  ],
+  "status": "custom",
+  "updatedAt": "2026-11-09T23:02:48.267740Z"
+}

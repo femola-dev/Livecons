@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "iconId": "livecons/Finance/Bar Chart Up With Border",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 7.5,
+        "y": 16
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.45
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 16
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.45
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.07
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 16.5,
+        "y": 16
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.45
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.14
+    }
+  ],
+  "status": "auto",
+  "source": "rule:bars",
+  "updatedAt": "2026-11-09T23:15:29.713Z"
+}

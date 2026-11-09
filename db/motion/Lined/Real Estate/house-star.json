@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "livecons/Real Estate/House + Star",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 13.25
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.25,
+        "squash": 0.15
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:stars",
+  "updatedAt": "2026-11-09T23:15:29.801Z"
+}

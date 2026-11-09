@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Search, Play, Pause, Filter, Sparkles, X, Layers } from "lucide-react";
 import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
 import { IconCard } from "@/components/gallery/IconCard";

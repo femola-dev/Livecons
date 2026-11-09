@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "iconId": "livecons/Food/Fork & Knife",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "wiggle",
+      "params": {
+        "amount": 7
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "fallback:Food",
+  "updatedAt": "2026-11-09T23:15:29.730Z"
+}

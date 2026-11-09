@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "iconId": "livecons/Travel/Sailboat",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "ring",
+      "params": {
+        "amount": 7,
+        "swings": 3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.6,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:boat",
+  "updatedAt": "2026-11-09T23:15:29.817Z"
+}

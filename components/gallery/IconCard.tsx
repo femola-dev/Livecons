@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Copy, Check, Sliders, AlertCircle } from "lucide-react";
 import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
 import { AnimatedIcon } from "../AnimatedIcon";

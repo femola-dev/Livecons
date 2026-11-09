@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
-import { Sparkles, Library, Layers, RefreshCw } from "lucide-react";
+import { Sparkles, Library, Layers, RefreshCw, Eye } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Livecons — Motion-Ready Icon Platform",
@@ -50,6 +50,13 @@ export default function RootLayout({
               >
                 <Layers className="h-4 w-4" />
                 Gallery
+              </Link>
+              <Link
+                href="/review"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors"
+              >
+                <Eye className="h-4 w-4" />
+                Review
               </Link>
               <Link
                 href="/ingest"

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Download",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Arrow",
+      "pathIds": [
+        "path-0",
+        "path-2",
+        "path-3",
+        "path-4",
+        "path-5",
+        "path-6"
+      ],
+      "origin": {
+        "x": 13.25,
+        "y": 10.25
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "down",
+        "distance": 3,
+        "overshoot": 0.3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:arrow",
+  "updatedAt": "2026-11-09T23:15:29.759Z"
+}

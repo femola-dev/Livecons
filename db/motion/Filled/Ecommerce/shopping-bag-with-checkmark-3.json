@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "livecons/Ecommerce/Shopping Bag With Checkmark 3",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 20.5,
+        "y": 14
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.16,
+        "squash": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:check",
+  "updatedAt": "2026-11-09T23:15:29.709Z"
+}

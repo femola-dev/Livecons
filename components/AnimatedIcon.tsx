@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { SemanticPath, VariantAnimation } from "@/lib/types";
 
 export interface AnimatedIconProps {

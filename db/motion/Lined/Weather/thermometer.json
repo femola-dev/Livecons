@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "iconId": "livecons/Weather/Thermometer",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "float",
+      "params": {
+        "distance": 1.75
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.8,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "fallback:Weather",
+  "updatedAt": "2026-11-09T23:15:29.824Z"
+}

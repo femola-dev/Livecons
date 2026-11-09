@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "iconId": "livecons/Music/Volume High 3",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 16,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 18.75,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.1
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 21.25,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.2
+    }
+  ],
+  "status": "auto",
+  "source": "rule:volume",
+  "updatedAt": "2026-11-09T23:15:29.794Z"
+}

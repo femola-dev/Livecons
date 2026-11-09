@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "iconId": "livecons/Food/Burger",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 8
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 13.5
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.06
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 5,
+        "y": 15.75
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.12
+    },
+    {
+      "id": "part-4",
+      "label": "Part 4",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 9.75,
+        "y": 15.75
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.18
+    },
+    {
+      "id": "part-5",
+      "label": "Part 5",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 14.5,
+        "y": 15.75
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.24
+    },
+    {
+      "id": "part-6",
+      "label": "Part 6",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 18.5,
+        "y": 15.75
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.3
+    },
+    {
+      "id": "part-7",
+      "label": "Part 7",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 17.75
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.3,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.36
+    }
+  ],
+  "status": "auto",
+  "source": "rule:lines",
+  "updatedAt": "2026-11-09T23:15:29.726Z"
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "iconId": "livecons/Ecommerce/Shopping Bag With Checkmark 3",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 10.25,
+        "y": 5.5
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.18,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 10.25,
+        "y": 14
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.26,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 14,
+        "y": 5.5
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.26,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.32
+    }
+  ],
+  "status": "auto",
+  "source": "rule:check",
+  "updatedAt": "2026-11-09T23:15:29.709Z"
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Heart",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0.8,
+  "parts": [
+    {
+      "id": "heart",
+      "label": "Heart",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 14
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.14,
+        "beats": 2
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.7,
+        "ease": [
+          0.4,
+          0,
+          0.6,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "custom",
+  "updatedAt": "2026-11-09T23:02:48.267740Z"
+}

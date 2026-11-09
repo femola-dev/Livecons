@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "iconId": "livecons/Music/Pause",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.14,
+        "squash": 0.1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:play",
+  "updatedAt": "2026-11-09T23:15:29.789Z"
+}

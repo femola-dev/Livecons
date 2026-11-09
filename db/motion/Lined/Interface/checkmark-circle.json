@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Checkmark (Circle)",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0.8,
+  "parts": [
+    {
+      "id": "tick-short",
+      "label": "Tick (short)",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.18,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "tick-long",
+      "label": "Tick (long)",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.26,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "ring",
+      "label": "Ring",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.06,
+        "squash": 0.04
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.4,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0.3
+    }
+  ],
+  "status": "custom",
+  "updatedAt": "2026-11-09T23:02:48.267740Z"
+}

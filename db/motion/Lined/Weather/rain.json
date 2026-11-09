@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "iconId": "livecons/Weather/Rain",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 4.25,
+        "y": 20.75
+      },
+      "recipe": "drop",
+      "params": {
+        "distance": 3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          1.4,
+          0.64,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 8.5,
+        "y": 20.75
+      },
+      "recipe": "drop",
+      "params": {
+        "distance": 3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          1.4,
+          0.64,
+          1
+        ]
+      },
+      "delay": 0.08
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12.5,
+        "y": 20.75
+      },
+      "recipe": "drop",
+      "params": {
+        "distance": 3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          1.4,
+          0.64,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "part-4",
+      "label": "Part 4",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 16.75,
+        "y": 20.75
+      },
+      "recipe": "drop",
+      "params": {
+        "distance": 3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          1.4,
+          0.64,
+          1
+        ]
+      },
+      "delay": 0.24
+    }
+  ],
+  "status": "auto",
+  "source": "rule:rain",
+  "updatedAt": "2026-11-09T23:15:29.822Z"
+}

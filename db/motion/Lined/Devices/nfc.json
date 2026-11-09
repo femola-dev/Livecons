@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "iconId": "livecons/Devices/NFC",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 7.5,
+        "y": 18.25
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 8.5,
+        "y": 15
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.08
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 6
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "part-4",
+      "label": "Part 4",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 9
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.24
+    },
+    {
+      "id": "part-5",
+      "label": "Part 5",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 3.25
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.32
+    },
+    {
+      "id": "part-6",
+      "label": "Part 6",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 15
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.4
+    }
+  ],
+  "status": "auto",
+  "source": "rule:wifi",
+  "updatedAt": "2026-11-09T23:15:29.690Z"
+}

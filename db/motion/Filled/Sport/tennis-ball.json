@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "iconId": "livecons/Sport/Tennis Ball",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 3.5,
+        "grow": 0
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.33,
+          0,
+          0.67,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:ball",
+  "updatedAt": "2026-11-09T23:15:29.810Z"
+}

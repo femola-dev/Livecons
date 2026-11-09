@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "livecons/Finance/Pie Chart 25-75",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 17.5,
+        "y": 6.5
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.15,
+        "squash": 0.08
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:bars",
+  "updatedAt": "2026-11-09T23:15:29.722Z"
+}

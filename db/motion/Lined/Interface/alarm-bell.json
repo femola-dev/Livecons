@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Alarm Bell",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0.8,
+  "parts": [
+    {
+      "id": "bell",
+      "label": "Bell",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 2.75
+      },
+      "recipe": "ring",
+      "params": {
+        "amount": 14,
+        "swings": 4
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.6,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "clapper",
+      "label": "Clapper",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 2.75
+      },
+      "recipe": "ring",
+      "params": {
+        "amount": 20,
+        "swings": 4
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.62,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.05
+    }
+  ],
+  "status": "custom",
+  "updatedAt": "2026-11-09T23:02:48.267740Z"
+}

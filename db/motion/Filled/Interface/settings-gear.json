@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Settings Gear",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0.8,
+  "parts": [
+    {
+      "id": "gear",
+      "label": "Gear",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "spin",
+      "params": {
+        "degrees": 180
+      },
+      "transition": {
+        "type": "spring",
+        "visualDuration": 0.7,
+        "bounce": 0.18
+      },
+      "delay": 0
+    },
+    {
+      "id": "hub",
+      "label": "Hub",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.25,
+        "squash": 0.2
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0.1
+    }
+  ],
+  "status": "custom",
+  "updatedAt": "2026-11-09T23:02:48.267740Z"
+}

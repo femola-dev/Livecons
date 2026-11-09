@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Loading",
+  "variant": "Lined",
+  "trigger": "loop",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "orbit",
+      "params": {
+        "degrees": 360
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1,
+        "ease": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:loading",
+  "updatedAt": "2026-11-09T23:15:29.768Z"
+}

@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "ingest": "tsx scripts/ingest.ts"
+    "ingest": "tsx scripts/ingest.ts",
+    "motion:generate": "tsx scripts/generate-motion.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "framer-motion": "^11.11.17",
+    "dialkit": "2.1.0",
     "lucide-react": "^0.460.0",
+    "motion": "14.6.0",
     "next": "^14.2.18",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

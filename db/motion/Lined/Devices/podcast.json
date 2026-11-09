@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "iconId": "livecons/Devices/Podcast",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 11
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 17.25
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.1
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 10
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.2
+    },
+    {
+      "id": "part-4",
+      "label": "Part 4",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 10
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.3
+    }
+  ],
+  "status": "auto",
+  "source": "rule:wifi",
+  "updatedAt": "2026-11-09T23:15:29.692Z"
+}

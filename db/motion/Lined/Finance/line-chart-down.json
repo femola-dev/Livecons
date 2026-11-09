@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "livecons/Finance/Line Chart Down",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.4,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:line-chart",
+  "updatedAt": "2026-11-09T23:15:29.720Z"
+}

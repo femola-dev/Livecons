@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Alarm Bell Snooze",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Bell",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 2
+      },
+      "recipe": "ring",
+      "params": {
+        "amount": 14,
+        "swings": 4
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.6,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Clapper",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 2
+      },
+      "recipe": "ring",
+      "params": {
+        "amount": 20,
+        "swings": 4
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.6,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.05
+    }
+  ],
+  "status": "auto",
+  "source": "rule:bell",
+  "updatedAt": "2026-11-09T23:15:29.747Z"
+}

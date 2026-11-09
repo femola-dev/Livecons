@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "livecons/Music/Volume - 2",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 19,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:volume",
+  "updatedAt": "2026-11-09T23:15:29.793Z"
+}

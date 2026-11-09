@@ -2,7 +2,7 @@
   "library": "livecons",
   "totalProcessed": 541,
   "successCount": 541,
-  "warningCount": 359,
+  "warningCount": 373,
   "errorCount": 0,
   "flaggedIcons": [
     {
@@ -1491,6 +1491,86 @@
       "reason": "Low confidence geometric path labeling"
     },
     {
+      "id": "livecons/Real Estate/Bed",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Church",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Church",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Door",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Hotel Building",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/House + Search",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/House Garage",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Rent Sign",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/School Building",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Smart Home",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Sofa",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Sold Sign",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Spade",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Toilet",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Washing Machine",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Washing Machine",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
       "id": "livecons/Sport/Baseball",
       "variant": "Lined",
       "reason": "Low confidence geometric path labeling"
@@ -1787,16 +1867,6 @@
     },
     {
       "id": "livecons/Interface/Layer",
-      "variant": "Filled",
-      "reason": "Low confidence geometric path labeling"
-    },
-    {
-      "id": "livecons/Real Estate/Church",
-      "variant": "Filled",
-      "reason": "Low confidence geometric path labeling"
-    },
-    {
-      "id": "livecons/Real Estate/Washing Machine",
       "variant": "Filled",
       "reason": "Low confidence geometric path labeling"
     }

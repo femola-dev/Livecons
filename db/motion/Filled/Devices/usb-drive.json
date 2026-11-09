@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "livecons/Devices/USB Drive",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "right",
+        "distance": 1.5,
+        "overshoot": 0.25
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:battery",
+  "updatedAt": "2026-11-09T23:15:29.699Z"
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "iconId": "livecons/Devices/Server Connect",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-4",
+        "path-5",
+        "path-6",
+        "path-7",
+        "path-8",
+        "path-9"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12.75
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.2,
+        "squash": 0.08
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.45,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:layers",
+  "updatedAt": "2026-11-09T23:15:29.696Z"
+}

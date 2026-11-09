@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "iconId": "livecons/Weather/Crescent Moon",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 13.25,
+        "y": 11
+      },
+      "recipe": "tilt",
+      "params": {
+        "amount": -14
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "rule:moon",
+  "updatedAt": "2026-11-09T23:15:29.821Z"
+}

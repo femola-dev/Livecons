@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "iconId": "livecons/Interface/Arrow Up",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0.8,
+  "parts": [
+    {
+      "id": "badge",
+      "label": "Badge",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 2.5,
+        "grow": 0.05
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "custom",
+  "updatedAt": "2026-11-09T23:02:48.267740Z"
+}
