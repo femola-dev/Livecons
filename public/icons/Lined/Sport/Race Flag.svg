@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path id="path-0" d="M2.75 2.75V21.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-1" d="M2.75 2.75H7.37V6.86H2.75V2.75Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-2" d="M2.75 6.86H7.37V10.97H2.75V6.86Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-3" d="M2.75 10.97H7.37V15.08H2.75V10.97Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-4" d="M7.38 6.86H12V10.97H7.38V6.86Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-5" d="M7.38 2.75H12V6.86H7.38V2.75Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-6" d="M7.38 10.97H12V15.08H7.38V10.97Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-7" d="M12 4.81H16.62V8.92H12V4.81Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-8" d="M12 13.03H16.62V17.14H12V13.03Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-9" d="M12 8.92H16.62V13.03H12V8.92Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-10" d="M16.62 4.81V8.92H21.24V6.24C21.24 5.45 20.6 4.81 19.81 4.81H16.62Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-11" d="M16.62 17.14H19.89C20.64 17.14 21.25 16.53 21.25 15.78V13.02H16.63V17.14H16.62Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="path-12" d="M16.62 8.92H21.24V13.03H16.62V8.92Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

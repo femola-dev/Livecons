@@ -1,0 +1,1805 @@
+{
+  "library": "livecons",
+  "totalProcessed": 541,
+  "successCount": 541,
+  "warningCount": 359,
+  "errorCount": 0,
+  "flaggedIcons": [
+    {
+      "id": "livecons/Brand/Amex",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Angular",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/App Store",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Atom",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Behance",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Behance",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Codepen",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Codepen",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Discord",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Dribbble",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Dribbble",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Dropbox",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Dropbox",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Figma",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Figma",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Firebase",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Flickr",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Framer",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Gitlab",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Google Analytics",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Google Analytics",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/IGTV",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Instagram Reels",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Instagram Shop",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Instagram",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Linkedin",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Mastercard",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Mastercard",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Medium",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Notion",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Pinterest",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Play Store",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Play Store",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/React",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Sketch",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Vkontakte",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Brand/Vkontakte",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/AirPods",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Apple Watch",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Camera",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Chat Bubbles",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Clipboard",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Cloud Off",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Cloud Server",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Envelope Closed",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Envelope Closed",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Envelope Open",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Envelope Open",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Folder Connect",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Hard Drive",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Headphones",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Headset",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Inbox",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Kindle",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Microchip",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Microphone",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/NFC",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Podcast",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Podcast",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Power Socket",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Quill",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Quill",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/RSS Feed",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Radio",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/SD Card Alternate",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/SD Card",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Scanner",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Connect",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Download",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Download",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Lock",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Upload",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Upload",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Smartwatch Round",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Speaker",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Speaker",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Storage Drive",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/TV",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/USB Drive",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/USB Port",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Webcam",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Wi-Fi Alert",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Wi-Fi Check",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Wi-Fi Issues",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Wi-Fi",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/iMac",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/%",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Barcode",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Barcode",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Close Sign",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Delivery Truck",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Delivery Truck",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Discount Bubble",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Discount Coupon",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Free Badge",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Free Badge",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Hoodie",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/New Badge",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/New Badge",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Open Sign",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Open Sign",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Parcel 1",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Parcel 1",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Parcel 2",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Parcel 2",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Parcel 3",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Present",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Receipt",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shoe",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shop",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shop",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping Bag With Checkmark 1",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping Bag With Checkmark 2",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping Bag With Checkmark 3",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping Bag With Heart",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping Basket",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping Cart",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Ecommerce/Shopping List",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/ATM",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Arrow Down (-135°)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Arrow Up (+40°)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bank Vault",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bank",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bar Chart Down",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bar Chart Down",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bar Chart Up",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bar Chart Up",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Binance Coin",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Bitcoin",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Buy",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Buy",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Calculator",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Candlesticks Chart Avarage",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Candlesticks Chart Avarage",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Candlesticks Chart Down",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Candlesticks Chart Down",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Candlesticks Chart Up",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Candlesticks Chart Up",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Cash",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Code Scanner",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Code Scanner",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Deposit",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Diamond Hands",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Diamond",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Diamond",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Dollar",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Ethereum",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Euro",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Gold Bars",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Gold Bars",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Line Chart Down With Border",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Line Chart Down",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Line Chart Down",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Line Chart Up With Border",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Line Chart Up",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Line Chart Up",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Litecoin",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Mobile Pay",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Mobile Pay",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Polkadot",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Pound",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Rupee",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Sell",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Sell",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Wallet",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/XRP",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Yen",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Breakfast Bowl",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Burger",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Candy",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Coffe To Go",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Coffee Cup",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Cookie",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Cookie",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Donut",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Fish",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Food Delivery Truck",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Food Delivery Truck",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Grapes",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Hot Dog",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Ice Cubes",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Lemon",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Milk Carton",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Pizza Slice",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Serving Plate",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Strawberry",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Sugar Cane",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Tea Pot",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Food/Water Bottle",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Bandage",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Cannabis",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/First Aid Bag",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Heartbeat",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Hospital Building",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Hospital Building",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Mecial Mask",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Medical File",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Medical Folder",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Pill",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Radioactive",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Syringe",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Test Tube",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Thermometer",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Virus",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Health/Wheelchair",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/3D Cube",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/3D Cube",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Airplay",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Alarm Bell Off",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Alarm Bell Off",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Alarm Bell Snooze",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Align Center",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Align Left",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Align Left",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Align Right",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Alt (Keyboard Sign)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Arrow Left & Right",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Book Open",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Browser Window",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Certificate",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Checkmark (Circle)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Code",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Crosshairs",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Crosshairs",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Cursor Click",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Database",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Drag N Drop",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Drag N Drop",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Eye Off",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Eye",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Face Id",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Face Id",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Fingerprint Scan",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Fingerprint Scan",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Fingerprint",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Fingerprint",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Flag",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Flash Off",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Flash Off",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Floppy Disk",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/GIF",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Hand",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Hourglass",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Hourglass",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Image (Single)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Images",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Images",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Layers",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Layout Grid",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Layout Grid",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Lifebuoy",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Lock (Close)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Megaphone",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Megaphone",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Menu Icon (3 Dots Horizontal)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Menu Icon (3 Dots Horizontal)",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Menu Icon (3 Dots Vertical)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Mortarboard",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Puzzle",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Repeat",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Rocket",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Rocket",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Scissors",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Settings Slider",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Settings Slider",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Share",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Sun",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Synchronize",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Thumbs Down",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Thumbs Up",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Time Clock",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Touch Id",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Trash",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Unlink",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/User 2",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/User 3",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/User 3",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/User 4",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Users",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Users",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Voice Id",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/X-Mark (Circle)",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Disk",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Equalizer",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Media Library",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Media Library",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Music Note",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Music Note",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Repeat",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Shuffle",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Sound On",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Trumpet",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Volume High 1",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Volume High 2",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Volume High 3",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Volume Medium 2",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Music/Volume Medium 3",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Baseball",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Baseball",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Basketball",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Basketball",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Dumbbell",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Football",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Goal",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Golf Ball",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Golf Hole",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Race Flag",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Stopwatch",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Table Tennis",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Trophy",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Whistle",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Sport/Whistle",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Backpack",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Bike",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Car",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Direction Sign",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Fireplace",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Flag",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Flashlight",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Flashlight",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/GPS",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Gas Station",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Gas Station",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Globe",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Globe",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Hot-Air Balloon",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Hot-Air Balloon",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Hotel Sign",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Location",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Map",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Palm",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Sailboat",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Ship",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Ship",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Sunshade",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Sunshade",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Train",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Travel Bag",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Truck",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Travel/Truck",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Celsius",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Cloud Flash",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Cloud-Sun",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Cloud-Sun",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Fahrenheit",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Moon & Stars",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Moon",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Snowflake",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Sun",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Sunrise-Sunset",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Thermometer",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Umbrella",
+      "variant": "Lined",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Weather/Wave",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Cloud + Server",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Devices/Server Locker",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Finance/Coins",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Interface/Layer",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Church",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    },
+    {
+      "id": "livecons/Real Estate/Washing Machine",
+      "variant": "Filled",
+      "reason": "Low confidence geometric path labeling"
+    }
+  ],
+  "errors": []
+}

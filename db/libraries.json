@@ -1,0 +1,27 @@
+[
+  {
+    "id": "livecons",
+    "name": "Livecons",
+    "description": "Production animated icon library with Lined & Filled motion styles",
+    "categories": [
+      "Brand",
+      "Devices",
+      "Ecommerce",
+      "Finance",
+      "Food",
+      "Health",
+      "Interface",
+      "Music",
+      "Real Estate",
+      "Sport",
+      "Travel",
+      "Weather"
+    ],
+    "variants": [
+      "Lined",
+      "Filled"
+    ],
+    "iconCount": 541,
+    "createdAt": "2026-11-09T20:52:14.958Z"
+  }
+]
