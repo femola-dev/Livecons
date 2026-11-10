@@ -14,6 +14,11 @@ interface IconCardProps {
   animation?: IconAnimationConfig | null;
   activeVariant: IconVariant;
   isGlobalStopped?: boolean;
+  /** When set, clicking the tile selects it instead of opening the Studio. */
+  onSelect?: () => void;
+  selected?: boolean;
+  /** Denser tile for sidebar layouts. */
+  compact?: boolean;
 }
 
 const swap = {
@@ -34,7 +39,15 @@ const actionClass =
  * copy/open actions and the path count, and plays the icon's motion.
  * The tile itself is a stretched link, so the action buttons are siblings, not nested.
  */
-export const IconCard: React.FC<IconCardProps> = ({ icon, animation, activeVariant, isGlobalStopped = false }) => {
+export const IconCard: React.FC<IconCardProps> = ({
+  icon,
+  animation,
+  activeVariant,
+  isGlobalStopped = false,
+  onSelect,
+  selected = false,
+  compact = false,
+}) => {
   const [copied, setCopied] = useState(false);
   const [active, setActive] = useState(false);
 
@@ -61,8 +74,11 @@ export const IconCard: React.FC<IconCardProps> = ({ icon, animation, activeVaria
   return (
     <div
       className={cn(
-        "group relative flex aspect-square flex-col rounded-tile border bg-tile p-3 transition-colors duration-150",
-        "border-line hover:border-line-hover hover:bg-tile-hover focus-within:border-line-selected focus-within:bg-accent-subtle"
+        "group relative flex aspect-square flex-col rounded-tile border transition-colors duration-150",
+        compact ? "p-2" : "p-3",
+        selected
+          ? "border-line-selected bg-accent-subtle"
+          : "border-line bg-tile hover:border-line-hover hover:bg-tile-hover focus-within:border-line-selected focus-within:bg-accent-subtle"
       )}
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
@@ -71,11 +87,21 @@ export const IconCard: React.FC<IconCardProps> = ({ icon, animation, activeVaria
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(false);
       }}
     >
-      <Link
-        href={detailUrl}
-        aria-label={`Open ${icon.name} in Motion Studio`}
-        className="absolute inset-0 z-0 rounded-tile focus-visible:outline-none"
-      />
+      {onSelect ? (
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-pressed={selected}
+          aria-label={`Select ${icon.name}`}
+          className="absolute inset-0 z-0 rounded-tile focus-visible:outline-none"
+        />
+      ) : (
+        <Link
+          href={detailUrl}
+          aria-label={`Open ${icon.name} in Motion Studio`}
+          className="absolute inset-0 z-0 rounded-tile focus-visible:outline-none"
+        />
+      )}
 
       {/* Actions: hidden at rest, shown on hover or focus within */}
       <div className="relative z-10 flex h-7 items-center justify-end gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
@@ -98,23 +124,28 @@ export const IconCard: React.FC<IconCardProps> = ({ icon, animation, activeVaria
       </div>
 
       {/* Glyph */}
-      <div className="pointer-events-none flex flex-1 items-center justify-center text-fg transition-colors duration-150 group-focus-within:text-fg-accent">
+      <div
+        className={cn(
+          "pointer-events-none flex flex-1 items-center justify-center transition-colors duration-150 group-focus-within:text-fg-accent",
+          selected ? "text-fg-accent" : "text-fg"
+        )}
+      >
         <AnimatedIcon
           paths={variantData.paths}
           viewBox={variantData.viewBox}
           animation={variantAnim}
-          size={36}
+          size={compact ? 28 : 36}
           isStopped={isGlobalStopped}
-          triggerOverride={active ? (variantAnim?.trigger === "loop" ? "loop" : "hover") : undefined}
+          triggerOverride={active ? "always" : undefined}
         />
       </div>
 
       {/* Footer */}
       <div className="pointer-events-none flex items-center justify-between gap-2">
-        <span className="truncate text-[13px] font-medium text-fg" title={icon.name}>
+        <span className={cn("truncate font-medium text-fg", compact ? "text-xs" : "text-[13px]")} title={icon.name}>
           {icon.name}
         </span>
-        <span className="flex shrink-0 items-center gap-1 font-mono text-xs tabular-nums text-fg-subtle opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+        <span className={cn("hidden shrink-0 items-center gap-1 font-mono text-xs tabular-nums text-fg-subtle group-hover:flex group-focus-within:flex", compact && "!hidden")}>
           {variantData.hasStructureEquivalence === false && (
             <AlertCircle className="h-3 w-3 text-warning" aria-label="Path structure differs between styles" />
           )}
