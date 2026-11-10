@@ -2,9 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 248, 250, 252;
-  --background-rgb: 9, 10, 15;
+/*
+ * Livecons 2.0 tokens.
+ * Source of truth: Figma › Blank_2.7 › Livecons Doc › "v2 · 01 · Color".
+ * Each value mirrors a Blank_2.7 Theme token rendered in the
+ * "Livecons Light" / "Livecons Dark" modes (source token in the comment).
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surface */
+  --lc-bg-app: #ffffff;              /* background/surface/default */
+  --lc-bg-tile: #f7f7f8;             /* background/surface/neutral */
+  --lc-bg-tile-hover: #e9eaec;       /* background/surface/neutral-subtle */
+  --lc-bg-raised: #ffffff;           /* background/modal/default */
+  --lc-bg-field: #ffffff;            /* background/input/normal */
+  --lc-bg-inverted: #0b0c0e;         /* background/surface/inverted */
+
+  /* Text & icon */
+  --lc-text-primary: #14151a;                 /* text/base/primary */
+  --lc-text-secondary: rgb(15 19 36 / 0.6);   /* text/base/secondary */
+  --lc-text-tertiary: rgb(13 17 38 / 0.4);    /* text/base/tertiary */
+  --lc-text-on-accent: #ffffff;               /* text/base/inverted */
+  --lc-text-inverted: #ffffff;
+  --lc-text-accent: #5314a3;                  /* text/accent/purple */
+
+  /* Border */
+  --lc-border-divider: #e9eaec;      /* border/base/divider */
+  --lc-border-control: #dee0e3;      /* border/action/normal */
+  --lc-border-hover: #c8cad0;        /* border/action/hover */
+  --lc-border-selected: #741de2;     /* border/select/primary */
+
+  /* Accent (purple 9 / 10 in Light) */
+  --lc-accent-rgb: 116 29 226;       /* background/button/primary */
+  --lc-accent-hover: #6619c7;        /* background/button/primary-hover */
+  --lc-accent-subtle: #f7f1fd;       /* background/accent/purple */
+  --lc-track: rgb(10 15 41 / 0.04);  /* background/button/tertiary */
+
+  /* Status */
+  --lc-success: #26bd6c;
+  --lc-warning: #f48e2f;
+  --lc-danger: #e6483d;
+  --lc-info: #4778f5;
+  --lc-warning-subtle: #fdead8;
+
+  /* Depth */
+  --lc-shadow-xs: 0 1px 2px rgb(20 21 26 / 0.06);
+  --lc-shadow-md: 0 4px 12px -2px rgb(20 21 26 / 0.08), 0 2px 4px -2px rgb(20 21 26 / 0.06);
+  --lc-shadow-thumb: 0 1px 2px rgb(20 21 26 / 0.08), 0 0 0 1px rgb(20 21 26 / 0.06);
+
+  /* Canvas */
+  --lc-canvas-dot: rgb(20 21 26 / 0.1);
+  --live-highlight: #741de2;
+  --live-origin-ring: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --lc-bg-app: #0b0c0e;
+  --lc-bg-tile: #14151a;
+  --lc-bg-tile-hover: #1f2228;
+  --lc-bg-raised: #1f2228;
+  --lc-bg-field: #0b0c0e;
+  --lc-bg-inverted: #ffffff;
+
+  --lc-text-primary: #ffffff;
+  --lc-text-secondary: rgb(255 255 255 / 0.6);
+  --lc-text-tertiary: rgb(255 255 255 / 0.46);
+  --lc-text-on-accent: #0b0c0e;
+  --lc-text-inverted: #0b0c0e;
+  --lc-text-accent: #b78af0;
+
+  --lc-border-divider: rgb(255 255 255 / 0.14);
+  --lc-border-control: rgb(255 255 255 / 0.18);
+  --lc-border-hover: rgb(255 255 255 / 0.24);
+  --lc-border-selected: #a265eb;
+
+  /* Accent (purple 7 / 6 in Dark) */
+  --lc-accent-rgb: 162 101 235;
+  --lc-accent-hover: #b78af0;
+  --lc-accent-subtle: #1c0736;
+  --lc-track: rgb(255 255 255 / 0.08);
+
+  --lc-warning-subtle: #613105;
+
+  --lc-shadow-xs: 0 0 0 1px rgb(255 255 255 / 0.04);
+  --lc-shadow-md: 0 8px 24px -4px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --lc-shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.1);
+
+  --lc-canvas-dot: rgb(255 255 255 / 0.1);
+  --live-highlight: #b78af0;
+  --live-origin-ring: #0b0c0e;
 }
 
 html {
@@ -14,9 +104,8 @@ html {
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: #08090d;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+  background: var(--lc-bg-app);
+  color: var(--lc-text-primary);
   overflow-x: hidden;
 }
 
@@ -28,76 +117,55 @@ p, span, li {
   text-wrap: pretty;
 }
 
+::selection {
+  background: rgb(var(--lc-accent-rgb) / 0.2);
+}
+
 /* Tabular numbers for counters, coordinates, timers, and sliders */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile scale feedback on interactive buttons */
-.interactive-press {
-  transform: scale(1);
-  transition-property: transform, opacity, background-color, border-color, color;
-  transition-duration: 150ms;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-.interactive-press:active {
-  transform: scale(0.96);
+@layer components {
+  /* Press feedback: scale only, never layout properties. */
+  .press {
+    transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Dotted preview canvas; follows the active theme. */
+  .canvas-dots {
+    background-color: var(--lc-bg-tile);
+    background-image: radial-gradient(var(--lc-canvas-dot) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
 }
 
-/* Premium dark elevation surfaces */
-.surface-card {
-  background: rgba(15, 18, 26, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 
-    0 1px 2px 0 rgba(0, 0, 0, 0.25),
-    0 4px 12px 0 rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
 }
 
-.surface-card:hover {
-  border-color: rgba(6, 182, 212, 0.3);
-  box-shadow: 
-    0 1px 2px 0 rgba(0, 0, 0, 0.2),
-    0 12px 28px -6px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(6, 182, 212, 0.2),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-}
-
-.surface-panel {
-  background: rgba(13, 16, 23, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    0 8px 32px -4px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-}
-
-/* Precise high-DPI canvas grids */
-.canvas-grid-dark {
-  background-color: #0b0d13;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 16px 16px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.canvas-grid-light {
-  background-color: #f8fafc;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
-  background-size: 16px 16px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-}
-
-/* Custom scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--lc-border-control);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--lc-border-hover);
 }

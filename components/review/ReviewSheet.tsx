@@ -8,6 +8,11 @@ import { PanelBridge } from "@/components/motion/PanelBridge";
 import { DIAL_ACTIONS, sameMotion, shapeKey } from "@/lib/motion/dial";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { IconStyle, MotionSpec } from "@/lib/motion/types";
+import { cn } from "@/lib/cn";
+import { Button } from "@/components/ui/Button";
+import { Chip, Segmented } from "@/components/ui/Controls";
+import { SearchField, Select } from "@/components/ui/Display";
+import { useTheme } from "@/components/ui/Theme";
 
 export interface ReviewItem {
   key: string;
@@ -22,9 +27,9 @@ export interface ReviewItem {
 type StatusFilter = "all" | MotionSpec["status"];
 
 const STATUS_STYLE: Record<MotionSpec["status"], { dot: string; label: string }> = {
-  auto: { dot: "bg-slate-500", label: "Auto" },
-  reviewed: { dot: "bg-emerald-400", label: "Reviewed" },
-  custom: { dot: "bg-cyan-400", label: "Custom" },
+  auto: { dot: "bg-fg-subtle", label: "Auto" },
+  reviewed: { dot: "bg-success", label: "Reviewed" },
+  custom: { dot: "bg-accent", label: "Custom" },
 };
 
 const holds = (spec: MotionSpec) => spec.parts.some((p) => RECIPES[p.recipe].hold);
@@ -65,15 +70,17 @@ const Tile = memo(function Tile({
       }}
       aria-pressed={selected}
       title={`${item.name} — ${motionLabel(spec)}`}
-      className={`relative flex flex-col items-center gap-2 rounded-xl border px-1.5 pb-2 pt-4 [contain-intrinsic-size:auto_96px] [content-visibility:auto] transition-colors duration-150 ${
+      className={cn(
+        "relative flex flex-col items-center gap-2 rounded-tile border px-1.5 pb-2 pt-4 [contain-intrinsic-size:auto_100px] [content-visibility:auto] transition-colors duration-150",
+        "focus-visible:outline-none focus-visible:ring-2",
         selected
-          ? "border-cyan-400/60 bg-cyan-400/[0.07]"
-          : "border-white/[0.06] bg-white/[0.015] hover:border-white/20 hover:bg-white/[0.04]"
-      }`}
+          ? "border-line-selected bg-accent-subtle text-fg-accent"
+          : "border-line bg-tile text-fg hover:border-line-hover hover:bg-tile-hover"
+      )}
     >
       <span className={`absolute right-2 top-2 h-1.5 w-1.5 rounded-full ${STATUS_STYLE[spec.status].dot}`} />
-      <LiveIcon ref={ref} paths={item.paths} viewBox={item.viewBox} spec={spec} size={30} className="text-slate-100" />
-      <span className="w-full truncate text-center text-[10.5px] leading-tight text-slate-400">{item.name}</span>
+      <LiveIcon ref={ref} paths={item.paths} viewBox={item.viewBox} spec={spec} size={30} />
+      <span className="w-full truncate text-center text-xs leading-tight text-fg-muted">{item.name}</span>
     </button>
   );
 });
@@ -249,78 +256,78 @@ export function ReviewSheet({
   );
 
   const onSelect = useCallback((key: string) => setSelectedKey(key), []);
-  const chip = (active: boolean) =>
-    `rounded-lg border px-2.5 py-1 text-[12px] transition-colors duration-150 ${
-      active ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-200" : "border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200"
-    }`;
+  const { theme } = useTheme();
 
   return (
-    <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-8">
+    <div className="mx-auto grid max-w-[1440px] gap-8 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-8">
       <section className="min-w-0">
-        <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-400/90">Motion review</p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">Contact sheet</h1>
-            <p className="mt-1 text-sm text-slate-400">
-              {counts.reviewed + counts.custom} of {counts.all} {variant} icons signed off
-              {ownerMode ? " · J/K to move, R to approve, Space to replay" : ""}
+            <h1 className="text-3xl font-semibold tracking-tight text-fg">Motion review</h1>
+            <p className="mt-2 text-sm text-fg-muted">
+              <span className="font-mono tabular-nums text-fg">{counts.reviewed + counts.custom}</span> of{" "}
+              <span className="font-mono tabular-nums">{counts.all}</span> {variant} icons signed off
+              {ownerMode && (
+                <span className="hidden sm:inline">
+                  {" "}
+                  · <kbd className="font-mono">J</kbd>/<kbd className="font-mono">K</kbd> move,{" "}
+                  <kbd className="font-mono">R</kbd> approve, <kbd className="font-mono">Space</kbd> replay
+                </span>
+              )}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={playWave}
-            className="rounded-xl bg-white px-3.5 py-2 text-[13px] font-medium text-slate-900 transition-transform duration-150 active:scale-[0.97]"
-          >
-            Play all ({filtered.length})
-          </button>
+          <Button variant="secondary" onClick={playWave}>
+            Play all <span className="font-mono tabular-nums text-fg-muted">{filtered.length}</span>
+          </Button>
         </header>
 
-        <div className="sticky top-16 z-10 -mx-1 mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.06] bg-[#090b10]/90 p-2 backdrop-blur">
-          <input
+        <div className="sticky top-16 z-10 -mx-1 mb-4 flex flex-wrap items-center gap-2 bg-app px-1 py-3">
+          <SearchField
+            wrapperClassName="w-full sm:w-56"
+            className="h-8 pr-9 text-[13px]"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery("")}
             placeholder="Search icons"
-            className="h-8 w-40 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 text-[12.5px] text-slate-200 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
+            aria-label="Search icons"
           />
-          {(["Lined", "Filled"] as IconStyle[]).map((v) => (
-            <button key={v} type="button" className={chip(variant === v)} onClick={() => setVariant(v)}>
-              {v}
-            </button>
-          ))}
-          <span className="mx-1 h-5 w-px bg-white/10" />
+          <Segmented
+            size="sm"
+            label="Icon style"
+            value={variant}
+            onChange={setVariant}
+            options={(["Lined", "Filled"] as IconStyle[]).map((v) => ({ value: v, label: v }))}
+          />
+          <span className="mx-1 h-5 w-px bg-line" />
           {(["all", "auto", "reviewed", "custom"] as StatusFilter[]).map((s) => (
-            <button key={s} type="button" className={chip(status === s)} onClick={() => setStatus(s)}>
-              {s === "all" ? "All" : STATUS_STYLE[s].label} <span className="tabular-nums text-slate-500">{counts[s]}</span>
-            </button>
+            <Chip key={s} selected={status === s} onClick={() => setStatus(s)}>
+              {s !== "all" && <span className={cn("h-1.5 w-1.5 rounded-full", STATUS_STYLE[s].dot)} />}
+              {s === "all" ? "All" : STATUS_STYLE[s].label}
+              <span className="font-mono text-xs tabular-nums text-fg-subtle">{counts[s]}</span>
+            </Chip>
           ))}
-          <span className="mx-1 h-5 w-px bg-white/10" />
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="h-8 rounded-lg border border-white/10 bg-[#0d1017] px-2 text-[12.5px] text-slate-300"
-          >
+          <span className="mx-1 h-5 w-px bg-line" />
+          <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
             {categories.map((c) => (
               <option key={c}>{c}</option>
             ))}
-          </select>
-          <select
-            value={recipe}
-            onChange={(e) => setRecipe(e.target.value)}
-            className="h-8 rounded-lg border border-white/10 bg-[#0d1017] px-2 text-[12.5px] text-slate-300"
-          >
+          </Select>
+          <Select value={recipe} onChange={(e) => setRecipe(e.target.value)} aria-label="Motion recipe">
             <option value="all">Any motion</option>
             {recipeOptions.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         {filtered.length === 0 ? (
-          <p className="py-16 text-center text-sm text-slate-500">No icons match these filters.</p>
+          <p className="rounded-panel border border-dashed border-line-control py-16 text-center text-sm text-fg-muted">
+            No icons match these filters.
+          </p>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-2">
             {filtered.map((item) => (
               <Tile
                 key={item.key}
@@ -335,48 +342,50 @@ export function ReviewSheet({
         )}
       </section>
 
-      <aside className="min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
+      <aside className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
         {selected && spec ? (
-          <>
-            <div className="mb-3 flex items-start justify-between gap-3">
+          <div className="rounded-panel border border-line bg-tile p-5">
+            <div className="mb-4 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="truncate text-[15px] font-semibold text-white">{selected.name}</h2>
-                <p className="text-[12px] text-slate-500">
+                <h2 className="truncate text-base font-semibold text-fg">{selected.name}</h2>
+                <p className="text-xs text-fg-subtle">
                   {selected.category} · {selected.variant} · {spec.source ?? "hand-tuned"}
                 </p>
               </div>
-              <span className="flex shrink-0 items-center gap-1.5 rounded-md border border-white/10 px-1.5 py-0.5 text-[11px] text-slate-300">
-                <span className={`h-1.5 w-1.5 rounded-full ${STATUS_STYLE[spec.status].dot}`} />
+              <span className="flex h-6 shrink-0 items-center gap-1.5 rounded-md bg-track px-2 text-xs font-medium text-fg-muted">
+                <span className={cn("h-1.5 w-1.5 rounded-full", modified ? "bg-warning" : STATUS_STYLE[spec.status].dot)} />
                 {modified ? "Modified" : STATUS_STYLE[spec.status].label}
               </span>
             </div>
-            <div
-              className="flex h-[200px] cursor-pointer items-center justify-center rounded-2xl border border-white/[0.07] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:14px_14px]"
+            <button
+              type="button"
+              aria-label="Replay preview"
+              className="canvas-dots flex h-[200px] w-full items-center justify-center rounded-tile border border-line text-fg focus-visible:outline-none focus-visible:ring-2"
               onMouseEnter={() => spec.trigger === "hover" && previewRef.current?.startAnimation()}
               onMouseLeave={() => spec.trigger === "hover" && previewRef.current?.stopAnimation()}
               onClick={playPreview}
             >
-              <LiveIcon ref={previewRef} paths={selected.paths} viewBox={selected.viewBox} spec={spec} size={112} className="text-slate-50" />
-            </div>
-            <div className="my-3 flex gap-2">
+              <LiveIcon ref={previewRef} paths={selected.paths} viewBox={selected.viewBox} spec={spec} size={112} />
+            </button>
+            <div className="my-4 flex gap-2">
               {ownerMode && (
-                <button
-                  type="button"
-                  onClick={markReviewed}
-                  className="flex-1 rounded-xl bg-emerald-400/90 px-3 py-2 text-[12.5px] font-medium text-emerald-950 transition-transform duration-150 active:scale-[0.97]"
-                >
-                  {modified ? "Save & next" : "Approve & next"} <span className="opacity-60">R</span>
-                </button>
+                <Button variant="primary" className="flex-1" onClick={markReviewed}>
+                  {modified ? "Save & next" : "Approve & next"}
+                  <kbd className="font-mono text-xs opacity-70">R</kbd>
+                </Button>
               )}
-              <button type="button" onClick={() => step(-1)} className="rounded-xl border border-white/10 px-3 py-2 text-[12.5px] text-slate-300 hover:border-white/20">
-                Prev <span className="text-slate-500">K</span>
-              </button>
-              <button type="button" onClick={() => step(1)} className="rounded-xl border border-white/10 px-3 py-2 text-[12.5px] text-slate-300 hover:border-white/20">
-                Next <span className="text-slate-500">J</span>
-              </button>
+              <Button variant="secondary" onClick={() => step(-1)} aria-label="Previous icon (K)">
+                Prev <kbd className="font-mono text-xs text-fg-subtle">K</kbd>
+              </Button>
+              <Button variant="secondary" onClick={() => step(1)} aria-label="Next icon (J)">
+                Next <kbd className="font-mono text-xs text-fg-subtle">J</kbd>
+              </Button>
             </div>
             {toast && (
-              <div className="mb-3 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-[12.5px] text-emerald-300">{toast}</div>
+              <div role="status" className="mb-4 flex items-center gap-2 rounded-lg bg-track px-3 py-2 text-sm text-fg">
+                <span className="h-1.5 w-1.5 rounded-full bg-success" />
+                {toast}
+              </div>
             )}
             <PanelBridge
               key={`${shapeKey(spec)}#${nonce}`}
@@ -387,10 +396,10 @@ export function ReviewSheet({
               onChange={(next) => setSpecs((s) => ({ ...s, [selected.key]: next }))}
               onAction={onAction}
             />
-            <DialRoot mode="inline" theme="dark" productionEnabled />
-          </>
+            <DialRoot mode="inline" theme={theme} productionEnabled />
+          </div>
         ) : (
-          <p className="rounded-2xl border border-white/[0.07] p-6 text-sm text-slate-500">Select an icon to tune it.</p>
+          <p className="rounded-panel border border-line p-6 text-sm text-fg-muted">Select an icon to tune it.</p>
         )}
       </aside>
     </div>

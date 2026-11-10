@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { Copy, Check, Sliders, AlertCircle } from "lucide-react";
+import { Copy, Check, SlidersHorizontal, AlertCircle } from "lucide-react";
 import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
 import { AnimatedIcon } from "../AnimatedIcon";
 import { generateReactFramerComponent } from "@/lib/codegen";
+import { cn } from "@/lib/cn";
 
 interface IconCardProps {
   icon: IconMetadata;
@@ -15,130 +16,111 @@ interface IconCardProps {
   isGlobalStopped?: boolean;
 }
 
-export const IconCard: React.FC<IconCardProps> = ({
-  icon,
-  animation,
-  activeVariant,
-  isGlobalStopped = false,
-}) => {
+const swap = {
+  initial: { opacity: 0, scale: 0.25, filter: "blur(4px)" },
+  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  exit: { opacity: 0, scale: 0.25, filter: "blur(4px)" },
+  transition: { type: "spring" as const, duration: 0.3, bounce: 0 },
+};
+
+/** Small action button: 28px visual, 36px hit area via ::before. */
+const actionClass =
+  "relative flex h-7 w-7 items-center justify-center rounded-md border border-line-control bg-raised text-fg-muted " +
+  "transition-colors duration-150 hover:text-fg hover:border-line-hover before:absolute before:-inset-1 before:content-[''] " +
+  "focus-visible:outline-none focus-visible:ring-2";
+
+/**
+ * LC / Icon Tile. Quiet at rest (name only). Hover or keyboard focus reveals
+ * copy/open actions and the path count, and plays the icon's motion.
+ * The tile itself is a stretched link, so the action buttons are siblings, not nested.
+ */
+export const IconCard: React.FC<IconCardProps> = ({ icon, animation, activeVariant, isGlobalStopped = false }) => {
   const [copied, setCopied] = useState(false);
-  const [isCardHovered, setIsCardHovered] = useState(false);
+  const [active, setActive] = useState(false);
 
   const variantData = icon.variants[activeVariant];
   const variantAnim = animation?.variants[activeVariant];
 
-  const handleCopyCode = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!variantData || !variantAnim) return;
-
-    const code = generateReactFramerComponent(icon, activeVariant, variantAnim);
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
-
   if (!variantData) {
     return (
-      <div className="flex flex-col items-center justify-center p-4 rounded-2xl border border-white/[0.05] bg-slate-900/20 text-slate-500 text-xs">
-        <span className="text-[11px]">No {activeVariant} variant</span>
+      <div className="flex aspect-square items-center justify-center rounded-tile border border-dashed border-line text-xs text-fg-subtle">
+        No {activeVariant} variant
       </div>
     );
   }
 
   const detailUrl = `/icon/${icon.library}/${encodeURIComponent(icon.category)}/${encodeURIComponent(icon.name)}`;
 
+  const handleCopy = () => {
+    if (!variantAnim) return;
+    navigator.clipboard.writeText(generateReactFramerComponent(icon, activeVariant, variantAnim));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
   return (
-    <Link
-      href={detailUrl}
-      className="group relative flex flex-col justify-between p-3.5 rounded-2xl surface-card transition-colors duration-200"
-      onMouseEnter={() => setIsCardHovered(true)}
-      onMouseLeave={() => setIsCardHovered(false)}
+    <div
+      className={cn(
+        "group relative flex aspect-square flex-col rounded-tile border bg-tile p-3 transition-colors duration-150",
+        "border-line hover:border-line-hover hover:bg-tile-hover focus-within:border-line-selected focus-within:bg-accent-subtle"
+      )}
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(false);
+      }}
     >
-      {/* Top action bar */}
-      <div className="flex items-center justify-between w-full mb-2">
-        <span className="text-[10px] font-medium tracking-wider text-slate-400/80 uppercase">
-          {icon.category}
-        </span>
+      <Link
+        href={detailUrl}
+        aria-label={`Open ${icon.name} in Motion Studio`}
+        className="absolute inset-0 z-0 rounded-tile focus-visible:outline-none"
+      />
 
-        {/* Action buttons with minimum 36px touch hit areas and contextual icon transitions */}
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
-          <motion.button
-            whileTap={{ scale: 0.96 }}
-            onClick={handleCopyCode}
-            aria-label={`Copy ${icon.name} React Component`}
-            className="flex items-center justify-center h-7 w-7 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 hover:text-white transition-colors duration-150"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {copied ? (
-                <motion.div
-                  key="check"
-                  initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                  transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-                >
-                  <Check className="h-3.5 w-3.5 text-emerald-400 stroke-[2.2]" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="copy"
-                  initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
-                  transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-                >
-                  <Copy className="h-3.5 w-3.5 stroke-[1.75]" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
-
-          <div
-            className="flex items-center justify-center h-7 w-7 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 hover:text-cyan-300 transition-colors duration-150"
-            title="Open in Motion Studio"
-          >
-            <Sliders className="h-3.5 w-3.5 stroke-[1.75]" />
-          </div>
-        </div>
+      {/* Actions: hidden at rest, shown on hover or focus within */}
+      <div className="relative z-10 flex h-7 items-center justify-end gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={copied ? "Copied" : `Copy ${icon.name} React component`}
+          title="Copy React component"
+          className={actionClass}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={copied ? "check" : "copy"} {...swap}>
+              {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
+            </motion.span>
+          </AnimatePresence>
+        </button>
+        <Link href={detailUrl} aria-label={`Tune ${icon.name} motion`} title="Open in Motion Studio" className={actionClass}>
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
-      {/* Center Icon Stage */}
-      <div className="flex items-center justify-center py-6 min-h-[92px] text-slate-200 group-hover:text-cyan-300 transition-colors duration-200">
+      {/* Glyph */}
+      <div className="pointer-events-none flex flex-1 items-center justify-center text-fg transition-colors duration-150 group-focus-within:text-fg-accent">
         <AnimatedIcon
           paths={variantData.paths}
           viewBox={variantData.viewBox}
           animation={variantAnim}
           size={36}
           isStopped={isGlobalStopped}
-          triggerOverride={isCardHovered ? (variantAnim?.trigger === "loop" ? "loop" : "hover") : undefined}
+          triggerOverride={active ? (variantAnim?.trigger === "loop" ? "loop" : "hover") : undefined}
         />
       </div>
 
-      {/* Bottom Metadata Bar */}
-      <div className="mt-2 pt-2.5 border-t border-white/[0.06] flex items-center justify-between">
-        <span
-          className="text-[12px] font-medium text-slate-200 truncate max-w-[125px] tracking-tight group-hover:text-white transition-colors duration-150"
-          title={icon.name}
-        >
+      {/* Footer */}
+      <div className="pointer-events-none flex items-center justify-between gap-2">
+        <span className="truncate text-[13px] font-medium text-fg" title={icon.name}>
           {icon.name}
         </span>
-
-        <div className="flex items-center gap-1.5">
+        <span className="flex shrink-0 items-center gap-1 font-mono text-xs tabular-nums text-fg-subtle opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
           {variantData.hasStructureEquivalence === false && (
-            <span
-              title="Different path structure from other variant"
-              className="text-amber-400/90 flex items-center"
-            >
-              <AlertCircle className="h-3 w-3 stroke-[2]" />
-            </span>
+            <AlertCircle className="h-3 w-3 text-warning" aria-label="Path structure differs between styles" />
           )}
-          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.06] text-slate-400 font-mono tabular-nums">
-            {variantData.pathCount}p
-          </span>
-        </div>
+          {variantData.pathCount} {variantData.pathCount === 1 ? "path" : "paths"}
+        </span>
       </div>
-    </Link>
+    </div>
   );
 };

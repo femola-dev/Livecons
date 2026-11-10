@@ -171,8 +171,8 @@ export const AnimatedIcon: React.FC<AnimatedIconProps> = ({
           }
 
           // Visual highlight style override if path is currently hovered in editor
-          const effectiveStroke = isHighlighted ? "#06b6d4" : p.stroke || (p.fill ? "none" : "currentColor");
-          const effectiveFill = isHighlighted && p.fill && p.fill !== "none" ? "#06b6d4" : p.fill || "none";
+          const effectiveStroke = isHighlighted ? "var(--live-highlight)" : p.stroke || (p.fill ? "none" : "currentColor");
+          const effectiveFill = isHighlighted && p.fill && p.fill !== "none" ? "var(--live-highlight)" : p.fill || "none";
 
           return (
             <motion.path

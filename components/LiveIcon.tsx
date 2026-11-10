@@ -162,7 +162,7 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
         animate={controls}
         style={{
           ...originStyle(part),
-          color: highlighted ? "var(--live-highlight, #22d3ee)" : undefined,
+          color: highlighted ? "var(--live-highlight, #741de2)" : undefined,
         }}
       >
         {ids.map((id) => byId.get(id)).map((p) => (p ? renderPath(p, part) : null))}
@@ -217,8 +217,8 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
             cx={highlightedPart.origin.x}
             cy={highlightedPart.origin.y}
             r={0.9}
-            fill="var(--live-highlight, #22d3ee)"
-            stroke="var(--live-origin-ring, #0b1220)"
+            fill="var(--live-highlight, #741de2)"
+            stroke="var(--live-origin-ring, #ffffff)"
             strokeWidth={0.4}
           />
         )}

@@ -9,6 +9,7 @@ import { DIAL_ACTIONS, sameMotion, shapeKey } from "@/lib/motion/dial";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { MotionSpec } from "@/lib/motion/types";
 import type { SemanticPath } from "@/lib/types";
+import { useTheme } from "@/components/ui/Theme";
 
 export interface SpikeIcon {
   key: string;
@@ -51,8 +52,8 @@ function Tile({
       aria-pressed={selected}
       className={`group flex flex-col items-center gap-3 rounded-2xl border px-3 pb-3 pt-6 text-left transition-colors duration-150 ${
         selected
-          ? "border-cyan-400/50 bg-cyan-400/[0.06]"
-          : "border-white/[0.07] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+          ? "border-line-selected bg-accent-subtle"
+          : "border-line bg-tile hover:border-line-hover hover:bg-tile-hover"
       }`}
     >
       <LiveIcon
@@ -61,11 +62,11 @@ function Tile({
         viewBox={item.viewBox}
         spec={spec}
         size={40}
-        className="text-slate-100"
+        className="text-fg"
       />
       <span className="flex w-full flex-col items-center gap-0.5">
-        <span className="max-w-full truncate text-[12px] font-medium text-slate-200">{item.name}</span>
-        <span className="text-[10.5px] text-slate-500">
+        <span className="max-w-full truncate text-[13px] font-medium text-fg">{item.name}</span>
+        <span className="text-xs text-fg-subtle">
           {item.variant} · {summary(spec)}
         </span>
       </span>
@@ -76,6 +77,7 @@ function Tile({
 /* ------------------------------------------------------------------ studio */
 
 export function SpikeStudio({ items, ownerMode }: { items: SpikeIcon[]; ownerMode: boolean }) {
+  const { theme } = useTheme();
   const defaults = useMemo(
     () => Object.fromEntries(items.map((i) => [i.key, i.spec])) as Record<string, MotionSpec>,
     [items]
@@ -144,16 +146,16 @@ export function SpikeStudio({ items, ownerMode }: { items: SpikeIcon[]; ownerMod
   const panelId = `${shapeKey(spec)}#${resetNonce}`;
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-8">
+    <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:px-8">
       <section className="min-w-0">
         <header className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-400/90">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-fg-accent">
             Motion spike
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg">
             Five icons on the new motion system
           </h1>
-          <p className="mt-1.5 max-w-xl text-sm text-slate-400">
+          <p className="mt-1.5 max-w-xl text-sm text-fg-muted">
             Hover a tile to play it. Select one to tune it in the panel; edits replay automatically
             and show up on the tile too.
           </p>
@@ -172,7 +174,7 @@ export function SpikeStudio({ items, ownerMode }: { items: SpikeIcon[]; ownerMod
         </div>
 
         <div
-          className="relative mt-6 flex h-[320px] cursor-pointer items-center justify-center rounded-3xl border border-white/[0.07] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:16px_16px]"
+          className="relative mt-6 flex h-[320px] cursor-pointer items-center justify-center rounded-sheet border border-line canvas-dots"
           onMouseEnter={() => spec.trigger === "hover" && previewRef.current?.startAnimation()}
           onMouseLeave={() => spec.trigger === "hover" && previewRef.current?.stopAnimation()}
           onClick={() => spec.trigger === "click" && playPreview()}
@@ -185,14 +187,14 @@ export function SpikeStudio({ items, ownerMode }: { items: SpikeIcon[]; ownerMod
             size={160}
             highlightPartId={hoverPart}
             showOrigin={hoverPart !== null}
-            className="text-slate-50"
+            className="text-fg"
           />
-          <div className="absolute left-4 top-4 flex items-center gap-2 text-[12px] text-slate-400">
-            <span className="font-medium text-slate-200">{selected.name}</span>
+          <div className="absolute left-4 top-4 flex items-center gap-2 text-xs text-fg-muted">
+            <span className="font-medium text-fg">{selected.name}</span>
             <span>·</span>
             <span>{selected.variant}</span>
             {modified && (
-              <span className="rounded-md border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-300">
+              <span className="rounded-md bg-warning-subtle px-1.5 py-0.5 text-xs font-medium text-fg">
                 Modified
               </span>
             )}
@@ -203,22 +205,22 @@ export function SpikeStudio({ items, ownerMode }: { items: SpikeIcon[]; ownerMod
                 key={p.id}
                 onMouseEnter={() => setHoverPart(p.id)}
                 onMouseLeave={() => setHoverPart(null)}
-                className="rounded-lg border border-white/10 bg-black/30 px-2 py-1 text-[11px] text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200"
+                className="rounded-lg border border-line-control bg-raised px-2 py-1 text-xs text-fg hover:border-line-selected"
               >
-                {p.label} <span className="text-slate-500">{RECIPES[p.recipe].label}</span>
+                {p.label} <span className="text-fg-subtle">{RECIPES[p.recipe].label}</span>
               </span>
             ))}
-            <span className="ml-auto text-[11px] text-slate-500">
+            <span className="ml-auto text-xs text-fg-subtle">
               {spec.trigger === "hover" ? "Hover to play" : spec.trigger === "click" ? "Click to play" : spec.trigger}
             </span>
           </div>
         </div>
 
-        <details className="mt-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-sm text-slate-300">
-          <summary className="cursor-pointer select-none text-[12.5px] font-medium text-slate-300">
+        <details className="mt-4 rounded-panel border border-line bg-tile px-4 py-3 text-sm text-fg">
+          <summary className="cursor-pointer select-none text-[13px] font-medium text-fg">
             Motion spec (JSON)
           </summary>
-          <pre className="mt-3 max-h-80 overflow-auto text-[11.5px] leading-relaxed text-slate-400">
+          <pre className="mt-3 max-h-80 overflow-auto text-xs leading-relaxed text-fg-muted">
             {JSON.stringify(spec, null, 2)}
           </pre>
         </details>
@@ -234,9 +236,9 @@ export function SpikeStudio({ items, ownerMode }: { items: SpikeIcon[]; ownerMod
           onChange={(next) => setSpecs((s) => ({ ...s, [selected.key]: next }))}
           onAction={onAction}
         />
-        <DialRoot mode="inline" theme="dark" productionEnabled />
+        <DialRoot mode="inline" theme={theme} productionEnabled />
         {toast && (
-          <div className="mt-3 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-[12.5px] text-emerald-300">
+          <div className="mt-3 rounded-lg bg-track px-3 py-2 text-sm text-fg">
             {toast}
           </div>
         )}
