@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { IconAnimationConfig, IconMetadata, IconVariant } from "@/lib/types";
+import type { IconMetadata, IconVariant } from "@/lib/types";
+import type { IconMotion } from "@/lib/motion/types";
 
 export type TriggerFilter = "all" | "hover" | "click" | "loop";
 
 /** Data + filter state shared by every gallery layout, so switching layouts keeps your place. */
 export function useGallery() {
   const [icons, setIcons] = useState<IconMetadata[]>([]);
-  const [animations, setAnimations] = useState<Record<string, IconAnimationConfig>>({});
+  const [motion, setMotion] = useState<Record<string, IconMotion>>({});
   const [loading, setLoading] = useState(true);
 
   const [category, setCategory] = useState("All");
@@ -26,11 +27,11 @@ export function useGallery() {
         const data = await res.json();
         if (!alive || !data.icons) return;
         setIcons(data.icons);
-        const map: Record<string, IconAnimationConfig> = {};
-        for (const i of data.icons as (IconMetadata & { animation?: IconAnimationConfig })[]) {
-          if (i.animation) map[i.id] = i.animation;
+        const map: Record<string, IconMotion> = {};
+        for (const i of data.icons as (IconMetadata & { motion?: IconMotion })[]) {
+          if (i.motion) map[i.id] = i.motion;
         }
-        setAnimations(map);
+        setMotion(map);
       } catch (err) {
         console.error("Failed to load icons:", err);
       } finally {
@@ -61,12 +62,12 @@ export function useGallery() {
       if (category !== "All" && icon.category !== category) return false;
       if (q && !icon.name.toLowerCase().includes(q) && !icon.category.toLowerCase().includes(q)) return false;
       if (trigger !== "all") {
-        const anim = animations[icon.id]?.variants[variant];
-        if (anim && anim.trigger !== trigger) return false;
+        const spec = motion[icon.id]?.[variant];
+        if (spec && spec.trigger !== trigger) return false;
       }
       return true;
     });
-  }, [icons, animations, category, variant, query, trigger]);
+  }, [icons, motion, category, variant, query, trigger]);
 
   const selected = useMemo(
     () => filtered.find((i) => i.id === selectedId) ?? filtered[0] ?? null,
@@ -87,7 +88,7 @@ export function useGallery() {
 
   return {
     icons,
-    animations,
+    motion,
     loading,
     category,
     setCategory,

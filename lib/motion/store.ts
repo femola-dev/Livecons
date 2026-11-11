@@ -2,7 +2,7 @@
 
 import fs from "fs";
 import path from "path";
-import type { IconStyle, MotionSpec } from "./types";
+import type { IconMotion, IconStyle, MotionSpec } from "./types";
 
 const MOTION_DIR = path.join(process.cwd(), "db", "motion");
 
@@ -35,6 +35,11 @@ export function loadSpec(iconId: string, variant: IconStyle): MotionSpec | null 
   } catch {
     return null;
   }
+}
+
+/** Lined and Filled specs for one icon, keyed by style. */
+export function loadIconMotion(iconId: string): IconMotion {
+  return { Lined: loadSpec(iconId, "Lined"), Filled: loadSpec(iconId, "Filled") };
 }
 
 export function saveSpec(spec: MotionSpec): void {

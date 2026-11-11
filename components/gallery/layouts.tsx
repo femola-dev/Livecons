@@ -63,7 +63,7 @@ export function BrowseLayout({ g, searchRef }: LayoutProps) {
           <Eyebrow value={g.loading ? "…" : g.icons.length.toLocaleString()}>motion-ready icons</Eyebrow>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Discovery Gallery</h1>
           <p className="mt-3 max-w-xl text-base text-fg-muted">
-            Hover any icon to preview its motion. Open one to choreograph individual paths and export a React
+            Hover any icon to preview its motion. Open one to tune its motion and export a React
             component.
           </p>
         </div>
@@ -97,7 +97,7 @@ export function BrowseLayout({ g, searchRef }: LayoutProps) {
               <IconCard
                 key={icon.id}
                 icon={icon}
-                animation={g.animations[icon.id]}
+                motion={g.motion[icon.id]}
                 activeVariant={g.variant}
                 isGlobalStopped={g.paused}
               />
@@ -177,7 +177,7 @@ export function LibraryLayout({ g, searchRef }: LayoutProps) {
                 <IconCard
                   key={icon.id}
                   icon={icon}
-                  animation={g.animations[icon.id]}
+                  motion={g.motion[icon.id]}
                   activeVariant={g.variant}
                   isGlobalStopped={g.paused}
                   compact
@@ -224,7 +224,7 @@ export function InspectorLayout({ g, searchRef }: LayoutProps) {
                 <IconCard
                   key={icon.id}
                   icon={icon}
-                  animation={g.animations[icon.id]}
+                  motion={g.motion[icon.id]}
                   activeVariant={g.variant}
                   isGlobalStopped={g.paused}
                   compact
@@ -255,8 +255,8 @@ export function FocusLayout({ g, searchRef }: LayoutProps) {
   const icon = g.selected;
   const listRef = useRef<HTMLDivElement>(null);
   const idx = icon ? g.filtered.findIndex((i) => i.id === icon.id) : -1;
-  const animation = icon ? g.animations[icon.id] : undefined;
-  const { copy, copied, canCopy } = useCopyComponent(icon, g.variant, animation);
+  const motion = icon ? g.motion[icon.id] : undefined;
+  const { copy, copied, canCopy } = useCopyComponent(icon, g.variant, motion);
 
   useEffect(() => {
     listRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
@@ -278,7 +278,7 @@ export function FocusLayout({ g, searchRef }: LayoutProps) {
               key={i.id}
               icon={i}
               variant={g.variant}
-              animation={g.animations[i.id]}
+              motion={g.motion[i.id]}
               selected={i.id === icon?.id}
               onSelect={() => g.setSelectedId(i.id)}
               paused={g.paused}
@@ -342,7 +342,7 @@ export function FocusLayout({ g, searchRef }: LayoutProps) {
                       )}
                     </span>
                     {has ? (
-                      <Glyph icon={icon} variant={v} animation={animation} size={160} play paused={g.paused} />
+                      <Glyph icon={icon} variant={v} motion={motion} size={160} play paused={g.paused} />
                     ) : (
                       <span className="text-sm text-fg-subtle">No {v} version</span>
                     )}
@@ -372,8 +372,8 @@ export function FocusLayout({ g, searchRef }: LayoutProps) {
 export function SpotlightLayout({ g, searchRef }: LayoutProps) {
   const icon = g.selected;
   const listRef = useRef<HTMLDivElement>(null);
-  const animation = icon ? g.animations[icon.id] : undefined;
-  const { copy, copied, canCopy } = useCopyComponent(icon, g.variant, animation);
+  const motion = icon ? g.motion[icon.id] : undefined;
+  const { copy, copied, canCopy } = useCopyComponent(icon, g.variant, motion);
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
@@ -455,7 +455,7 @@ export function SpotlightLayout({ g, searchRef }: LayoutProps) {
                 key={i.id}
                 icon={i}
                 variant={g.variant}
-                animation={g.animations[i.id]}
+                motion={g.motion[i.id]}
                 selected={i.id === icon?.id}
                 onSelect={() => g.setSelectedId(i.id)}
                 paused={g.paused}

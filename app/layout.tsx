@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeProvider, themeInitScript } from "@/components/ui/Theme";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// UI font: Strichpunkt Sans, self-hosted from Google Fonts in public/fonts (see globals.css).
+// next@14's next/font/google list predates it, so it's declared with @font-face instead.
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -14,8 +15,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={mono.variable} suppressHydrationWarning>
       <head>
+        <link
+          rel="preload"
+          href="/fonts/strichpunkt-sans/strichpunkt-sans-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-app font-sans text-fg antialiased">

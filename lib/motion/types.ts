@@ -85,3 +85,6 @@ export interface MotionSpec {
   source?: string;
   updatedAt: string;
 }
+
+/** Both styles' specs for one icon, as the gallery receives them. */
+export type IconMotion = Partial<Record<IconStyle, MotionSpec | null>>;

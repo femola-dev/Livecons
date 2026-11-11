@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getAllIcons, getAllAnimations, getAllLibraries } from "@/lib/db";
+import { getAllIcons, getAllLibraries } from "@/lib/db";
+import { loadIconMotion } from "@/lib/motion/store";
 
 export async function GET(request: Request) {
   try {
@@ -9,7 +10,6 @@ export async function GET(request: Request) {
     const variant = searchParams.get("variant") as "Lined" | "Filled" | null;
 
     let icons = getAllIcons();
-    const animations = getAllAnimations();
     const libraries = getAllLibraries();
 
     if (category && category !== "All") {
@@ -29,10 +29,10 @@ export async function GET(request: Request) {
       icons = icons.filter((i) => Boolean(i.variants[variant]));
     }
 
-    // Attach animation configs
+    // Attach each icon's per-style motion spec (db/motion/**).
     const enriched = icons.map((icon) => ({
       ...icon,
-      animation: animations[icon.id] || null,
+      motion: loadIconMotion(icon.id),
     }));
 
     return NextResponse.json({

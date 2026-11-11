@@ -4,14 +4,16 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { Copy, Check, SlidersHorizontal, AlertCircle } from "lucide-react";
-import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
-import { AnimatedIcon } from "../AnimatedIcon";
-import { generateReactFramerComponent } from "@/lib/codegen";
+import type { IconMetadata, IconVariant } from "@/lib/types";
+import type { IconMotion } from "@/lib/motion/types";
+import { generateSpecComponent } from "@/lib/codegen/spec";
+import { Glyph } from "./parts";
 import { cn } from "@/lib/cn";
 
 interface IconCardProps {
   icon: IconMetadata;
-  animation?: IconAnimationConfig | null;
+  /** Lined + Filled motion specs; the tile plays the one for `activeVariant`. */
+  motion?: IconMotion | null;
   activeVariant: IconVariant;
   isGlobalStopped?: boolean;
   /** When set, clicking the tile selects it instead of opening the Studio. */
@@ -41,7 +43,7 @@ const actionClass =
  */
 export const IconCard: React.FC<IconCardProps> = ({
   icon,
-  animation,
+  motion: iconMotion,
   activeVariant,
   isGlobalStopped = false,
   onSelect,
@@ -52,7 +54,7 @@ export const IconCard: React.FC<IconCardProps> = ({
   const [active, setActive] = useState(false);
 
   const variantData = icon.variants[activeVariant];
-  const variantAnim = animation?.variants[activeVariant];
+  const spec = iconMotion?.[activeVariant] ?? null;
 
   if (!variantData) {
     return (
@@ -65,8 +67,8 @@ export const IconCard: React.FC<IconCardProps> = ({
   const detailUrl = `/icon/${icon.library}/${encodeURIComponent(icon.category)}/${encodeURIComponent(icon.name)}`;
 
   const handleCopy = () => {
-    if (!variantAnim) return;
-    navigator.clipboard.writeText(generateReactFramerComponent(icon, activeVariant, variantAnim));
+    if (!spec) return;
+    navigator.clipboard.writeText(generateSpecComponent(icon, activeVariant, spec));
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -130,13 +132,13 @@ export const IconCard: React.FC<IconCardProps> = ({
           selected ? "text-fg-accent" : "text-fg"
         )}
       >
-        <AnimatedIcon
-          paths={variantData.paths}
-          viewBox={variantData.viewBox}
-          animation={variantAnim}
+        <Glyph
+          icon={icon}
+          variant={activeVariant}
+          motion={iconMotion ?? undefined}
           size={compact ? 28 : 36}
-          isStopped={isGlobalStopped}
-          triggerOverride={active ? "always" : undefined}
+          play={active}
+          paused={isGlobalStopped}
         />
       </div>
 

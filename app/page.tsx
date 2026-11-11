@@ -10,6 +10,13 @@ import {
   LibraryLayout,
   SpotlightLayout,
 } from "@/components/gallery/layouts";
+import {
+  BoardLayout,
+  CanvasLayout,
+  CustomizeLayout,
+  GuidedLayout,
+  WorkspaceLayout,
+} from "@/components/gallery/modular-layouts";
 
 const VIEWS = {
   browse: BrowseLayout,
@@ -17,6 +24,11 @@ const VIEWS = {
   inspector: InspectorLayout,
   focus: FocusLayout,
   spotlight: SpotlightLayout,
+  workspace: WorkspaceLayout,
+  canvas: CanvasLayout,
+  customize: CustomizeLayout,
+  guided: GuidedLayout,
+  board: BoardLayout,
 };
 
 export default function GalleryPage() {

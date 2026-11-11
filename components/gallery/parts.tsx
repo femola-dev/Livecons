@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, RotateCw, SearchX, SlidersHorizontal } from "lucide-react";
-import type { IconAnimationConfig, IconMetadata, IconVariant } from "@/lib/types";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
-import { generateReactFramerComponent } from "@/lib/codegen";
+import type { IconMetadata, IconVariant } from "@/lib/types";
+import type { IconMotion, MotionSpec } from "@/lib/motion/types";
+import { RECIPES } from "@/lib/motion/recipes";
+import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
+import { generateSpecComponent } from "@/lib/codegen/spec";
 import { cn } from "@/lib/cn";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Chip, Segmented } from "@/components/ui/Controls";
@@ -96,48 +98,84 @@ export function GridSkeleton({ count = 14, className }: { count?: number; classN
 
 /* ------------------------------------------------------------ copy */
 
-export function useCopyComponent(icon: IconMetadata | null, variant: IconVariant, animation?: IconAnimationConfig) {
+export function useCopyComponent(icon: IconMetadata | null, variant: IconVariant, motion?: IconMotion) {
   const [copied, setCopied] = useState(false);
-  const anim = animation?.variants[variant];
+  const spec = motion?.[variant];
   const copy = () => {
-    if (!icon || !anim || !icon.variants[variant]) return;
-    navigator.clipboard.writeText(generateReactFramerComponent(icon, variant, anim));
+    if (!icon || !spec || !icon.variants[variant]) return;
+    navigator.clipboard.writeText(generateSpecComponent(icon, variant, spec));
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };
-  return { copy, copied, canCopy: Boolean(icon && anim && icon.variants[variant]) };
+  return { copy, copied, canCopy: Boolean(icon && spec && icon.variants[variant]) };
 }
+
+/** Recipes that stay in their end pose until released (e.g. a gear turned 120°). */
+export const specHolds = (spec: MotionSpec | null | undefined) =>
+  Boolean(spec?.parts.some((p) => RECIPES[p.recipe].hold));
+
+/** "Ring + Nudge" — the recipes a spec uses, for captions. */
+export const specSummary = (spec: MotionSpec | null | undefined) =>
+  spec ? Array.from(new Set(spec.parts.map((p) => RECIPES[p.recipe].label))).join(" + ") : "";
 
 /* ------------------------------------------------------------ glyph */
 
-/** Static or playing glyph for list rows and previews. */
+/**
+ * An icon on its per-icon MotionSpec. The parent decides when it plays (`play` is true while
+ * its tile or row is hovered/selected), so the whole tile is the hover target.
+ * Loop icons keep looping at rest unless previews are paused.
+ * `release` lets go of hold recipes after a beat, for previews that play on their own.
+ */
 export function Glyph({
   icon,
   variant,
-  animation,
+  motion,
   size,
   play = false,
   paused = false,
+  release = false,
+  strokeWidth,
   className,
 }: {
   icon: IconMetadata;
   variant: IconVariant;
-  animation?: IconAnimationConfig;
+  motion?: IconMotion;
   size: number;
   play?: boolean;
   paused?: boolean;
+  release?: boolean;
+  /** Overrides the stroke width of Lined paths. */
+  strokeWidth?: number;
   className?: string;
 }) {
+  const ref = useRef<LiveIconHandle>(null);
   const data = icon.variants[variant];
+  const spec = motion?.[variant] ?? null;
+  const loops = spec?.trigger === "loop";
+
+  useEffect(() => {
+    const h = ref.current;
+    if (!h) return;
+    if (paused || !(play || loops)) {
+      h.stopAnimation();
+      return;
+    }
+    h.startAnimation();
+    if (release && !loops && specHolds(spec)) {
+      const t = window.setTimeout(() => ref.current?.stopAnimation(), 1100);
+      return () => window.clearTimeout(t);
+    }
+  }, [play, paused, loops, release, spec]);
+
   if (!data) return <span className="text-xs text-fg-subtle">—</span>;
   return (
-    <AnimatedIcon
+    <LiveIcon
+      ref={ref}
       paths={data.paths}
       viewBox={data.viewBox}
-      animation={animation?.variants[variant]}
+      spec={spec}
       size={size}
-      isStopped={paused}
-      triggerOverride={play ? "always" : undefined}
+      strokeWidth={strokeWidth}
       className={className}
     />
   );
@@ -150,13 +188,13 @@ export const IconRow = React.forwardRef<
   {
     icon: IconMetadata;
     variant: IconVariant;
-    animation?: IconAnimationConfig;
+    motion?: IconMotion;
     selected: boolean;
     onSelect: () => void;
     paused?: boolean;
     trailing?: React.ReactNode;
   }
->(function IconRow({ icon, variant, animation, selected, onSelect, paused, trailing }, ref) {
+>(function IconRow({ icon, variant, motion, selected, onSelect, paused, trailing }, ref) {
   const [hover, setHover] = useState(false);
   return (
     <button
@@ -178,7 +216,7 @@ export const IconRow = React.forwardRef<
           selected ? "border-line-selected bg-app text-fg-accent" : "border-line bg-tile text-fg"
         )}
       >
-        <Glyph icon={icon} variant={variant} animation={animation} size={18} play={hover || selected} paused={paused} />
+        <Glyph icon={icon} variant={variant} motion={motion} size={18} play={hover} paused={paused} />
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn("block truncate", selected && "font-medium")}>{icon.name}</span>
@@ -206,8 +244,8 @@ export function IconDetail({
   compact?: boolean;
 }) {
   const [replay, setReplay] = useState(0);
-  const animation = icon ? g.animations[icon.id] : undefined;
-  const { copy, copied, canCopy } = useCopyComponent(icon, g.variant, animation);
+  const motion = icon ? g.motion[icon.id] : undefined;
+  const { copy, copied, canCopy } = useCopyComponent(icon, g.variant, motion);
 
   useEffect(() => setReplay((r) => r + 1), [icon?.id, g.variant]);
 
@@ -216,14 +254,13 @@ export function IconDetail({
   }
 
   const data = icon.variants[g.variant];
-  const anim = animation?.variants[g.variant];
-  const animatedPaths = new Set(anim?.pathAnimations.map((a) => a.pathId));
+  const spec = motion?.[g.variant] ?? null;
 
   return (
     <div className="flex flex-col gap-5">
       <div className={cn("canvas-dots relative flex items-center justify-center rounded-panel border border-line text-fg", stageClassName ?? "h-64")}>
         <div key={replay}>
-          <Glyph icon={icon} variant={g.variant} animation={animation} size={compact ? 96 : 128} play paused={g.paused} />
+          <Glyph icon={icon} variant={g.variant} motion={motion} size={compact ? 96 : 128} play release paused={g.paused} />
         </div>
         <Button
           variant="secondary"
@@ -242,7 +279,7 @@ export function IconDetail({
           <h2 className="truncate text-lg font-semibold tracking-tight text-fg">{icon.name}</h2>
           <p className="text-sm text-fg-muted">
             {icon.category} · {g.variant}
-            {anim && <> · plays on {anim.trigger}</>}
+            {spec && <> · {specSummary(spec)} on {spec.trigger}</>}
           </p>
         </div>
         {data && (
@@ -263,20 +300,21 @@ export function IconDetail({
         </Link>
       </div>
 
-      {!compact && data && (
+      {!compact && spec && (
         <div>
-          <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-fg-subtle">Paths</p>
+          <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-fg-subtle">Moving parts</p>
           <ul className="flex flex-wrap gap-1.5">
-            {data.paths.map((p) => (
+            {spec.parts.map((p) => (
               <li
                 key={p.id}
                 className={cn(
                   "inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-xs",
-                  animatedPaths.has(p.id) ? "border-accent/30 bg-accent-subtle text-fg-accent" : "border-line text-fg-muted"
+                  p.recipe === "none" ? "border-line text-fg-muted" : "border-accent/30 bg-accent-subtle text-fg-accent"
                 )}
               >
-                {animatedPaths.has(p.id) && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+                {p.recipe !== "none" && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
                 {p.label}
+                <span className="text-fg-subtle">{RECIPES[p.recipe].label}</span>
               </li>
             ))}
           </ul>
