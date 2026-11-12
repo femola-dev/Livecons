@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 2
+        "dim": 0.15,
+        "flashes": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.65,
+        "duration": 1.235,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 2
+        "dim": 0.15,
+        "flashes": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.65,
+        "duration": 1.235,
         "ease": [
           0.37,
           0,
@@ -57,11 +59,40 @@
           1
         ]
       },
-      "delay": 0.09
+      "delay": 0.135
+    },
+    {
+      "id": "low-3",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.255
     }
   ],
   "status": "custom",
   "source": "curated:v1/low",
   "intent": "The remaining charge gives two restrained warning pulses.",
-  "updatedAt": "2026-11-12T20:46:09.528Z"
+  "updatedAt": "2026-11-12T21:32:39.665Z"
 }

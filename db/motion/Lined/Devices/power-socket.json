@@ -15,12 +15,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.045,
-        "beats": 1
+        "amount": 0.081,
+        "beats": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/pulse",
   "intent": "A single connected-power acknowledgement.",
-  "updatedAt": "2026-11-12T20:46:09.532Z"
+  "updatedAt": "2026-11-12T21:26:51.747Z"
 }

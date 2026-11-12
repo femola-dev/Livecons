@@ -18,12 +18,13 @@
       },
       "recipe": "ring",
       "params": {
-        "amount": 6,
-        "swings": 3
+        "amount": 9,
+        "swings": 3,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.64,
+        "duration": 1.216,
         "ease": [
           0.37,
           0,
@@ -45,12 +46,13 @@
       },
       "recipe": "ring",
       "params": {
-        "amount": 6,
-        "swings": 3
+        "amount": 9,
+        "swings": 3,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.64,
+        "duration": 1.216,
         "ease": [
           0.37,
           0,
@@ -58,11 +60,11 @@
           1
         ]
       },
-      "delay": 0.04
+      "delay": 0.06
     }
   ],
   "status": "custom",
   "source": "curated:v1/ring",
   "intent": "A soft bell sway lets the snooze mark remain legible.",
-  "updatedAt": "2026-11-12T20:46:09.552Z"
+  "updatedAt": "2026-11-12T21:26:51.793Z"
 }

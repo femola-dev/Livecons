@@ -15,12 +15,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 1.7,
-        "grow": 0.015
+        "distance": 4.25,
+        "grow": 0.015,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/bounce",
   "intent": "A compact basketball bounce with the seam geometry retained.",
-  "updatedAt": "2026-11-12T20:46:09.565Z"
+  "updatedAt": "2026-11-12T21:26:51.836Z"
 }

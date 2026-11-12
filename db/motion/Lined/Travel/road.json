@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -46,12 +48,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -59,7 +63,7 @@
           1
         ]
       },
-      "delay": 0.045
+      "delay": 0.068
     },
     {
       "id": "down-3",
@@ -74,12 +78,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -87,11 +93,39 @@
           1
         ]
       },
-      "delay": 0.09
+      "delay": 0.135
+    },
+    {
+      "id": "down-4",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.24
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.255
     }
   ],
   "status": "custom",
   "source": "curated:v1/down",
   "intent": "Lane markers advance inside the stationary road edges.",
-  "updatedAt": "2026-11-12T20:46:09.568Z"
+  "updatedAt": "2026-11-12T21:32:39.730Z"
 }

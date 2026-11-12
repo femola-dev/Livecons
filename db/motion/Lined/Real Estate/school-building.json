@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "x",
-        "amount": -0.09
+        "amount": -0.153,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.65,
+        "duration": 1.235,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,45 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "flag-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-3",
+        "path-4",
+        "path-5",
+        "path-6",
+        "path-7",
+        "path-8"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/flag",
   "intent": "The school flag flexes above its stationary pole and building.",
-  "updatedAt": "2026-11-12T20:46:09.564Z"
+  "updatedAt": "2026-11-12T21:32:39.722Z"
 }

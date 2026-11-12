@@ -18,11 +18,12 @@
       },
       "recipe": "orbit",
       "params": {
-        "degrees": 360
+        "degrees": 360,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.82,
+        "duration": 1.3,
         "ease": [
           0.37,
           0,
@@ -36,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/clock",
   "intent": "The hands advance together around the clock face.",
-  "updatedAt": "2026-11-12T20:46:09.554Z"
+  "updatedAt": "2026-11-12T21:26:51.800Z"
 }

@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.16
+        "amount": -0.272,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,40 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "flap-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12.01,
+        "y": 19.75
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/flap",
   "intent": "The top flap folds inward from its top edge.",
-  "updatedAt": "2026-11-12T20:46:09.530Z"
+  "updatedAt": "2026-11-12T21:32:39.667Z"
 }

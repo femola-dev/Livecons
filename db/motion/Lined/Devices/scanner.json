@@ -17,11 +17,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -30,10 +31,40 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "scan-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 20.11
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/scan",
   "intent": "The scan line passes across the stationary scanner bed.",
-  "updatedAt": "2026-11-12T20:46:09.533Z"
+  "updatedAt": "2026-11-12T21:32:39.671Z"
 }

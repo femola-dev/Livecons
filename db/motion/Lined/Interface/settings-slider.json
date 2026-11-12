@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "left",
-        "distance": 1,
-        "overshoot": 0.12
+        "distance": 2.2,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -46,12 +48,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 1,
-        "overshoot": 0.12
+        "distance": 2.2,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -59,7 +63,7 @@
           1
         ]
       },
-      "delay": 0.07
+      "delay": 0.105
     },
     {
       "id": "sliders-3",
@@ -74,12 +78,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "left",
-        "distance": 1,
-        "overshoot": 0.12
+        "distance": 2.2,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -87,11 +93,11 @@
           1
         ]
       },
-      "delay": 0.14
+      "delay": 0.21
     }
   ],
   "status": "custom",
   "source": "curated:v1/sliders",
   "intent": "Slider controls answer in alternating directions.",
-  "updatedAt": "2026-11-12T20:46:09.559Z"
+  "updatedAt": "2026-11-12T21:26:51.815Z"
 }

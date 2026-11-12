@@ -20,12 +20,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up-right",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 1.76,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -50,12 +52,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down-left",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 1.76,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -63,11 +67,39 @@
           1
         ]
       },
-      "delay": 0.035
+      "delay": 0.053
+    },
+    {
+      "id": "expand-3",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12.005,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.173
     }
   ],
   "status": "custom",
   "source": "curated:v1/expand",
   "intent": "Opposite arrowheads separate along the diagonal inside the ring.",
-  "updatedAt": "2026-11-12T20:46:09.552Z"
+  "updatedAt": "2026-11-12T21:32:39.696Z"
 }

@@ -16,12 +16,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 1,
-        "overshoot": 0.12
+        "distance": 2.2,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -35,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/right",
   "intent": "A concise forward playback cue. The Filled artwork is one compound silhouette, so it responds as one piece.",
-  "updatedAt": "2026-11-12T20:46:09.558Z"
+  "updatedAt": "2026-11-12T21:32:39.709Z"
 }

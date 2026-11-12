@@ -19,11 +19,12 @@
       "recipe": "pop",
       "params": {
         "amount": 0,
-        "squash": 0.08
+        "squash": 0.2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -32,10 +33,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "press-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12.005,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/press",
   "intent": "A concise keyboard press within the keycap.",
-  "updatedAt": "2026-11-12T20:46:09.552Z"
+  "updatedAt": "2026-11-12T21:32:39.695Z"
 }

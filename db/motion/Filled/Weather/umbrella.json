@@ -15,11 +15,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 4
+        "amount": 8.8,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -33,5 +34,5 @@
   "status": "custom",
   "source": "curated:v1/sway",
   "intent": "Canopy, shaft, and hook rock as one connected umbrella. The Filled artwork is one compound silhouette, so it responds as one piece.",
-  "updatedAt": "2026-11-12T20:46:09.571Z"
+  "updatedAt": "2026-11-12T21:26:51.851Z"
 }

@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "left",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 1.76,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -46,12 +48,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 1.76,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -59,11 +63,11 @@
           1
         ]
       },
-      "delay": 0.035
+      "delay": 0.053
     }
   ],
   "status": "custom",
   "source": "curated:v1/split-x",
   "intent": "The paired exchange arrows answer in opposite directions.",
-  "updatedAt": "2026-11-12T20:46:09.541Z"
+  "updatedAt": "2026-11-12T21:26:51.772Z"
 }

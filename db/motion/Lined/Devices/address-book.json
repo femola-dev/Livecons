@@ -17,11 +17,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -43,11 +44,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -55,7 +57,7 @@
           1
         ]
       },
-      "delay": 0.065
+      "delay": 0.098
     },
     {
       "id": "rows-3",
@@ -69,11 +71,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -81,11 +84,42 @@
           1
         ]
       },
-      "delay": 0.13
+      "delay": 0.195
+    },
+    {
+      "id": "rows-4",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.315
     }
   ],
   "status": "custom",
   "source": "curated:v1/rows",
   "intent": "The contact details appear in reading order; binding stays fixed.",
-  "updatedAt": "2026-11-12T20:46:09.528Z"
+  "updatedAt": "2026-11-12T21:32:39.664Z"
 }

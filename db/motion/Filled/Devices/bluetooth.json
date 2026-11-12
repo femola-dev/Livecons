@@ -15,12 +15,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.05,
-        "beats": 1
+        "amount": 0.09,
+        "beats": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/pulse",
   "intent": "A concise pairing pulse with the runes intact. The Filled artwork is one compound silhouette, so it responds as one piece.",
-  "updatedAt": "2026-11-12T20:46:09.528Z"
+  "updatedAt": "2026-11-12T21:26:51.737Z"
 }

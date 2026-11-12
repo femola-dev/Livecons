@@ -15,12 +15,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.045,
-        "beats": 1
+        "amount": 0.081,
+        "beats": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/breathe",
   "intent": "A compact hold response retains the complete hand silhouette.",
-  "updatedAt": "2026-11-12T20:46:09.541Z"
+  "updatedAt": "2026-11-12T21:26:51.771Z"
 }

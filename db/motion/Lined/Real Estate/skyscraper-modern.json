@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.6,
-        "flashes": 1
+        "dim": 0.36,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.48,
+        "duration": 0.912,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.6,
-        "flashes": 1
+        "dim": 0.36,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.48,
+        "duration": 0.912,
         "ease": [
           0.37,
           0,
@@ -57,11 +59,42 @@
           1
         ]
       },
-      "delay": 0.045
+      "delay": 0.068
+    },
+    {
+      "id": "shine-3",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.188
     }
   ],
   "status": "custom",
   "source": "curated:v1/shine",
   "intent": "A short window highlight keeps the building planted.",
-  "updatedAt": "2026-11-12T20:46:09.565Z"
+  "updatedAt": "2026-11-12T21:32:39.723Z"
 }

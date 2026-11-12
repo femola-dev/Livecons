@@ -17,12 +17,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.032
+      "delay": 0.048
     },
     {
       "id": "typing-3",
@@ -71,12 +73,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -84,7 +87,7 @@
           1
         ]
       },
-      "delay": 0.064
+      "delay": 0.096
     },
     {
       "id": "typing-4",
@@ -98,12 +101,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -111,7 +115,7 @@
           1
         ]
       },
-      "delay": 0.096
+      "delay": 0.144
     },
     {
       "id": "typing-5",
@@ -125,12 +129,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -138,7 +143,7 @@
           1
         ]
       },
-      "delay": 0.128
+      "delay": 0.192
     },
     {
       "id": "typing-6",
@@ -152,12 +157,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -165,7 +171,7 @@
           1
         ]
       },
-      "delay": 0.16
+      "delay": 0.24
     },
     {
       "id": "typing-7",
@@ -179,12 +185,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -192,7 +199,7 @@
           1
         ]
       },
-      "delay": 0.192
+      "delay": 0.288
     },
     {
       "id": "typing-8",
@@ -206,12 +213,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -219,7 +227,7 @@
           1
         ]
       },
-      "delay": 0.224
+      "delay": 0.336
     },
     {
       "id": "typing-9",
@@ -233,12 +241,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -246,7 +255,7 @@
           1
         ]
       },
-      "delay": 0.256
+      "delay": 0.384
     },
     {
       "id": "typing-10",
@@ -260,12 +269,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -273,7 +283,7 @@
           1
         ]
       },
-      "delay": 0.288
+      "delay": 0.4
     },
     {
       "id": "typing-11",
@@ -287,12 +297,13 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.045,
-        "squash": 0.11
+        "amount": 0.104,
+        "squash": 0.275,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -300,11 +311,42 @@
           1
         ]
       },
-      "delay": 0.32
+      "delay": 0.4
+    },
+    {
+      "id": "typing-12",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12.005,
+        "y": 21.26
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.4
     }
   ],
   "status": "custom",
   "source": "curated:v1/typing",
   "intent": "Date cells acknowledge in reading order beneath fixed bindings.",
-  "updatedAt": "2026-11-12T20:46:09.553Z"
+  "updatedAt": "2026-11-12T21:32:39.698Z"
 }

@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.6,
-        "flashes": 1
+        "dim": 0.36,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -36,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/thermal",
   "intent": "The mercury stem responds upward from its bulb.",
-  "updatedAt": "2026-11-12T20:46:09.570Z"
+  "updatedAt": "2026-11-12T21:26:51.850Z"
 }

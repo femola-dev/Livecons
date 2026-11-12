@@ -15,7 +15,8 @@
       },
       "recipe": "orbit",
       "params": {
-        "degrees": 360
+        "degrees": 360,
+        "expressive": false
       },
       "transition": {
         "type": "easing",
@@ -33,5 +34,5 @@
   "status": "custom",
   "source": "curated:v1/loading",
   "intent": "A continuous even-speed rotation reserved for loading. The Filled artwork is one compound silhouette, so it responds as one piece.",
-  "updatedAt": "2026-11-12T20:46:09.557Z"
+  "updatedAt": "2026-11-12T21:26:51.809Z"
 }

@@ -19,12 +19,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up-right",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -33,10 +35,42 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "up-right-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-5",
+        "path-6"
+      ],
+      "origin": {
+        "x": 9.96,
+        "y": 21.98
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/up-right",
   "intent": "The sell arrow travels away from the stationary coin.",
-  "updatedAt": "2026-11-12T20:46:09.543Z"
+  "updatedAt": "2026-11-12T21:32:39.684Z"
 }

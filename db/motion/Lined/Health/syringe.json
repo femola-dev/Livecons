@@ -19,12 +19,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down-left",
-        "distance": 1,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -33,10 +35,43 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "down-left-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-3",
+        "path-5",
+        "path-6",
+        "path-7"
+      ],
+      "origin": {
+        "x": 10.54,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/down-left",
   "intent": "The plunger presses toward the needle while the barrel stays put. Filled: the fused silhouette makes a short cue along the needle axis.",
-  "updatedAt": "2026-11-12T20:58:34.886Z"
+  "updatedAt": "2026-11-12T21:32:39.693Z"
 }

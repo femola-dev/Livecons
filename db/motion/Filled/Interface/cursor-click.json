@@ -18,11 +18,12 @@
       "recipe": "pop",
       "params": {
         "amount": 0,
-        "squash": 0.08
+        "squash": 0.2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.38,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -48,12 +49,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
-        "flashes": 1
+        "dim": 0.09,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.4,
+        "duration": 0.76,
         "ease": [
           0.37,
           0,
@@ -61,11 +63,11 @@
           1
         ]
       },
-      "delay": 0.1
+      "delay": 0.15
     }
   ],
   "status": "custom",
   "source": "curated:v1/click",
   "intent": "The cursor presses once, followed by a short ray response.",
-  "updatedAt": "2026-11-12T20:46:09.554Z"
+  "updatedAt": "2026-11-12T21:26:51.801Z"
 }

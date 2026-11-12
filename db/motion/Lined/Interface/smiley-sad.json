@@ -18,11 +18,12 @@
       },
       "recipe": "blink",
       "params": {
-        "squeeze": 0.15
+        "squeeze": 0.15,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.42,
+        "duration": 0.798,
         "ease": [
           0.37,
           0,
@@ -45,12 +46,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.35,
-        "overshoot": 0
+        "distance": 0.77,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -58,11 +61,39 @@
           1
         ]
       },
-      "delay": 0.1
+      "delay": 0.15
+    },
+    {
+      "id": "sad-3",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.27
     }
   ],
   "status": "custom",
   "source": "curated:v1/sad",
   "intent": "A slower blink and a restrained downward expression.",
-  "updatedAt": "2026-11-12T20:46:09.559Z"
+  "updatedAt": "2026-11-12T21:32:39.711Z"
 }

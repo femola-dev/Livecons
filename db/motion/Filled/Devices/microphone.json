@@ -17,12 +17,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.06,
-        "beats": 2
+        "amount": 0.108,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "drum-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 11.77,
+        "y": 22
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/drum",
   "intent": "A short recording pulse in the capsule, keeping its stand still.",
-  "updatedAt": "2026-11-12T20:46:09.531Z"
+  "updatedAt": "2026-11-12T21:32:39.669Z"
 }

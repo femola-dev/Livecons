@@ -16,12 +16,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up-right",
-        "distance": 0.9,
-        "overshoot": 0.12
+        "distance": 1.98,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -35,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/up-right",
   "intent": "The complete fish swims along its drawn diagonal.",
-  "updatedAt": "2026-11-12T20:46:09.545Z"
+  "updatedAt": "2026-11-12T21:32:39.686Z"
 }

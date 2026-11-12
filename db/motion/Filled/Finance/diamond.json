@@ -20,14 +20,14 @@
         "x": 12.02,
         "y": 11.31
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.1,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -36,10 +36,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "twinkle-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 22
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/twinkle",
   "intent": "The joined gemstone glints inside its fixed ring.",
-  "updatedAt": "2026-11-12T20:46:09.541Z"
+  "updatedAt": "2026-11-12T21:32:39.681Z"
 }

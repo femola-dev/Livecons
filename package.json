@@ -11,7 +11,8 @@
     "motion:generate": "tsx scripts/generate-motion.ts",
     "check:workspace": "node --import tsx scripts/check-workspace-export.ts",
     "motion:curate": "tsx scripts/curate-motion.ts",
-    "motion:check": "tsx scripts/check-curated-motion.ts"
+    "motion:check": "tsx scripts/check-curated-motion.ts",
+    "motion:filmstrip": "tsx scripts/curation/filmstrip.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

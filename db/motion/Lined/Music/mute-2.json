@@ -18,12 +18,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.35,
-        "flashes": 1
+        "dim": 0.21,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.48,
+        "duration": 0.912,
         "ease": [
           0.37,
           0,
@@ -32,10 +33,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "alert-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 9.055,
+        "y": 19.371
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/alert",
   "intent": "Only the mute cross acknowledges beside the still speaker.",
-  "updatedAt": "2026-11-12T20:46:09.561Z"
+  "updatedAt": "2026-11-12T21:32:39.716Z"
 }

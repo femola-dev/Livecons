@@ -15,12 +15,13 @@
       },
       "recipe": "ring",
       "params": {
-        "amount": 6,
-        "swings": 3
+        "amount": 9,
+        "swings": 3,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.64,
+        "duration": 1.216,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/swing",
   "intent": "A small paperclip swing from its top attachment.",
-  "updatedAt": "2026-11-12T20:46:09.552Z"
+  "updatedAt": "2026-11-12T21:26:51.796Z"
 }

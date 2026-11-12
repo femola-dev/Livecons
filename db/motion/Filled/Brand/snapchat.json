@@ -15,11 +15,12 @@
       },
       "recipe": "float",
       "params": {
-        "distance": 0.8
+        "distance": 1.6,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.86,
+        "duration": 1.3,
         "ease": [
           0.37,
           0,
@@ -33,5 +34,5 @@
   "status": "custom",
   "source": "curated:v1/float",
   "intent": "A quiet ghost-like hover and return. The Filled artwork is one compound silhouette, so it responds as one piece.",
-  "updatedAt": "2026-11-12T20:46:09.527Z"
+  "updatedAt": "2026-11-12T21:26:51.732Z"
 }

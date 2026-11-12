@@ -17,11 +17,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": true
+        "reverse": true,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.18,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -43,11 +44,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": true
+        "reverse": true,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.28,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -55,11 +57,11 @@
           1
         ]
       },
-      "delay": 0.15
+      "delay": 0.225
     }
   ],
   "status": "custom",
   "source": "curated:v1/check",
   "intent": "The short stroke leads into the longer confirmation stroke.",
-  "updatedAt": "2026-11-12T20:46:09.553Z"
+  "updatedAt": "2026-11-12T21:26:51.799Z"
 }

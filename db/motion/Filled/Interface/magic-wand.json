@@ -17,11 +17,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": -7
+        "amount": -15.4,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -44,14 +45,14 @@
         "x": 18.408,
         "y": 5.592
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.14,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -59,11 +60,11 @@
           1
         ]
       },
-      "delay": 0.13
+      "delay": 0.195
     }
   ],
   "status": "custom",
   "source": "curated:v1/wand",
   "intent": "The wand flicks first and its sparks follow.",
-  "updatedAt": "2026-11-12T20:46:09.557Z"
+  "updatedAt": "2026-11-12T21:26:51.811Z"
 }

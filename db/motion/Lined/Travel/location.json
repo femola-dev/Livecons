@@ -18,12 +18,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.7,
-        "grow": 0
+        "distance": 1.75,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -32,10 +33,40 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "hop-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 20.34
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/hop",
   "intent": "The position pin lifts above the stationary map.",
-  "updatedAt": "2026-11-12T20:46:09.568Z"
+  "updatedAt": "2026-11-12T21:32:39.729Z"
 }

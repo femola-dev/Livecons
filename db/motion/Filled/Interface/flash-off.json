@@ -13,14 +13,15 @@
         "x": 12,
         "y": 11.999
       },
-      "recipe": "fade",
+      "recipe": "pop",
       "params": {
-        "dim": 0.6,
-        "flashes": 1
+        "amount": 0.161,
+        "squash": 0.125,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/off",
   "intent": "The bolt dims while the slash strikes through it. Filled: the fused silhouette gives one muted pulse.",
-  "updatedAt": "2026-11-12T20:58:34.899Z"
+  "updatedAt": "2026-11-12T21:26:51.804Z"
 }

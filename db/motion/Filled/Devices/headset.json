@@ -15,12 +15,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.07,
-        "beats": 2
+        "amount": 0.126,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/drum",
   "intent": "Two quiet earcup beats with the headset intact. The Filled artwork is one compound silhouette, so it responds as one piece.",
-  "updatedAt": "2026-11-12T20:46:09.530Z"
+  "updatedAt": "2026-11-12T21:26:51.742Z"
 }

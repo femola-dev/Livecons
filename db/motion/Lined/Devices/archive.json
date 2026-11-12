@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.8,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -32,10 +34,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "down-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 20.11
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/down",
   "intent": "The drawer gives a short receiving motion.",
-  "updatedAt": "2026-11-12T20:46:09.528Z"
+  "updatedAt": "2026-11-12T21:32:39.665Z"
 }

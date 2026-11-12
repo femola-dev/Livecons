@@ -20,12 +20,13 @@
       },
       "recipe": "ring",
       "params": {
-        "amount": 7,
-        "swings": 3
+        "amount": 10.5,
+        "swings": 3,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 1.14,
         "ease": [
           0.37,
           0,
@@ -47,11 +48,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.34,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -59,11 +61,11 @@
           1
         ]
       },
-      "delay": 0.08
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/bell-off",
   "intent": "The silenced bell tries a small ring while the slash strikes through it. Filled: the fused silhouette gives one muted pulse.",
-  "updatedAt": "2026-11-12T20:58:34.888Z"
+  "updatedAt": "2026-11-12T21:26:51.793Z"
 }

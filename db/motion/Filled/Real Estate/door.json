@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "x",
-        "amount": -0.16
+        "amount": -0.272,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "door-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 7.355,
+        "y": 20.95
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/door",
   "intent": "The complete door folds slightly about its left hinge.",
-  "updatedAt": "2026-11-12T20:46:09.564Z"
+  "updatedAt": "2026-11-12T21:32:39.721Z"
 }

@@ -17,12 +17,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.08,
-        "beats": 1
+        "amount": 0.144,
+        "beats": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,39 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "pulse-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 9.12,
+        "y": 18.999
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/pulse",
   "intent": "The minus gives a restrained volume-down response.",
-  "updatedAt": "2026-11-12T20:46:09.563Z"
+  "updatedAt": "2026-11-12T21:32:39.718Z"
 }

@@ -16,11 +16,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": 0.09
+        "amount": 0.153,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/flicker",
   "intent": "A small flame stretch from its base.",
-  "updatedAt": "2026-11-12T20:46:09.527Z"
+  "updatedAt": "2026-11-12T21:26:51.733Z"
 }

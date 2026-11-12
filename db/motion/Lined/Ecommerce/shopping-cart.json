@@ -16,12 +16,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 1.1,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -43,11 +45,12 @@
       },
       "recipe": "orbit",
       "params": {
-        "degrees": 360
+        "degrees": 360,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.62,
+        "duration": 1.178,
         "ease": [
           0.37,
           0,
@@ -69,11 +72,12 @@
       },
       "recipe": "orbit",
       "params": {
-        "degrees": 360
+        "degrees": 360,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.62,
+        "duration": 1.178,
         "ease": [
           0.37,
           0,
@@ -87,5 +91,5 @@
   "status": "custom",
   "source": "curated:v1/vehicle",
   "intent": "A compact roll keeps the handle and basket connected.",
-  "updatedAt": "2026-11-12T20:46:09.539Z"
+  "updatedAt": "2026-11-12T21:26:51.765Z"
 }

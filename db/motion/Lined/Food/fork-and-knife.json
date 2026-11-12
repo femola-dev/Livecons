@@ -18,11 +18,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": -4
+        "amount": -8.8,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -45,11 +46,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 4
+        "amount": 8.8,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -57,11 +59,11 @@
           1
         ]
       },
-      "delay": 0.09
+      "delay": 0.135
     }
   ],
   "status": "custom",
   "source": "curated:v1/cutlery",
   "intent": "Each utensil acknowledges as a complete connected object.",
-  "updatedAt": "2026-11-12T20:46:09.545Z"
+  "updatedAt": "2026-11-12T21:26:51.781Z"
 }

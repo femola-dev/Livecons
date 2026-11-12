@@ -20,11 +20,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 4
+        "amount": 8.8,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -38,5 +39,5 @@
   "status": "custom",
   "source": "curated:v1/sway",
   "intent": "The fronds sway from their crown; the trunk stays planted.",
-  "updatedAt": "2026-11-12T20:46:09.568Z"
+  "updatedAt": "2026-11-12T21:26:51.843Z"
 }

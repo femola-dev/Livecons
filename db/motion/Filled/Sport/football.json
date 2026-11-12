@@ -15,11 +15,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 18
+        "amount": 30,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.62,
+        "duration": 1.178,
         "ease": [
           0.37,
           0,
@@ -33,5 +34,5 @@
   "status": "custom",
   "source": "curated:v1/roll",
   "intent": "The complete ball rolls without separating its panels.",
-  "updatedAt": "2026-11-12T20:46:09.566Z"
+  "updatedAt": "2026-11-12T21:26:51.837Z"
 }

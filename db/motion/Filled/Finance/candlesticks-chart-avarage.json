@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.2
+        "amount": -0.34,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -45,11 +46,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.2
+        "amount": -0.34,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.08
+      "delay": 0.12
     },
     {
       "id": "candles-3",
@@ -72,11 +74,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.2
+        "amount": -0.34,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -84,11 +87,11 @@
           1
         ]
       },
-      "delay": 0.16
+      "delay": 0.24
     }
   ],
   "status": "custom",
   "source": "curated:v1/candles",
   "intent": "Each candlestick moves with both of its wicks attached.",
-  "updatedAt": "2026-11-12T20:46:09.540Z"
+  "updatedAt": "2026-11-12T21:26:51.769Z"
 }

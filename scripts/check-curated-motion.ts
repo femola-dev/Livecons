@@ -4,8 +4,8 @@ import ts from 'typescript';
 import { getAllIcons } from '../lib/db';
 import { loadSpec } from '../lib/motion/store';
 import { dialValuesToSpec, sameMotion, specToDialConfig } from '../lib/motion/dial';
-import { compilePart, partKeyframes } from '../lib/motion/compile';
-import { RECIPES } from '../lib/motion/recipes';
+import { REST, compilePart, partKeyframes } from '../lib/motion/compile';
+import { RECIPES, defaultParams, resolveParams } from '../lib/motion/recipes';
 import { generateSpecComponent } from '../lib/codegen/spec';
 import { authorSpec, storyboards } from './curation/author';
 import type { IconStyle, MotionSpec } from '../lib/motion/types';
@@ -53,8 +53,9 @@ for (const icon of icons) for (const variant of ['Lined','Filled'] as IconStyle[
     }
     assert.ok(Number.isFinite(part.origin.x) && Number.isFinite(part.origin.y),`${label}: invalid pivot`);
     assert.ok(part.delay >= 0 && part.delay <= 0.4,`${label}: excessive stagger`);
+    const resolved = resolveParams(part.recipe, part.params);
     for (const [key,def] of Object.entries(RECIPES[part.recipe].params)) {
-      const value = part.params[key];
+      const value = resolved[key];
       if (def.kind === 'number') assert.ok(typeof value === 'number' && Number.isFinite(value) && value >= def.min && value <= def.max,`${label}: invalid ${key} ${value}`);
       if (def.kind === 'select') assert.ok(def.options.includes(String(value)),`${label}: invalid ${key}`);
       if (def.kind === 'toggle') assert.equal(typeof value,'boolean',`${label}: invalid ${key}`);
@@ -89,6 +90,16 @@ for (const icon of icons) for (const variant of ['Lined','Filled'] as IconStyle[
   variants++;
   categories[icon.category]=(categories[icon.category]??0)+1;
 }
+// Every recipe, classic and expressive, leaves and returns to its rest pose.
+for (const [id,recipe] of Object.entries(RECIPES)) for (const expressive of [false,true]) for (const mode of ['bounce','through']) {
+  const params = { ...defaultParams(id as any), expressive, mode };
+  const rest = { ...REST, ...(recipe.rest?.(params) ?? {}) } as Record<string,number>;
+  for (const [prop,frames] of Object.entries(recipe.build(params))) {
+    // Expressive gestures start from the resting pose (classic draw/drop deliberately start hidden).
+    if (expressive && 'expressive' in recipe.params) assert.ok(Math.abs(frames[0]-REST[prop as keyof typeof REST])<1e-9,`${id} ${prop}: starts away from rest`);
+    if (!recipe.hold) assert.ok(Math.abs(frames.at(-1)!-rest[prop])<1e-9,`${id} ${prop} (expressive=${expressive}): ends away from rest`);
+  }
+}
 // Guard the semantic mistakes that motivated bespoke choreography.
 const get = (category:string,name:string,variant:IconStyle='Lined')=>loadSpec(`livecons/${category}/${name}`,variant)!;
 assert.equal(get('Interface','Rocket').parts[0].params.direction,'up');
@@ -108,10 +119,10 @@ assert.ok(sameMotion(dialValuesToSpec(panelSnapshot,truck,panelSnapshot),truck),
 const edited = structuredClone(panelSnapshot); edited['Forward roll'].Distance=1.25;
 const patched = dialValuesToSpec(edited,truck,panelSnapshot);
 assert.equal(patched.parts[0].params.distance,1.25);
-assert.equal(patched.parts[0].params.overshoot,0.12,'Unedited overshoot retains precision');
+assert.equal(patched.parts[0].params.overshoot,truck.parts[0].params.overshoot,'Unedited overshoot retains precision');
 assert.deepEqual(patched.parts[1].origin,truck.parts[1].origin,'Unedited wheel pivot retains precision');
 const config = specToDialConfig(truck,{ownerMode:true}) as any;
-assert.ok(config['Forward roll'].Distance[3]<=0.1,'Distance control displays the authored value');
+assert.equal(config['Forward roll'].Distance[0],truck.parts[0].params.distance,'Distance control displays the authored value');
 console.log(`PASS: ${icons.length} icons / ${variants} variants / ${partCount} parts. ${curated} authored, ${originals} protected originals, ${signatures.size} distinct part configurations.`);
 console.log('Verified: complete storyboards, valid path ownership and pivots, recipe parameters, reduced motion, 10% playback, semantic regressions, and every standalone TSX export.');
 console.log(categories);

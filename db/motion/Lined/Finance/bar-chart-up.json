@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.35
+        "amount": -0.595,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -45,11 +46,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.35
+        "amount": -0.595,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.075
+      "delay": 0.112
     },
     {
       "id": "bars-3",
@@ -72,11 +74,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.35
+        "amount": -0.595,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -84,11 +87,11 @@
           1
         ]
       },
-      "delay": 0.15
+      "delay": 0.225
     }
   ],
   "status": "custom",
   "source": "curated:v1/bars",
   "intent": "Columns rise from their own baselines with a compact stagger.",
-  "updatedAt": "2026-11-12T20:46:09.539Z"
+  "updatedAt": "2026-11-12T21:26:51.767Z"
 }

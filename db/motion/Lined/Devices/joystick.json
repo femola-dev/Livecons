@@ -18,11 +18,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 10
+        "amount": 22,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,39 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "sway-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-3"
+      ],
+      "origin": {
+        "x": 11.995,
+        "y": 21.26
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/sway",
   "intent": "The stick rocks about its base; the controller stays planted.",
-  "updatedAt": "2026-11-12T20:46:09.530Z"
+  "updatedAt": "2026-11-12T21:32:39.668Z"
 }

@@ -15,12 +15,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.9,
-        "grow": 0
+        "distance": 2.25,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.62,
+        "duration": 1.178,
         "ease": [
           0.37,
           0,
@@ -42,12 +43,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": 0.18,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -69,12 +71,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": 0.18,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -82,7 +85,7 @@
           1
         ]
       },
-      "delay": 0.05
+      "delay": 0.075
     },
     {
       "id": "drone-4",
@@ -96,12 +99,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": 0.18,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -109,7 +113,7 @@
           1
         ]
       },
-      "delay": 0.1
+      "delay": 0.15
     },
     {
       "id": "drone-5",
@@ -123,12 +127,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": 0.18,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -136,11 +141,11 @@
           1
         ]
       },
-      "delay": 0.15
+      "delay": 0.225
     }
   ],
   "status": "custom",
   "source": "curated:v1/drone",
   "intent": "The drone lifts into a hover while each rotor pulses in turn. Filled: the fused silhouette lifts as one.",
-  "updatedAt": "2026-11-12T20:58:34.839Z"
+  "updatedAt": "2026-11-12T21:26:51.740Z"
 }

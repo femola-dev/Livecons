@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.75,
-        "overshoot": 0.12
+        "distance": 1.65,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -46,12 +48,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.75,
-        "overshoot": 0.12
+        "distance": 1.65,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -59,7 +63,7 @@
           1
         ]
       },
-      "delay": 0.08
+      "delay": 0.12
     },
     {
       "id": "rain-3",
@@ -74,12 +78,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.75,
-        "overshoot": 0.12
+        "distance": 1.65,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -87,7 +93,7 @@
           1
         ]
       },
-      "delay": 0.16
+      "delay": 0.24
     },
     {
       "id": "rain-4",
@@ -102,12 +108,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 0.75,
-        "overshoot": 0.12
+        "distance": 1.65,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -115,11 +123,39 @@
           1
         ]
       },
-      "delay": 0.24
+      "delay": 0.36
+    },
+    {
+      "id": "rain-5",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 17.89
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.4
     }
   ],
   "status": "custom",
   "source": "curated:v1/rain",
   "intent": "Drops descend in sequence below the stationary cloud.",
-  "updatedAt": "2026-11-12T20:46:09.570Z"
+  "updatedAt": "2026-11-12T21:32:39.733Z"
 }

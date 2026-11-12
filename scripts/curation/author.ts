@@ -19,6 +19,35 @@ for (const [category, text] of Object.entries(CATALOG)) {
 }
 
 const r = (n: number) => Math.round(n * 1000) / 1000;
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+
+/**
+ * Expressive pass (v2), calibrated against frame-by-frame measurements of studied reference
+ * packs: gestures run ~0.9–1.3s, travel 20–35% of the icon, overshoot scale to ~1.15–1.3 and
+ * tilt 12–30°. Storyboards keep their original, quieter numbers; this lifts them in one place
+ * so the whole pack stays consistent. Every recipe also switches to its three-act keyframes.
+ */
+const pace = (duration: number) => r(clamp(duration * 1.9, 0.75, 1.3));
+function energize(recipe: RecipeId, p: Record<string, ParamValue>): Record<string, ParamValue> {
+  const n = (k: string) => Number(p[k]);
+  const out: Record<string, ParamValue> = { ...p };
+  switch (recipe) {
+    case 'nudge':
+      if (p.mode === 'through') { out.distance = r(clamp(Math.max(5, n('distance') * 4), 0, 8)); out.overshoot = 0.2; }
+      else { out.distance = r(clamp(n('distance') * 2.2, 0, 8)); out.overshoot = 0.3; }
+      break;
+    case 'tilt': out.amount = r(clamp(n('amount') * 2.2, -30, 30)); break;
+    case 'wiggle': out.amount = r(clamp(n('amount') * 2, 0, 30)); break;
+    case 'ring': out.amount = r(clamp(n('amount') * 1.5, 0, 40)); break;
+    case 'pop': out.amount = r(clamp(n('amount') * 2.3, 0, 0.4)); out.squash = r(clamp(Math.max(n('squash') * 2.5, 0.1), 0, 0.3)); break;
+    case 'beat': out.amount = r(clamp(n('amount') * 1.8, 0, 0.4)); break;
+    case 'lift': out.distance = r(clamp(n('distance') * 2.5, 0, 6)); break;
+    case 'float': out.distance = r(clamp(n('distance') * 2, 0, 5)); break;
+    case 'stretch': out.amount = r(clamp(n('amount') * 1.7, -0.9, 0.9)); break;
+    case 'fade': out.dim = r(n('dim') * 0.6); break;
+  }
+  return out;
+}
 const EASE = [0.37, 0, 0.24, 1] as [number, number, number, number];
 const OUT = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -60,7 +89,10 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
   };
   const add = (ids: Group, recipe: RecipeId, label: string, params: Record<string, ParamValue> = {}, duration = 0.52, delay = 0, anchor: Anchor = 'center') => {
     const uniqueLabel = parts.some(p => p.label === label) ? `${label} ${parts.length + 1}` : label;
-    parts.push({ id: `${verb}-${parts.length + 1}`, label: uniqueLabel, pathIds: ids, origin: pivot(ids, anchor), recipe, params: { ...defaultParams(recipe), ...params }, transition: { type: 'easing', duration, ease: recipe === 'draw' ? OUT : EASE }, delay: r(delay) });
+    // A whole-icon dim reads as nothing at icon size; a fused silhouette squashes and pops instead.
+    if (recipe === 'fade' && ids === '*') { recipe = 'pop'; params = { amount: 0.07, squash: 0.05 }; }
+    const energized = energize(recipe, { ...defaultParams(recipe), ...params });
+    parts.push({ id: `${verb}-${parts.length + 1}`, label: uniqueLabel, pathIds: ids, origin: pivot(ids, anchor), recipe, params: energized, transition: { type: 'easing', duration: pace(duration), ease: recipe === 'draw' ? OUT : EASE }, delay: r(Math.min(0.4, delay * 1.5)) });
   };
   const expand = (): Group[] => groups.length > 1 ? groups : (primary === '*' ? allIds : primary).map(id => [id]);
   const ordered = (axis: 'x' | 'y' | 'area' = 'y', reverse = false) => expand().sort((a,b) => {
@@ -69,7 +101,7 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
     return reverse ? -value : value;
   });
   const each = (list: Group[], fn: (ids: Group, i: number, delay: number) => void, interval = 0.065) => list.forEach((g,i) => fn(g,i,Math.min(interval, 0.32 / Math.max(1,list.length-1))*i));
-  const nudge = (ids: Group, direction: string, distance: number, label: string, delay = 0) => add(ids,'nudge',label,{ direction, distance, overshoot: 0.12 },0.52,delay);
+  const nudge = (ids: Group, direction: string, distance: number, label: string, delay = 0, mode: 'bounce' | 'through' = 'bounce') => add(ids,'nudge',label,{ direction, distance, overshoot: 0.12, mode },0.52,delay);
   const amount = (value: number) => verbAmount === undefined ? value : Number(verbAmount);
   const whole = primary === '*' || (groups.length === 1 && primary.length === allIds.length);
   const joined = variant === 'Filled' && whole;
@@ -78,7 +110,10 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
   const g = verb;
 
   if (['up','down','left','right','up-right','up-left','down-right','down-left'].includes(g)) {
-    groups.forEach((ids,i) => nudge(ids,g,amount(1.2),g.includes('-') ? 'Directional cue' : `${g[0].toUpperCase()+g.slice(1)} cue`,i*0.045));
+    // A moving part (an arrow leaving its tray) or a travelling object exits and re-enters;
+    // any other whole object stays on stage and bounces in its direction instead.
+    const travels = !whole || /rocket|send|plane|telegram|paper|vehicle|car|bike|truck|bus|train|ship|boat|scooter/i.test(icon.name);
+    groups.forEach((ids,i) => nudge(ids,g,amount(1.2),g.includes('-') ? 'Directional cue' : `${g[0].toUpperCase()+g.slice(1)} cue`,i*0.045,travels ? 'through' : 'bounce'));
   } else switch (g) {
     case 'tap': groups.forEach(ids => pop(ids,'Acknowledgement',amount(0.07))); break;
     case 'press': groups.forEach(ids => add(ids,'pop','Key press',{amount:0,squash:0.08},0.36)); break;
@@ -101,7 +136,7 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
       groups.forEach((ids,i) => add(ids,'fade',g === 'alert' ? 'Warning acknowledgement' : g === 'spark' ? 'Light flash' : 'Highlight',{dim:g === 'alert' ? 0.35 : g === 'spark' ? 0.25 : 0.6,flashes:g === 'spark' ? 2 : 1},g === 'spark' ? 0.58 : 0.48,i*0.045)); break;
     case 'assemble': case 'twinkle':
       if (g === 'assemble') each(ordered(),(ids,_i,d) => shine(ids,'Module acknowledgement',d,0.45));
-      else groups.length === 1 && primary === '*' && geometry.length === 1 ? pop('*','Glint',amount(0.06)) : each(groups.length === 1 && primary !== '*' ? groups : ordered(),(ids,_i,d) => pop(ids,'Glint',amount(0.12),d));
+      else groups.length === 1 && primary === '*' && geometry.length === 1 ? pop('*','Glint',amount(0.06)) : each(groups.length === 1 && primary !== '*' ? groups : ordered(),(ids,_i,d) => add(ids,'burst','Glint',{amount:0.3,spin:90},0.5,d),0.1);
       break;
     case 'rows': case 'check': case 'trace': case 'scan': {
       const list = g === 'check' || g === 'trace' ? expand() : ordered(g === 'scan' ? 'area' : 'y');
@@ -176,14 +211,14 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
       break;
     case 'rotate': groups.forEach(ids=>add(ids,'spin','Controlled turn',{degrees:amount(90)},0.68)); break;
     case 'orbit': add(primary,'orbit','Complete orbit',{degrees:360},1.1,0,{x:r(full.cx),y:r(full.cy)}); break;
-    case 'loading': add(primary,'orbit','Loading rotation',{degrees:360},1.1,0,{x:r(full.cx),y:r(full.cy)}); parts[0].transition={type:'easing',duration:1.1,ease:[0,0,1,1]}; break;
+    case 'loading': add(primary,'orbit','Loading rotation',{degrees:360},1.1,0,{x:r(full.cx),y:r(full.cy)}); parts[0].transition={type:'easing',duration:1.1,ease:[0,0,1,1]}; parts[0].params.expressive=false; break;
     case 'coin': add(primary,'stretch','Shallow coin turn',{axis:'x',amount:-amount(0.18)},0.62); break;
     case 'roll': add(primary,'tilt','Short roll',{amount:amount(15)},0.62); break;
     case 'eye': add(primary,'blink','Eye blink',{squeeze:0.12},0.38); break;
     case 'sliders': case 'vertical-sliders':
       each(groups,(ids,i,d)=>nudge(ids,g === 'sliders' ? i%2 ? 'right' : 'left' : i%2 ? 'up' : 'down',variant === 'Filled' ? 0.6 : 1,`Fader ${i+1}`,d),0.07); break;
     case 'vehicle':
-      nudge('*','right',1.1,'Forward roll');
+      nudge('*','right',1.1,'Forward roll',0,'through');
       if (!whole) groups.forEach((ids,i)=>add(ids,'orbit',`Wheel ${i+1}`,{degrees:360},0.62));
       break;
     case 'split-x': case 'split-y': case 'expand': case 'split-diagonal':
@@ -202,7 +237,7 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
       break;
     case 'wand':
       add(primary,'tilt','Wand flick',{amount:-7},0.52,0,'tip');
-      if (groups[1]) pop(groups[1],'Delayed sparks',0.14,0.13);
+      if (groups[1]) add(groups[1],'burst','Delayed sparks',{amount:0.3,spin:90},0.5,0.13);
       break;
     case 'snip':
       if (joined) add('*','tilt','Intact snipping cue',{amount:4},0.52);
@@ -243,5 +278,17 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
     default: throw new Error(`Unknown authored gesture ${g}: ${icon.id}`);
   }
   if (!parts.length) throw new Error(`Empty choreography: ${icon.id} ${variant}`);
+  // Secondary action: the still container (tray, box, frame) answers the main gesture with a
+  // squash at its peak, the way the reference packs do. Skipped where stillness is the point.
+  const claimed = new Set(parts.flatMap(p => p.pathIds === '*' ? allIds : p.pathIds));
+  const rest = allIds.filter(id => !claimed.has(id));
+  if (rest.length && !parts.some(p => p.pathIds === '*') && !['signal','loading','clock','sliders','vertical-sliders','candles','bars','bars-down'].includes(g)) {
+    const moving = unionBounds(geometry.filter(p => claimed.has(p.id)).map(p => p.bounds));
+    const still = bounds(rest);
+    if (still.area >= moving.area * 0.5) {
+      const peak = Math.min(0.4, Math.max(...parts.map(p => p.delay)) + 0.12);
+      add(rest,'stretch','Container reaction',{axis:'y',amount:-0.05},0.5,peak / 1.5,'bottom');
+    }
+  }
   return {version:1,iconId:icon.id,variant,trigger:g === 'loading' ? 'loop' : 'hover',loopDelay:g === 'loading' ? 0 : 0.9,parts,status:'custom',source:`curated:v1/${g}`,intent:story.intent + (joined && geometry.length === 1 ? ' The Filled artwork is one compound silhouette, so it responds as one piece.' : ''),updatedAt:new Date().toISOString()};
 }

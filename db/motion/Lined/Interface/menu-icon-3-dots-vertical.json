@@ -17,12 +17,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.85,
-        "grow": 0
+        "distance": 2.125,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.44,
+        "duration": 0.836,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.85,
-        "grow": 0
+        "distance": 2.125,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.44,
+        "duration": 0.836,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.08
+      "delay": 0.12
     },
     {
       "id": "dots-3",
@@ -71,12 +73,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.85,
-        "grow": 0
+        "distance": 2.125,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.44,
+        "duration": 0.836,
         "ease": [
           0.37,
           0,
@@ -84,11 +87,11 @@
           1
         ]
       },
-      "delay": 0.16
+      "delay": 0.24
     }
   ],
   "status": "custom",
   "source": "curated:v1/dots",
   "intent": "A short top-to-bottom dot sequence.",
-  "updatedAt": "2026-11-12T20:46:09.558Z"
+  "updatedAt": "2026-11-12T21:26:51.811Z"
 }

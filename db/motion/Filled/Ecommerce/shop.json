@@ -20,11 +20,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.08
+        "amount": -0.136,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -33,10 +34,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "awning-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 20.81
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/awning",
   "intent": "The awning flexes from its upper edge; the shop stays planted.",
-  "updatedAt": "2026-11-12T20:46:09.538Z"
+  "updatedAt": "2026-11-12T21:32:39.677Z"
 }

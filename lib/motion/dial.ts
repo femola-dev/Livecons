@@ -2,7 +2,7 @@
 // DialKit labels controls by their keys, so keys are the human labels and are mapped back here.
 
 import type { DialConfig } from "dialkit";
-import { RECIPES, RECIPE_IDS, defaultParams } from "./recipes";
+import { RECIPES, RECIPE_IDS, defaultParams, resolveParams } from "./recipes";
 import type { MotionPart, MotionSpec, MotionTransition, ParamValue, RecipeId } from "./types";
 
 const preciseStep = (value: number, step: number) => {
@@ -54,8 +54,9 @@ export function specToDialConfig(spec: MotionSpec, opts: { ownerMode: boolean })
         default: part.recipe,
       },
     };
+    const resolved = resolveParams(part.recipe, part.params);
     for (const [key, def] of Object.entries(recipe.params)) {
-      const v = part.params[key] ?? def.default;
+      const v = resolved[key];
       if (def.kind === "number") folder[def.label] = [Number(v), def.min, def.max, preciseStep(Number(v), def.step)];
       else if (def.kind === "select") folder[def.label] = { type: "select", options: def.options, default: String(v) };
       else folder[def.label] = Boolean(v);
@@ -106,8 +107,12 @@ export function dialValuesToSpec(values: Values, spec: MotionSpec, previous?: Va
     }
 
     const params: Record<string, ParamValue> = {};
+    const resolved = resolveParams(part.recipe, part.params);
     for (const [key, def] of Object.entries(RECIPES[part.recipe].params)) {
-      params[key] = pick(folder[def.label], prior[def.label], part.params[key] ?? def.default);
+      const value = pick(folder[def.label], prior[def.label], resolved[key]);
+      // Don't add keys an older spec never had unless the panel actually changed them.
+      if (part.params[key] === undefined && value === resolved[key]) continue;
+      params[key] = value;
     }
     const pad = folder[K.origin] as { x: number; y: number } | undefined;
     const t = folder[K.transition] as MotionTransition | undefined;

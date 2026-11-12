@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up-left",
-        "distance": 0.7,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -32,10 +34,45 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "up-left-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4",
+        "path-5",
+        "path-6",
+        "path-7"
+      ],
+      "origin": {
+        "x": 12.05,
+        "y": 16.11
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/up-left",
   "intent": "The ball travels toward the stationary goal mouth.",
-  "updatedAt": "2026-11-12T20:46:09.566Z"
+  "updatedAt": "2026-11-12T21:32:39.725Z"
 }

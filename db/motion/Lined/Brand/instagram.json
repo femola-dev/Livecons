@@ -17,11 +17,12 @@
       },
       "recipe": "blink",
       "params": {
-        "squeeze": 0.6
+        "squeeze": 0.6,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.37,
           0,
@@ -30,10 +31,39 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "shutter-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/shutter",
   "intent": "The camera lens closes briefly inside its stable housing.",
-  "updatedAt": "2026-11-12T20:46:09.525Z"
+  "updatedAt": "2026-11-12T21:32:39.661Z"
 }

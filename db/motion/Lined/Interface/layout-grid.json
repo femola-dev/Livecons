@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.45,
-        "flashes": 1
+        "dim": 0.27,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.45,
-        "flashes": 1
+        "dim": 0.27,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.065
+      "delay": 0.098
     },
     {
       "id": "assemble-3",
@@ -71,12 +73,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.45,
-        "flashes": 1
+        "dim": 0.27,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -84,7 +87,7 @@
           1
         ]
       },
-      "delay": 0.13
+      "delay": 0.195
     },
     {
       "id": "assemble-4",
@@ -98,12 +101,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.45,
-        "flashes": 1
+        "dim": 0.27,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -111,11 +115,11 @@
           1
         ]
       },
-      "delay": 0.195
+      "delay": 0.293
     }
   ],
   "status": "custom",
   "source": "curated:v1/assemble",
   "intent": "Four modules answer in reading order.",
-  "updatedAt": "2026-11-12T20:46:09.557Z"
+  "updatedAt": "2026-11-12T21:26:51.808Z"
 }

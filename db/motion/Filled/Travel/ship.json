@@ -18,11 +18,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 3
+        "amount": 6.6,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -36,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/sway",
   "intent": "The complete ship rocks above a stationary wave.",
-  "updatedAt": "2026-11-12T20:46:09.568Z"
+  "updatedAt": "2026-11-12T21:26:51.845Z"
 }

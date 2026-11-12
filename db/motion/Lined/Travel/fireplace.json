@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": 0.12
+        "amount": 0.204,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,40 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "flicker-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 20.22
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/flicker",
   "intent": "The flame stretches inside the stationary fireplace.",
-  "updatedAt": "2026-11-12T20:46:09.567Z"
+  "updatedAt": "2026-11-12T21:32:39.727Z"
 }

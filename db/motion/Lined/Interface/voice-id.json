@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.3
+        "amount": -0.51,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -45,11 +46,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.3
+        "amount": -0.51,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.075
+      "delay": 0.112
     },
     {
       "id": "bars-3",
@@ -72,11 +74,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.3
+        "amount": -0.51,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -84,7 +87,7 @@
           1
         ]
       },
-      "delay": 0.15
+      "delay": 0.225
     },
     {
       "id": "bars-4",
@@ -99,11 +102,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.3
+        "amount": -0.51,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -111,7 +115,7 @@
           1
         ]
       },
-      "delay": 0.225
+      "delay": 0.337
     },
     {
       "id": "bars-5",
@@ -126,11 +130,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.3
+        "amount": -0.51,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -138,11 +143,11 @@
           1
         ]
       },
-      "delay": 0.3
+      "delay": 0.4
     }
   ],
   "status": "custom",
   "source": "curated:v1/bars",
   "intent": "Voice bars answer inside the stationary capture brackets.",
-  "updatedAt": "2026-11-12T20:46:09.561Z"
+  "updatedAt": "2026-11-12T21:26:51.821Z"
 }

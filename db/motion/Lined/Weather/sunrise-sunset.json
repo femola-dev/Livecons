@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up",
-        "distance": 0.9,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -32,10 +34,42 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "up-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4",
+        "path-5"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 16
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/up",
   "intent": "The sun rises slightly among stationary horizon rays.",
-  "updatedAt": "2026-11-12T20:46:09.570Z"
+  "updatedAt": "2026-11-12T21:32:39.734Z"
 }

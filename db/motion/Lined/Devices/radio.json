@@ -17,12 +17,13 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.08,
-        "beats": 2
+        "amount": 0.144,
+        "beats": 2,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,41 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "drum-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
+      "origin": {
+        "x": 11.995,
+        "y": 20.54
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/drum",
   "intent": "The speaker answers to a short beat inside its housing.",
-  "updatedAt": "2026-11-12T20:46:09.532Z"
+  "updatedAt": "2026-11-12T21:32:39.671Z"
 }

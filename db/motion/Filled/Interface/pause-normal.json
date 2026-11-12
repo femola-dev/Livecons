@@ -18,11 +18,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.18
+        "amount": -0.306,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -45,11 +46,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": -0.18
+        "amount": -0.306,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -57,11 +59,11 @@
           1
         ]
       },
-      "delay": 0.075
+      "delay": 0.112
     }
   ],
   "status": "custom",
   "source": "curated:v1/bars",
   "intent": "The two bars give a short paired stop response.",
-  "updatedAt": "2026-11-12T20:46:09.558Z"
+  "updatedAt": "2026-11-12T21:26:51.813Z"
 }

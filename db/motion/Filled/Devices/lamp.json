@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.6,
-        "flashes": 1
+        "dim": 0.36,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.48,
+        "duration": 0.912,
         "ease": [
           0.37,
           0,
@@ -36,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/shine",
   "intent": "The lamp gives a single soft light pulse.",
-  "updatedAt": "2026-11-12T20:46:09.531Z"
+  "updatedAt": "2026-11-12T21:26:51.744Z"
 }

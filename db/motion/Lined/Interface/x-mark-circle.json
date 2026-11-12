@@ -18,11 +18,12 @@
       },
       "recipe": "spin",
       "params": {
-        "degrees": 90
+        "degrees": 90,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "cross-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/cross",
   "intent": "The joined cross turns a quarter-step inside its ring.",
-  "updatedAt": "2026-11-12T20:46:09.561Z"
+  "updatedAt": "2026-11-12T21:32:39.714Z"
 }

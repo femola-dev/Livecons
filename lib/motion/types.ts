@@ -54,6 +54,7 @@ export type RecipeId =
   | "orbit"
   | "stretch"
   | "fade"
+  | "burst"
   | "flip";
 
 export type ParamValue = number | string | boolean;

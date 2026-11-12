@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.4,
-        "flashes": 1
+        "dim": 0.24,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -31,10 +32,38 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "rows-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 8.17
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/rows",
   "intent": "The two brackets and slash resolve inside the fixed editor.",
-  "updatedAt": "2026-11-12T20:46:09.554Z"
+  "updatedAt": "2026-11-12T21:32:39.700Z"
 }

@@ -15,11 +15,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 9
+        "amount": 19.8,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -33,5 +34,5 @@
   "status": "custom",
   "source": "curated:v1/nod",
   "intent": "A small dimensional turn keeps all three faces connected.",
-  "updatedAt": "2026-11-12T20:46:09.551Z"
+  "updatedAt": "2026-11-12T21:26:51.792Z"
 }

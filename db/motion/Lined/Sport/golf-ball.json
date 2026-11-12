@@ -20,11 +20,12 @@
       },
       "recipe": "tilt",
       "params": {
-        "amount": 5
+        "amount": 11,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -38,5 +39,5 @@
   "status": "custom",
   "source": "curated:v1/nod",
   "intent": "A small poised ball response above its stationary tee.",
-  "updatedAt": "2026-11-12T20:46:09.566Z"
+  "updatedAt": "2026-11-12T21:26:51.838Z"
 }

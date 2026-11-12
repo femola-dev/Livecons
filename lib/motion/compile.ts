@@ -1,7 +1,7 @@
 // Turns a MotionPart into Motion `normal` / `animate` variants.
 
 import type { Transition, Variants } from "motion/react";
-import { RECIPES } from "./recipes";
+import { RECIPES, resolveParams } from "./recipes";
 import type { AnimProp, Keyframes, MotionPart, MotionTransition } from "./types";
 
 export const REST: Record<AnimProp, number> = {
@@ -32,7 +32,7 @@ export function toMotionTransition(t: MotionTransition, frameCount: number): Tra
 }
 
 export function partKeyframes(part: MotionPart): Keyframes {
-  return RECIPES[part.recipe].build(part.params);
+  return RECIPES[part.recipe].build(resolveParams(part.recipe, part.params));
 }
 
 export interface CompileOptions {
@@ -67,7 +67,7 @@ export function compilePart(part: MotionPart, opts: CompileOptions = {}): Varian
 
   const animate: Record<string, unknown> = {};
   const normal: Record<string, unknown> = {};
-  const rest: Record<AnimProp, number> = { ...REST, ...(recipe.rest?.(part.params) ?? {}) };
+  const rest: Record<AnimProp, number> = { ...REST, ...(recipe.rest?.(resolveParams(part.recipe, part.params)) ?? {}) };
   let maxFrames = 0;
 
   for (const prop of props) {

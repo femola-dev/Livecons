@@ -15,14 +15,14 @@
         "x": 20.07,
         "y": 6.98
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.16,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -42,14 +42,14 @@
         "x": 15.18,
         "y": 12
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.16,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -57,7 +57,7 @@
           1
         ]
       },
-      "delay": 0.065
+      "delay": 0.15
     },
     {
       "id": "twinkle-3",
@@ -69,14 +69,14 @@
         "x": 20.07,
         "y": 17.3
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.16,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -84,11 +84,39 @@
           1
         ]
       },
-      "delay": 0.13
+      "delay": 0.3
+    },
+    {
+      "id": "twinkle-4",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 9.43,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.4
     }
   ],
   "status": "custom",
   "source": "curated:v1/twinkle",
   "intent": "Stars glint in sequence beside the stationary crescent.",
-  "updatedAt": "2026-11-12T20:46:09.570Z"
+  "updatedAt": "2026-11-12T21:32:39.733Z"
 }

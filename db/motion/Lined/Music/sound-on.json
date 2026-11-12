@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 1
+        "dim": 0.15,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 1
+        "dim": 0.15,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -57,7 +59,7 @@
           1
         ]
       },
-      "delay": 0.085
+      "delay": 0.128
     },
     {
       "id": "signal-3",
@@ -71,12 +73,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 1
+        "dim": 0.15,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -84,11 +87,11 @@
           1
         ]
       },
-      "delay": 0.17
+      "delay": 0.255
     }
   ],
   "status": "custom",
   "source": "curated:v1/signal",
   "intent": "The sound waves travel outward from the stationary speaker.",
-  "updatedAt": "2026-11-12T20:46:09.562Z"
+  "updatedAt": "2026-11-12T21:26:51.826Z"
 }

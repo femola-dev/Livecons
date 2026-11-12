@@ -17,11 +17,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -43,11 +44,12 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": false,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.36,
+        "duration": 0.75,
         "ease": [
           0.22,
           1,
@@ -55,11 +57,11 @@
           1
         ]
       },
-      "delay": 0.065
+      "delay": 0.098
     }
   ],
   "status": "custom",
   "source": "curated:v1/rows",
   "intent": "Content resolves around the stationary alignment guide.",
-  "updatedAt": "2026-11-12T20:46:09.552Z"
+  "updatedAt": "2026-11-12T21:26:51.794Z"
 }

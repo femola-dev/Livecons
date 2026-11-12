@@ -16,11 +16,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "x",
-        "amount": -0.18
+        "amount": -0.306,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.62,
+        "duration": 1.178,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/coin",
   "intent": "The complete coin turns slightly without mirroring the dollar.",
-  "updatedAt": "2026-11-12T20:46:09.541Z"
+  "updatedAt": "2026-11-12T21:26:51.771Z"
 }

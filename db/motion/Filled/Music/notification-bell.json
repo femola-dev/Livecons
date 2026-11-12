@@ -17,12 +17,13 @@
       },
       "recipe": "ring",
       "params": {
-        "amount": 12,
-        "swings": 4
+        "amount": 18,
+        "swings": 4,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.64,
+        "duration": 1.216,
         "ease": [
           0.37,
           0,
@@ -44,12 +45,13 @@
       },
       "recipe": "ring",
       "params": {
-        "amount": 17,
-        "swings": 4
+        "amount": 25.5,
+        "swings": 4,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.66,
+        "duration": 1.254,
         "ease": [
           0.37,
           0,
@@ -57,11 +59,11 @@
           1
         ]
       },
-      "delay": 0.045
+      "delay": 0.068
     }
   ],
   "status": "custom",
   "source": "curated:v1/bell",
   "intent": "The shell swings first and its clapper follows from the crown.",
-  "updatedAt": "2026-11-12T20:46:09.562Z"
+  "updatedAt": "2026-11-12T21:26:51.824Z"
 }

@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up",
-        "distance": 0.35,
-        "overshoot": 0.12
+        "distance": 0.77,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -46,12 +48,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up",
-        "distance": 0.7,
-        "overshoot": 0.12
+        "distance": 1.54,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -59,7 +63,7 @@
           1
         ]
       },
-      "delay": 0.065
+      "delay": 0.098
     },
     {
       "id": "layers-3",
@@ -74,12 +78,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up",
-        "distance": 1.0499999999999998,
-        "overshoot": 0.12
+        "distance": 2.31,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -87,11 +93,11 @@
           1
         ]
       },
-      "delay": 0.13
+      "delay": 0.195
     }
   ],
   "status": "custom",
   "source": "curated:v1/layers",
   "intent": "Layer spacing opens subtly from bottom to top.",
-  "updatedAt": "2026-11-12T20:46:09.572Z"
+  "updatedAt": "2026-11-12T21:26:51.856Z"
 }

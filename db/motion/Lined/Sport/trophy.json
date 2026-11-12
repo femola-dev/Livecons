@@ -15,14 +15,14 @@
         "x": 12,
         "y": 8.438
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.12,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -31,10 +31,42 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "twinkle-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
+      "origin": {
+        "x": 11.97,
+        "y": 21.22
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/twinkle",
   "intent": "The award seal glints above the stable trophy base.",
-  "updatedAt": "2026-11-12T20:46:09.566Z"
+  "updatedAt": "2026-11-12T21:32:39.726Z"
 }

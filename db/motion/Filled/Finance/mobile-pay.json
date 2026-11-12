@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 0.7,
-        "overshoot": 0.12
+        "distance": 5,
+        "overshoot": 0.2,
+        "mode": "through",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -32,10 +34,39 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "right-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 9.855,
+        "y": 22
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/right",
   "intent": "The payment card taps toward the stationary phone.",
-  "updatedAt": "2026-11-12T20:46:09.542Z"
+  "updatedAt": "2026-11-12T21:32:39.683Z"
 }

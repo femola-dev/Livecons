@@ -15,14 +15,14 @@
         "x": 11.985,
         "y": 10.095
       },
-      "recipe": "pop",
+      "recipe": "burst",
       "params": {
-        "amount": 0.1,
-        "squash": 0.035
+        "amount": 0.3,
+        "spin": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.95,
         "ease": [
           0.37,
           0,
@@ -36,5 +36,5 @@
   "status": "custom",
   "source": "curated:v1/twinkle",
   "intent": "The seal acknowledges above the stationary ribbons.",
-  "updatedAt": "2026-11-12T20:46:09.553Z"
+  "updatedAt": "2026-11-12T21:26:51.799Z"
 }

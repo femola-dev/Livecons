@@ -18,12 +18,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "up-right",
-        "distance": 0.45,
-        "overshoot": 0.12
+        "distance": 0.99,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -46,12 +48,14 @@
       "recipe": "nudge",
       "params": {
         "direction": "down-left",
-        "distance": 0.45,
-        "overshoot": 0.12
+        "distance": 0.99,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.52,
+        "duration": 0.988,
         "ease": [
           0.37,
           0,
@@ -59,11 +63,11 @@
           1
         ]
       },
-      "delay": 0.035
+      "delay": 0.053
     }
   ],
   "status": "custom",
   "source": "curated:v1/split-diagonal",
   "intent": "The fracture opens slightly along the drawn bone axis.",
-  "updatedAt": "2026-11-12T20:46:09.547Z"
+  "updatedAt": "2026-11-12T21:26:51.787Z"
 }

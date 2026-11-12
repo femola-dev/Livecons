@@ -17,12 +17,13 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 1
+        "dim": 0.15,
+        "flashes": 1,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.46,
+        "duration": 0.874,
         "ease": [
           0.37,
           0,
@@ -36,5 +37,5 @@
   "status": "custom",
   "source": "curated:v1/signal",
   "intent": "Two compact sound stages answer outside the speaker.",
-  "updatedAt": "2026-11-12T20:46:09.563Z"
+  "updatedAt": "2026-11-12T21:26:51.828Z"
 }

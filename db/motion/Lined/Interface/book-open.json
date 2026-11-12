@@ -21,11 +21,12 @@
       "recipe": "stretch",
       "params": {
         "axis": "x",
-        "amount": -0.16
+        "amount": -0.272,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.58,
+        "duration": 1.102,
         "ease": [
           0.37,
           0,
@@ -34,10 +35,39 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "book-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 7.375,
+        "y": 19.31
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/book",
   "intent": "The right page folds a little toward the center seam.",
-  "updatedAt": "2026-11-12T20:46:09.553Z"
+  "updatedAt": "2026-11-12T21:32:39.697Z"
 }

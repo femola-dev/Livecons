@@ -15,12 +15,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.8,
-        "grow": 0
+        "distance": 2,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.56,
+        "duration": 1.064,
         "ease": [
           0.37,
           0,
@@ -34,5 +35,5 @@
   "status": "custom",
   "source": "curated:v1/hop",
   "intent": "The full basket lifts with its handle attached.",
-  "updatedAt": "2026-11-12T20:46:09.538Z"
+  "updatedAt": "2026-11-12T21:26:51.765Z"
 }

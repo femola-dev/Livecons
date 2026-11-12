@@ -20,12 +20,13 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 0.8,
-        "grow": 0
+        "distance": 2,
+        "grow": 0,
+        "expressive": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.62,
+        "duration": 1.178,
         "ease": [
           0.37,
           0,
@@ -34,10 +35,41 @@
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "gift-2",
+      "label": "Container reaction",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-4",
+        "path-5"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.085,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
   "status": "custom",
   "source": "curated:v1/gift",
   "intent": "The lid and bow rise together above the stationary gift body.",
-  "updatedAt": "2026-11-12T20:46:09.537Z"
+  "updatedAt": "2026-11-12T21:32:39.677Z"
 }
