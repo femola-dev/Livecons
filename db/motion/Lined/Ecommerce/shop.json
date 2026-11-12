@@ -3,35 +3,41 @@
   "iconId": "livecons/Ecommerce/Shop",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "awning-1",
+      "label": "Awning flex",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.012,
+        "y": 3.97
       },
-      "recipe": "lift",
+      "recipe": "stretch",
       "params": {
-        "distance": 2,
-        "grow": 0.03
+        "axis": "y",
+        "amount": -0.08
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:cart",
-  "updatedAt": "2026-11-09T23:15:29.708Z"
+  "status": "custom",
+  "source": "curated:v1/awning",
+  "intent": "The awning flexes from its upper edge; the shop stays planted.",
+  "updatedAt": "2026-11-12T20:46:09.538Z"
 }

@@ -3,34 +3,144 @@
   "iconId": "livecons/Devices/Drone",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "drone-1",
+      "label": "Hover lift",
       "pathIds": "*",
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "float",
+      "recipe": "lift",
       "params": {
-        "distance": 1.75
+        "distance": 0.9,
+        "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.62,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "drone-2",
+      "label": "Rotor 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 4.81,
+        "y": 4.81
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.1,
+        "beats": 2
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "drone-3",
+      "label": "Rotor 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 19.19,
+        "y": 4.81
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.1,
+        "beats": 2
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.05
+    },
+    {
+      "id": "drone-4",
+      "label": "Rotor 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 4.81,
+        "y": 19.19
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.1,
+        "beats": 2
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.1
+    },
+    {
+      "id": "drone-5",
+      "label": "Rotor 4",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 19.19,
+        "y": 19.19
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.1,
+        "beats": 2
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.15
     }
   ],
-  "status": "auto",
-  "source": "rule:cloud",
-  "updatedAt": "2026-11-09T23:15:29.684Z"
+  "status": "custom",
+  "source": "curated:v1/drone",
+  "intent": "The drone lifts into a hover while each rotor pulses in turn. Filled: the fused silhouette lifts as one.",
+  "updatedAt": "2026-11-12T20:58:34.839Z"
 }

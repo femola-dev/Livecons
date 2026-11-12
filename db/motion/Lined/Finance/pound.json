@@ -3,34 +3,36 @@
   "iconId": "livecons/Finance/Pound",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "coin-1",
+      "label": "Shallow coin turn",
       "pathIds": "*",
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "flip",
+      "recipe": "stretch",
       "params": {
-        "turns": 1
+        "axis": "x",
+        "amount": -0.18
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.62,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:coin",
-  "updatedAt": "2026-11-09T23:15:29.723Z"
+  "status": "custom",
+  "source": "curated:v1/coin",
+  "intent": "A shallow intact coin turn preserves the pound mark.",
+  "updatedAt": "2026-11-12T20:46:09.543Z"
 }

@@ -3,35 +3,38 @@
   "iconId": "livecons/Finance/Calculator",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 7.34
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.06
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Finance",
-  "updatedAt": "2026-11-09T23:15:29.715Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "A short calculation sequence keeps the keypad housing still.",
+  "updatedAt": "2026-11-12T20:46:09.540Z"
 }

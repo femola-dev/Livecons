@@ -3,15 +3,19 @@
   "iconId": "livecons/Weather/Cloud Flash",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "spark-1",
+      "label": "Light flash",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 16.662
       },
       "recipe": "fade",
       "params": {
@@ -20,18 +24,19 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:flash",
-  "updatedAt": "2026-11-09T23:15:29.820Z"
+  "status": "custom",
+  "source": "curated:v1/spark",
+  "intent": "The lightning flashes below the stationary cloud.",
+  "updatedAt": "2026-11-12T20:46:09.569Z"
 }

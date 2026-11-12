@@ -3,34 +3,65 @@
   "iconId": "livecons/Interface/Face Id",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "scan-1",
+      "label": "Scan detail",
+      "pathIds": [
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.921,
+        "y": 15.959
       },
-      "recipe": "blink",
+      "recipe": "fade",
       "params": {
-        "squeeze": 0.1
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.35,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "scan-2",
+      "label": "Scan detail 2",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 8.78
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.4,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.065
     }
   ],
-  "status": "auto",
-  "source": "rule:eye",
-  "updatedAt": "2026-11-09T23:15:29.760Z"
+  "status": "custom",
+  "source": "curated:v1/scan",
+  "intent": "The face is scanned inside the fixed corner brackets.",
+  "updatedAt": "2026-11-12T20:46:09.555Z"
 }

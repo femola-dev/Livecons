@@ -3,35 +3,37 @@
   "iconId": "livecons/Interface/Pin",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "down-1",
+      "label": "Down cue",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 20.75
+        "y": 12
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 3,
-        "grow": 0
+        "direction": "down",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.55,
+        "duration": 0.52,
         "ease": [
-          0.34,
-          1.3,
-          0.64,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:location",
-  "updatedAt": "2026-11-09T23:15:29.774Z"
+  "status": "custom",
+  "source": "curated:v1/down",
+  "intent": "The pin seats downward as one connected object. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

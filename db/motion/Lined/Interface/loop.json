@@ -3,34 +3,66 @@
   "iconId": "livecons/Interface/Loop",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "cycle-1",
+      "label": "Track",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 13.2
       },
-      "recipe": "orbit",
+      "recipe": "draw",
       "params": {
-        "degrees": 360
+        "reverse": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.46,
         "ease": [
-          0.5,
-          0,
-          0.3,
+          0.22,
+          1,
+          0.36,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "cycle-2",
+      "label": "Arrowhead",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 12.5,
+        "y": 8.25
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "left",
+        "distance": 0.8,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.22
     }
   ],
-  "status": "auto",
-  "source": "rule:sync",
-  "updatedAt": "2026-11-09T23:15:29.770Z"
+  "status": "custom",
+  "source": "curated:v1/cycle",
+  "intent": "The loop track redraws and its arrowhead hands off in the travel direction. Filled: the fused silhouette makes a short returning turn.",
+  "updatedAt": "2026-11-12T20:58:34.905Z"
 }

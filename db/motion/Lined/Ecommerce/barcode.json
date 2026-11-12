@@ -3,35 +3,141 @@
   "iconId": "livecons/Ecommerce/Barcode",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "scan-1",
+      "label": "Scan ridge 1",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "lift",
+      "recipe": "draw",
       "params": {
-        "distance": 2,
-        "grow": 0.03
+        "reverse": false
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.36,
         "ease": [
-          0.45,
-          0,
-          0.55,
+          0.22,
+          1,
+          0.36,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "scan-2",
+      "label": "Scan ridge 2",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 8.92,
+        "y": 11
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.065
+    },
+    {
+      "id": "scan-3",
+      "label": "Scan ridge 3",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 5.83,
+        "y": 12
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.13
+    },
+    {
+      "id": "scan-4",
+      "label": "Scan ridge 4",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 15.04,
+        "y": 11
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.195
+    },
+    {
+      "id": "scan-5",
+      "label": "Scan ridge 5",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 18.12,
+        "y": 12
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.26
     }
   ],
-  "status": "auto",
-  "source": "fallback:Ecommerce",
-  "updatedAt": "2026-11-09T23:15:29.701Z"
+  "status": "custom",
+  "source": "curated:v1/scan",
+  "intent": "A scan response crosses the bars inside fixed brackets.",
+  "updatedAt": "2026-11-12T20:46:09.535Z"
 }

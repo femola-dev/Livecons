@@ -3,36 +3,35 @@
   "iconId": "livecons/Travel/Traffic Cone",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "sway-1",
+      "label": "Sway",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 20.84
       },
-      "recipe": "nudge",
+      "recipe": "tilt",
       "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.25
+        "amount": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Travel",
-  "updatedAt": "2026-11-09T23:15:29.818Z"
+  "status": "custom",
+  "source": "curated:v1/sway",
+  "intent": "The cone flexes slightly above its stationary base line. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.569Z"
 }

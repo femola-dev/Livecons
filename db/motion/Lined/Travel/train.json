@@ -3,36 +3,44 @@
   "iconId": "livecons/Travel/Train",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "right-1",
+      "label": "Right cue",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4",
+        "path-5",
+        "path-6"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 10.975
       },
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 2.5,
-        "overshoot": 0.35
+        "distance": 1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:vehicle",
-  "updatedAt": "2026-11-09T23:15:29.818Z"
+  "status": "custom",
+  "source": "curated:v1/right",
+  "intent": "The complete train advances above its stationary track.",
+  "updatedAt": "2026-11-12T20:46:09.569Z"
 }

@@ -3,37 +3,36 @@
   "iconId": "livecons/Music/Sound",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
-      "pathIds": [
-        "path-0"
-      ],
+      "id": "drum-1",
+      "label": "Audio pulse",
+      "pathIds": "*",
       "origin": {
-        "x": 7.5,
-        "y": 12
+        "x": 12,
+        "y": 11.998
       },
-      "recipe": "fade",
+      "recipe": "beat",
       "params": {
-        "dim": 0.15,
-        "flashes": 1
+        "amount": 0.055,
+        "beats": 2
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.792Z"
+  "status": "custom",
+  "source": "curated:v1/drum",
+  "intent": "The intact speaker gives a quiet audio acknowledgement.",
+  "updatedAt": "2026-11-12T20:46:09.562Z"
 }

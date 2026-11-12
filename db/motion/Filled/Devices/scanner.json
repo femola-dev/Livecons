@@ -3,35 +3,38 @@
   "iconId": "livecons/Devices/Scanner",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "scan-1",
+      "label": "Scan detail",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 10.75
+        "x": 13.035,
+        "y": 11.89
       },
-      "recipe": "pop",
+      "recipe": "fade",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:camera",
-  "updatedAt": "2026-11-09T23:15:29.696Z"
+  "status": "custom",
+  "source": "curated:v1/scan",
+  "intent": "The scan line passes across the stationary scanner bed.",
+  "updatedAt": "2026-11-12T20:46:09.533Z"
 }

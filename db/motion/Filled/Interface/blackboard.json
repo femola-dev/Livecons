@@ -3,35 +3,38 @@
   "iconId": "livecons/Interface/Blackboard",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "rows-1",
+      "label": "Content detail",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 16.115,
+        "y": 7.885
       },
-      "recipe": "lift",
+      "recipe": "fade",
       "params": {
-        "distance": 2,
-        "grow": 0.02
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:folder",
-  "updatedAt": "2026-11-09T23:15:29.751Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "The board contents answer while the easel remains still.",
+  "updatedAt": "2026-11-12T20:46:09.553Z"
 }

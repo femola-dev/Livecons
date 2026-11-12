@@ -3,17 +3,17 @@
   "iconId": "livecons/Interface/List",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "rows-1",
+      "label": "Content stroke 1",
       "pathIds": [
         "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 6.75
+        "y": 6.86
       },
       "recipe": "draw",
       "params": {
@@ -21,7 +21,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -32,34 +32,8 @@
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-0"
-      ],
-      "origin": {
-        "x": 12,
-        "y": 12
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.06
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "rows-2",
+      "label": "Content stroke 2",
       "pathIds": [
         "path-2"
       ],
@@ -73,7 +47,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -81,17 +55,17 @@
           1
         ]
       },
-      "delay": 0.12
+      "delay": 0.065
     },
     {
-      "id": "part-4",
-      "label": "Part 4",
+      "id": "rows-3",
+      "label": "Content stroke 3",
       "pathIds": [
         "path-3"
       ],
       "origin": {
         "x": 12,
-        "y": 17.25
+        "y": 17.14
       },
       "recipe": "draw",
       "params": {
@@ -99,7 +73,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -107,10 +81,11 @@
           1
         ]
       },
-      "delay": 0.18
+      "delay": 0.13
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.768Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "The content lines resolve top to bottom inside their frame.",
+  "updatedAt": "2026-11-12T20:46:09.557Z"
 }

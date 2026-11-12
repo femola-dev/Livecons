@@ -52,7 +52,7 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const next = theme === "dark" ? "light" : "dark";
   return (
-    <Button variant="ghost" size="sm" iconOnly aria-label={`Switch to ${next} mode`} onClick={() => setTheme(next)}>
+    <Button variant="ghost" className="h-11 w-11 sm:h-10 sm:w-10" iconOnly aria-label={`Switch to ${next} mode`} onClick={() => setTheme(next)}>
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </Button>
   );

@@ -3,118 +3,119 @@
   "iconId": "livecons/Weather/Stars",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "twinkle-1",
+      "label": "Glint",
       "pathIds": [
-        "path-0"
+        "path-2"
       ],
       "origin": {
-        "x": 6.75,
-        "y": 6.75
+        "x": 18.942,
+        "y": 5.23
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.25,
-        "squash": 0.15
+        "amount": 0.16,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "twinkle-2",
+      "label": "Glint 2",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 6.81,
+        "y": 6.78
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.16,
+        "squash": 0.035
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.065
+    },
+    {
+      "id": "twinkle-3",
+      "label": "Glint 3",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 17.25,
-        "y": 17.25
+        "x": 17.19,
+        "y": 17.23
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.25,
-        "squash": 0.15
+        "amount": 0.16,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
-      "delay": 0.09
+      "delay": 0.13
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "twinkle-4",
+      "label": "Glint 4",
       "pathIds": [
         "path-3"
       ],
       "origin": {
-        "x": 5.5,
-        "y": 18.5
+        "x": 5.48,
+        "y": 18.58
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.25,
-        "squash": 0.15
+        "amount": 0.16,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
-      "delay": 0.18
-    },
-    {
-      "id": "part-4",
-      "label": "Part 4",
-      "pathIds": [
-        "path-2"
-      ],
-      "origin": {
-        "x": 19,
-        "y": 5.25
-      },
-      "recipe": "pop",
-      "params": {
-        "amount": 0.25,
-        "squash": 0.15
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.45,
-        "ease": [
-          0.34,
-          0,
-          0.2,
-          1
-        ]
-      },
-      "delay": 0.27
+      "delay": 0.195
     }
   ],
-  "status": "auto",
-  "source": "rule:stars",
-  "updatedAt": "2026-11-09T23:15:29.823Z"
+  "status": "custom",
+  "source": "curated:v1/twinkle",
+  "intent": "Stars glint in reading order around their own centers.",
+  "updatedAt": "2026-11-12T20:46:09.570Z"
 }

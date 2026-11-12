@@ -3,35 +3,36 @@
   "iconId": "livecons/Interface/Pause (Circle)",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "bars-1",
+      "label": "Chart acknowledgement",
       "pathIds": "*",
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "pop",
+      "recipe": "fade",
       "params": {
-        "amount": 0.14,
-        "squash": 0.1
+        "dim": 0.65,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:play",
-  "updatedAt": "2026-11-09T23:15:29.773Z"
+  "status": "custom",
+  "source": "curated:v1/bars",
+  "intent": "Pause bars compress slightly inside the stationary ring. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

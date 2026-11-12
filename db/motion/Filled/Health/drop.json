@@ -3,34 +3,37 @@
   "iconId": "livecons/Health/Drop",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "down-1",
+      "label": "Down cue",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 12.001
       },
-      "recipe": "drop",
+      "recipe": "nudge",
       "params": {
-        "distance": 3
+        "direction": "down",
+        "distance": 0.9,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
-          1.4,
-          0.64,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:drop",
-  "updatedAt": "2026-11-09T23:15:29.739Z"
+  "status": "custom",
+  "source": "curated:v1/down",
+  "intent": "A small droplet descent and clean return. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.548Z"
 }

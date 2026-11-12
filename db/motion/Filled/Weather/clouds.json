@@ -3,34 +3,65 @@
   "iconId": "livecons/Weather/Clouds",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "conversation-1",
+      "label": "Response 1",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.515,
+        "y": 12.645
       },
-      "recipe": "float",
+      "recipe": "lift",
       "params": {
-        "distance": 1.75
+        "distance": 0.65,
+        "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "conversation-2",
+      "label": "Response 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 17.5,
+        "y": 8.048
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 0.65,
+        "grow": 0
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.56,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.12
     }
   ],
-  "status": "auto",
-  "source": "rule:cloud",
-  "updatedAt": "2026-11-09T23:15:29.821Z"
+  "status": "custom",
+  "source": "curated:v1/conversation",
+  "intent": "Two cloud layers drift in a compact stagger.",
+  "updatedAt": "2026-11-12T20:46:09.570Z"
 }

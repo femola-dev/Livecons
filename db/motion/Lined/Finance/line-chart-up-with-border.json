@@ -3,17 +3,17 @@
   "iconId": "livecons/Finance/Line Chart Up With Border",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "trace-1",
+      "label": "Content stroke 1",
       "pathIds": [
-        "path-1"
+        "path-4"
       ],
       "origin": {
-        "x": 7.5,
-        "y": 16.5
+        "x": 12.1,
+        "y": 11.97
       },
       "recipe": "draw",
       "params": {
@@ -21,7 +21,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.4,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -30,87 +30,10 @@
         ]
       },
       "delay": 0
-    },
-    {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-4"
-      ],
-      "origin": {
-        "x": 12,
-        "y": 12
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.4,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.12
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
-      "pathIds": [
-        "path-2"
-      ],
-      "origin": {
-        "x": 12.25,
-        "y": 12.25
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.4,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.24
-    },
-    {
-      "id": "part-4",
-      "label": "Part 4",
-      "pathIds": [
-        "path-3"
-      ],
-      "origin": {
-        "x": 16.5,
-        "y": 7.5
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.4,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.36
     }
   ],
-  "status": "auto",
-  "source": "rule:line-chart",
-  "updatedAt": "2026-11-09T23:15:29.720Z"
+  "status": "custom",
+  "source": "curated:v1/trace",
+  "intent": "The rising trend traces inside its stationary border.",
+  "updatedAt": "2026-11-12T20:46:09.542Z"
 }

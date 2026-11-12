@@ -3,35 +3,35 @@
   "iconId": "livecons/Interface/User 2",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "nod-1",
+      "label": "Small turn",
       "pathIds": "*",
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "lift",
+      "recipe": "tilt",
       "params": {
-        "distance": 1.5,
-        "grow": 0.05
+        "amount": 5
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:user",
-  "updatedAt": "2026-11-09T23:15:29.784Z"
+  "status": "custom",
+  "source": "curated:v1/nod",
+  "intent": "A small profile acknowledgement inside its surround. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.560Z"
 }

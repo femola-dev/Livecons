@@ -3,34 +3,39 @@
   "iconId": "livecons/Interface/Flag",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "flag-1",
+      "label": "Attached fabric",
+      "pathIds": [
+        "path-0",
+        "path-2"
+      ],
       "origin": {
-        "x": 3.5,
-        "y": 21.25
+        "x": 3.62,
+        "y": 9.43
       },
-      "recipe": "tilt",
+      "recipe": "stretch",
       "params": {
-        "amount": -8
+        "axis": "x",
+        "amount": -0.09
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.65,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:flag",
-  "updatedAt": "2026-11-09T23:15:29.762Z"
+  "status": "custom",
+  "source": "curated:v1/flag",
+  "intent": "Only the fabric flexes; the pole stays planted.",
+  "updatedAt": "2026-11-12T20:46:09.555Z"
 }

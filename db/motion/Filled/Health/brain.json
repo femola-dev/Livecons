@@ -3,35 +3,38 @@
   "iconId": "livecons/Health/Brain",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 7.952,
+        "y": 15.075
       },
-      "recipe": "beat",
+      "recipe": "fade",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.46,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.737Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "A short thought response travels through the brain details.",
+  "updatedAt": "2026-11-12T20:46:09.547Z"
 }

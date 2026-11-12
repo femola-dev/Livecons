@@ -3,25 +3,25 @@
   "iconId": "livecons/Ecommerce/Shopping Bag With Checkmark 2",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "check-1",
+      "label": "Check stroke 1",
       "pathIds": [
-        "path-1"
+        "path-5"
       ],
       "origin": {
-        "x": 10.5,
-        "y": 5.5
+        "x": 11.11,
+        "y": 13.965
       },
       "recipe": "draw",
       "params": {
-        "reverse": true
+        "reverse": false
       },
       "transition": {
         "type": "easing",
-        "duration": 0.18,
+        "duration": 0.28,
         "ease": [
           0.22,
           1,
@@ -30,113 +30,10 @@
         ]
       },
       "delay": 0
-    },
-    {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-5"
-      ],
-      "origin": {
-        "x": 11,
-        "y": 14
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.26,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.16
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
-      "pathIds": [
-        "path-2"
-      ],
-      "origin": {
-        "x": 11.25,
-        "y": 5.5
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": true
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.26,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.32
-    },
-    {
-      "id": "part-4",
-      "label": "Part 4",
-      "pathIds": [
-        "path-3"
-      ],
-      "origin": {
-        "x": 12.25,
-        "y": 3.75
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": true
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.26,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.48
-    },
-    {
-      "id": "part-5",
-      "label": "Part 5",
-      "pathIds": [
-        "path-4"
-      ],
-      "origin": {
-        "x": 15,
-        "y": 5.5
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": true
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.26,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.64
     }
   ],
-  "status": "auto",
-  "source": "rule:check",
-  "updatedAt": "2026-11-09T23:15:29.709Z"
+  "status": "custom",
+  "source": "curated:v1/check",
+  "intent": "The confirmation writes while the complete bag stays still.",
+  "updatedAt": "2026-11-12T20:46:09.538Z"
 }

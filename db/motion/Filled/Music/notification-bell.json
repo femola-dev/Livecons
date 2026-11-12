@@ -3,64 +3,65 @@
   "iconId": "livecons/Music/Notification Bell",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Bell",
+      "id": "bell-1",
+      "label": "Bell shell",
       "pathIds": [
         "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 2.25
+        "y": 2.37
       },
       "recipe": "ring",
       "params": {
-        "amount": 14,
+        "amount": 12,
         "swings": 4
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.64,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
+      "id": "bell-2",
       "label": "Clapper",
       "pathIds": [
         "path-0"
       ],
       "origin": {
         "x": 12,
-        "y": 2.25
+        "y": 2.37
       },
       "recipe": "ring",
       "params": {
-        "amount": 20,
+        "amount": 17,
         "swings": 4
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.66,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.05
+      "delay": 0.045
     }
   ],
-  "status": "auto",
-  "source": "rule:bell",
-  "updatedAt": "2026-11-09T23:15:29.789Z"
+  "status": "custom",
+  "source": "curated:v1/bell",
+  "intent": "The shell swings first and its clapper follows from the crown.",
+  "updatedAt": "2026-11-12T20:46:09.562Z"
 }

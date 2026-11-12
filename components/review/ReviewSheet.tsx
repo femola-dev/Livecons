@@ -44,10 +44,12 @@ const Tile = memo(function Tile({
   selected,
   onSelect,
   register,
+  playbackRate,
 }: {
   item: ReviewItem;
   spec: MotionSpec;
   selected: boolean;
+  playbackRate: number;
   onSelect: (key: string) => void;
   register: (key: string, handle: LiveIconHandle | null) => void;
 }) {
@@ -64,6 +66,8 @@ const Tile = memo(function Tile({
       data-key={item.key}
       onMouseEnter={() => hover && ref.current?.startAnimation()}
       onMouseLeave={() => hover && ref.current?.stopAnimation()}
+      onFocus={() => hover && ref.current?.startAnimation()}
+      onBlur={() => hover && ref.current?.stopAnimation()}
       onClick={() => {
         onSelect(item.key);
         if (spec.trigger === "click") ref.current?.replay();
@@ -79,7 +83,7 @@ const Tile = memo(function Tile({
       )}
     >
       <span className={`absolute right-2 top-2 h-1.5 w-1.5 rounded-full ${STATUS_STYLE[spec.status].dot}`} />
-      <LiveIcon ref={ref} paths={item.paths} viewBox={item.viewBox} spec={spec} size={30} />
+      <LiveIcon ref={ref} paths={item.paths} viewBox={item.viewBox} spec={spec} size={30} playbackRate={playbackRate} />
       <span className="w-full truncate text-center text-xs leading-tight text-fg-muted">{item.name}</span>
     </button>
   );
@@ -100,6 +104,7 @@ export function ReviewSheet({
   const [status, setStatus] = useState<StatusFilter>("all");
   const [category, setCategory] = useState("All");
   const [recipe, setRecipe] = useState("all");
+  const [playbackRate, setPlaybackRate] = useState(1);
   const [query, setQuery] = useState("");
   const [specs, setSpecs] = useState(initialSpecs);
   const [saved, setSaved] = useState(initialSpecs);
@@ -140,7 +145,7 @@ export function ReviewSheet({
     });
   }, [inVariant, specs, status, category, recipe, query]);
 
-  const selected = items.find((i) => i.key === selectedKey) ?? filtered[0] ?? null;
+  const selected = filtered.find((i) => i.key === selectedKey) ?? filtered[0] ?? null;
   const spec = selected ? specs[selected.key] : null;
   const modified = selected && spec ? !sameMotion(spec, saved[selected.key]) : false;
 
@@ -152,8 +157,8 @@ export function ReviewSheet({
   const playPreview = useCallback(() => {
     if (!spec) return;
     previewRef.current?.replay();
-    if (holds(spec) && spec.trigger !== "loop") window.setTimeout(() => previewRef.current?.stopAnimation(), 1000);
-  }, [spec]);
+    if (holds(spec) && spec.trigger !== "loop") window.setTimeout(() => previewRef.current?.stopAnimation(), 1000 / playbackRate);
+  }, [spec, playbackRate]);
 
   // Replay the preview whenever the motion changes.
   const specJson = JSON.stringify(spec);
@@ -177,10 +182,10 @@ export function ReviewSheet({
       window.setTimeout(() => {
         const h = handles.current.get(item.key);
         h?.replay();
-        if (holds(specs[item.key])) window.setTimeout(() => h?.stopAnimation(), 900);
+        if (holds(specs[item.key])) window.setTimeout(() => h?.stopAnimation(), 900 / playbackRate);
       }, i * step)
     );
-  }, [filtered, specs]);
+  }, [filtered, specs, playbackRate]);
 
   const persist = useCallback(
     async (next: MotionSpec, message: string) => {
@@ -216,8 +221,8 @@ export function ReviewSheet({
 
   const markReviewed = useCallback(async () => {
     if (!ownerMode || !spec) return;
-    // Edited motion is saved as custom; untouched motion is approved as reviewed.
-    const ok = await persist({ ...spec, status: modified ? "custom" : "reviewed" }, modified ? "Saved as custom" : "Marked reviewed");
+    // Approval is explicit, including when the owner has adjusted the motion.
+    const ok = await persist({ ...spec, status: "reviewed" }, modified ? "Saved and approved" : "Marked reviewed");
     if (ok) step(1);
   }, [ownerMode, spec, modified, persist, step]);
 
@@ -265,8 +270,8 @@ export function ReviewSheet({
           <div>
             <h1 className="text-3xl font-semibold tracking-tight text-fg">Motion review</h1>
             <p className="mt-2 text-sm text-fg-muted">
-              <span className="font-mono tabular-nums text-fg">{counts.reviewed + counts.custom}</span> of{" "}
-              <span className="font-mono tabular-nums">{counts.all}</span> {variant} icons signed off
+              <span className="font-mono tabular-nums text-fg">{counts.reviewed}</span> of{" "}
+              <span className="font-mono tabular-nums">{counts.all}</span> {variant} icons approved · {counts.custom} custom motions ready to review
               {ownerMode && (
                 <span className="hidden sm:inline">
                   {" "}
@@ -276,9 +281,16 @@ export function ReviewSheet({
               )}
             </p>
           </div>
+          <div className="flex items-center gap-2">
+          <Select aria-label="Playback speed" value={String(playbackRate)} onChange={(e) => setPlaybackRate(Number(e.target.value))}>
+            <option value="1">1× speed</option>
+            <option value="0.5">0.5× speed</option>
+            <option value="0.1">0.1× speed</option>
+          </Select>
           <Button variant="secondary" onClick={playWave}>
             Play all <span className="font-mono tabular-nums text-fg-muted">{filtered.length}</span>
           </Button>
+          </div>
         </header>
 
         <div className="sticky top-16 z-10 -mx-1 mb-4 flex flex-wrap items-center gap-2 bg-app px-1 py-3">
@@ -336,6 +348,7 @@ export function ReviewSheet({
                 selected={item.key === selected?.key}
                 onSelect={onSelect}
                 register={register}
+                playbackRate={playbackRate}
               />
             ))}
           </div>
@@ -357,6 +370,7 @@ export function ReviewSheet({
                 {modified ? "Modified" : STATUS_STYLE[spec.status].label}
               </span>
             </div>
+            {spec.intent && <p className="mb-4 text-sm leading-relaxed text-fg-muted">{spec.intent}</p>}
             <button
               type="button"
               aria-label="Replay preview"
@@ -365,12 +379,12 @@ export function ReviewSheet({
               onMouseLeave={() => spec.trigger === "hover" && previewRef.current?.stopAnimation()}
               onClick={playPreview}
             >
-              <LiveIcon ref={previewRef} paths={selected.paths} viewBox={selected.viewBox} spec={spec} size={112} />
+              <LiveIcon ref={previewRef} paths={selected.paths} viewBox={selected.viewBox} spec={spec} size={112} playbackRate={playbackRate} />
             </button>
             <div className="my-4 flex gap-2">
               {ownerMode && (
                 <Button variant="primary" className="flex-1" onClick={markReviewed}>
-                  {modified ? "Save & next" : "Approve & next"}
+                  {modified ? "Save & approve" : "Approve & next"}
                   <kbd className="font-mono text-xs opacity-70">R</kbd>
                 </Button>
               )}

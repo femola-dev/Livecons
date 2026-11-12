@@ -3,35 +3,39 @@
   "iconId": "livecons/Travel/Ship",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "sway-1",
+      "label": "Sway",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2"
+      ],
       "origin": {
-        "x": 12,
-        "y": 19.5
+        "x": 12.003,
+        "y": 18.72
       },
-      "recipe": "ring",
+      "recipe": "tilt",
       "params": {
-        "amount": 7,
-        "swings": 3
+        "amount": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:boat",
-  "updatedAt": "2026-11-09T23:15:29.817Z"
+  "status": "custom",
+  "source": "curated:v1/sway",
+  "intent": "The complete ship rocks above a stationary wave.",
+  "updatedAt": "2026-11-12T20:46:09.568Z"
 }

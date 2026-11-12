@@ -3,36 +3,37 @@
   "iconId": "livecons/Music/Forward",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Arrow",
+      "id": "right-1",
+      "label": "Right cue",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.997,
+        "y": 12.004
       },
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 3,
-        "overshoot": 0.3
+        "distance": 1.1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.787Z"
+  "status": "custom",
+  "source": "curated:v1/right",
+  "intent": "The complete playback symbol gives a short forward cue.",
+  "updatedAt": "2026-11-12T20:46:09.561Z"
 }

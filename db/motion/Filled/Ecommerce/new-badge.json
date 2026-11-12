@@ -3,35 +3,38 @@
   "iconId": "livecons/Ecommerce/New Badge",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "tap-1",
+      "label": "Acknowledgement",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
         "x": 12,
-        "y": 22
+        "y": 11.95
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.14,
-        "squash": 0.08
+        "amount": 0.07,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:trophy",
-  "updatedAt": "2026-11-09T23:15:29.705Z"
+  "status": "custom",
+  "source": "curated:v1/tap",
+  "intent": "The new label gives one concise announcement inside its badge.",
+  "updatedAt": "2026-11-12T20:46:09.537Z"
 }

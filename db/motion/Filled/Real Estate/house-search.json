@@ -3,34 +3,37 @@
   "iconId": "livecons/Real Estate/House + Search",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "search-1",
+      "label": "Searching sweep",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.1,
+        "y": 12.56
       },
       "recipe": "wiggle",
       "params": {
-        "amount": 12
+        "amount": 5
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.62,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:search",
-  "updatedAt": "2026-11-09T23:15:29.800Z"
+  "status": "custom",
+  "source": "curated:v1/search",
+  "intent": "The magnifier gives a small sweep inside the fixed house.",
+  "updatedAt": "2026-11-12T20:46:09.564Z"
 }

@@ -3,39 +3,41 @@
   "iconId": "livecons/Devices/Phone Incoming",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Arrow",
+      "id": "down-left-1",
+      "label": "Directional cue",
       "pathIds": [
+        "path-1",
         "path-2",
         "path-3"
       ],
       "origin": {
-        "x": 15.75,
-        "y": 8.25
+        "x": 16.11,
+        "y": 7.89
       },
       "recipe": "nudge",
       "params": {
         "direction": "down-left",
-        "distance": 3,
-        "overshoot": 0.3
+        "distance": 1.2,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.691Z"
+  "status": "custom",
+  "source": "curated:v1/down-left",
+  "intent": "The incoming arrow travels toward the stationary handset.",
+  "updatedAt": "2026-11-12T20:46:09.532Z"
 }

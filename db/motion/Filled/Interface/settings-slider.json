@@ -3,11 +3,11 @@
   "iconId": "livecons/Interface/Settings Slider",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "sliders-1",
+      "label": "Fader 1",
       "pathIds": [
         "path-0"
       ],
@@ -17,80 +17,81 @@
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.2
+        "direction": "left",
+        "distance": 0.6,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "sliders-2",
+      "label": "Fader 2",
       "pathIds": [
         "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 19.25
+        "y": 19.15
       },
       "recipe": "nudge",
       "params": {
-        "direction": "left",
-        "distance": 2,
-        "overshoot": 0.2
+        "direction": "right",
+        "distance": 0.6,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.06
+      "delay": 0.07
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "sliders-3",
+      "label": "Fader 3",
       "pathIds": [
         "path-2"
       ],
       "origin": {
         "x": 12,
-        "y": 4.75
+        "y": 4.85
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.2
+        "direction": "left",
+        "distance": 0.6,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.12
+      "delay": 0.14
     }
   ],
-  "status": "auto",
-  "source": "rule:sliders",
-  "updatedAt": "2026-11-09T23:15:29.777Z"
+  "status": "custom",
+  "source": "curated:v1/sliders",
+  "intent": "Slider controls answer in alternating directions.",
+  "updatedAt": "2026-11-12T20:46:09.559Z"
 }

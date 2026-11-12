@@ -3,35 +3,38 @@
   "iconId": "livecons/Real Estate/Washing Machine",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "washer-1",
+      "label": "Drum",
+      "pathIds": [
+        "path-4",
+        "path-5"
+      ],
       "origin": {
         "x": 12,
-        "y": 21.25
+        "y": 14.6
       },
-      "recipe": "lift",
+      "recipe": "orbit",
       "params": {
-        "distance": 1.75,
-        "grow": 0.03
+        "degrees": 360
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.9,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Real Estate",
-  "updatedAt": "2026-11-09T23:15:29.805Z"
+  "status": "custom",
+  "source": "curated:v1/washer",
+  "intent": "The drum turns inside the stationary machine housing.",
+  "updatedAt": "2026-11-12T20:46:09.565Z"
 }

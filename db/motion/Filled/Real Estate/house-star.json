@@ -3,37 +3,38 @@
   "iconId": "livecons/Real Estate/House + Star",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "twinkle-1",
+      "label": "Glint",
       "pathIds": [
         "path-0"
       ],
       "origin": {
-        "x": 12,
-        "y": 13
+        "x": 11.999,
+        "y": 13.11
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.25,
-        "squash": 0.15
+        "amount": 0.13,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:stars",
-  "updatedAt": "2026-11-09T23:15:29.801Z"
+  "status": "custom",
+  "source": "curated:v1/twinkle",
+  "intent": "The star glints within the stationary house.",
+  "updatedAt": "2026-11-12T20:46:09.564Z"
 }

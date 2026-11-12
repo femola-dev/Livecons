@@ -3,66 +3,67 @@
   "iconId": "livecons/Music/Filter",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "sliders-1",
+      "label": "Fader 1",
       "pathIds": [
         "path-0"
       ],
       "origin": {
         "x": 12,
-        "y": 17
+        "y": 17.05
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.2
+        "direction": "left",
+        "distance": 0.6,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "sliders-2",
+      "label": "Fader 2",
       "pathIds": [
         "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 7
+        "y": 6.96
       },
       "recipe": "nudge",
       "params": {
-        "direction": "left",
-        "distance": 2,
-        "overshoot": 0.2
+        "direction": "right",
+        "distance": 0.6,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.06
+      "delay": 0.07
     }
   ],
-  "status": "auto",
-  "source": "rule:sliders",
-  "updatedAt": "2026-11-09T23:15:29.787Z"
+  "status": "custom",
+  "source": "curated:v1/sliders",
+  "intent": "The two filter knobs answer in opposite directions.",
+  "updatedAt": "2026-11-12T20:46:09.561Z"
 }

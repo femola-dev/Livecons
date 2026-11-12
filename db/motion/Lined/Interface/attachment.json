@@ -3,35 +3,36 @@
   "iconId": "livecons/Interface/Attachment",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "swing-1",
+      "label": "Suspended swing",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.998,
+        "y": 2.75
       },
-      "recipe": "pop",
+      "recipe": "ring",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 6,
+        "swings": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.64,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.750Z"
+  "status": "custom",
+  "source": "curated:v1/swing",
+  "intent": "A small paperclip swing from its top attachment.",
+  "updatedAt": "2026-11-12T20:46:09.552Z"
 }

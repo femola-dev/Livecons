@@ -3,91 +3,65 @@
   "iconId": "livecons/Devices/RSS Feed",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "signal-1",
+      "label": "Signal stage 1",
       "pathIds": [
-        "path-2"
+        "path-1"
       ],
       "origin": {
-        "x": 7,
-        "y": 17
+        "x": 10.1,
+        "y": 13.8
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
+        "dim": 0.25,
         "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-1"
-      ],
-      "origin": {
-        "x": 10,
-        "y": 13.75
-      },
-      "recipe": "fade",
-      "params": {
-        "dim": 0.15,
-        "flashes": 1
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.45,
-        "ease": [
-          0.45,
-          0,
-          0.55,
-          1
-        ]
-      },
-      "delay": 0.1
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "signal-2",
+      "label": "Signal stage 2",
       "pathIds": [
         "path-0"
       ],
       "origin": {
-        "x": 12.75,
-        "y": 11.25
+        "x": 12.65,
+        "y": 11.35
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
+        "dim": 0.25,
         "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.2
+      "delay": 0.085
     }
   ],
-  "status": "auto",
-  "source": "rule:wifi",
-  "updatedAt": "2026-11-09T23:15:29.694Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "Broadcast arcs illuminate from the inner arc outward.",
+  "updatedAt": "2026-11-12T20:46:09.532Z"
 }

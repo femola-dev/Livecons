@@ -3,35 +3,119 @@
   "iconId": "livecons/Finance/Calculator",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 9.43,
+        "y": 12.51
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.06
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "typing-2",
+      "label": "Key acknowledgement 2",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 14.57,
+        "y": 12.51
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.08
+    },
+    {
+      "id": "typing-3",
+      "label": "Key acknowledgement 3",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 9.43,
+        "y": 17.65
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "typing-4",
+      "label": "Key acknowledgement 4",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 14.57,
+        "y": 17.65
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.24
     }
   ],
-  "status": "auto",
-  "source": "fallback:Finance",
-  "updatedAt": "2026-11-09T23:15:29.715Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "A short calculation sequence keeps the keypad housing still.",
+  "updatedAt": "2026-11-12T20:46:09.540Z"
 }

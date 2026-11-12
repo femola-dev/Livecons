@@ -3,34 +3,71 @@
   "iconId": "livecons/Interface/Synchronize",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "split-y-1",
+      "label": "Paired directional cue",
+      "pathIds": [
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 14.735,
+        "y": 14.19
       },
-      "recipe": "orbit",
+      "recipe": "nudge",
       "params": {
-        "degrees": 180
+        "direction": "up",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.52,
         "ease": [
-          0.5,
+          0.37,
           0,
-          0.3,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "split-y-2",
+      "label": "Paired directional cue 2",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-5"
+      ],
+      "origin": {
+        "x": 9.26,
+        "y": 10.015
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "down",
+        "distance": 0.8,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.035
     }
   ],
-  "status": "auto",
-  "source": "rule:sync",
-  "updatedAt": "2026-11-09T23:15:29.779Z"
+  "status": "custom",
+  "source": "curated:v1/split-y",
+  "intent": "The two arrows slide past each other in their travel directions, like data swapping. Filled: the fused silhouette makes a short sync sweep.",
+  "updatedAt": "2026-11-12T20:58:34.911Z"
 }

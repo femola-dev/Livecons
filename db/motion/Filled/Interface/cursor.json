@@ -3,36 +3,37 @@
   "iconId": "livecons/Interface/Cursor",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "up-left-1",
+      "label": "Directional cue",
       "pathIds": "*",
       "origin": {
-        "x": 5.5,
-        "y": 5.5
+        "x": 12.003,
+        "y": 12.002
       },
       "recipe": "nudge",
       "params": {
         "direction": "up-left",
-        "distance": 1.5,
-        "overshoot": 0.25
+        "distance": 0.9,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.758Z"
+  "status": "custom",
+  "source": "curated:v1/up-left",
+  "intent": "A short precise pointer movement. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.554Z"
 }

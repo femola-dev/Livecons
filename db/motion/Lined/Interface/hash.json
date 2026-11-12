@@ -3,34 +3,41 @@
   "iconId": "livecons/Interface/Hash",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "tap-1",
+      "label": "Acknowledgement",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "flip",
+      "recipe": "pop",
       "params": {
-        "turns": 1
+        "amount": 0.08,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:coin",
-  "updatedAt": "2026-11-09T23:15:29.764Z"
+  "status": "custom",
+  "source": "curated:v1/tap",
+  "intent": "The hash acknowledges while its enclosure stays still.",
+  "updatedAt": "2026-11-12T20:46:09.556Z"
 }

@@ -3,34 +3,37 @@
   "iconId": "livecons/Finance/Creditcard",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "right-1",
+      "label": "Right cue",
       "pathIds": "*",
       "origin": {
-        "x": 2,
-        "y": 20.75
+        "x": 12,
+        "y": 12
       },
-      "recipe": "wiggle",
+      "recipe": "nudge",
       "params": {
-        "amount": 10
+        "direction": "right",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:edit",
-  "updatedAt": "2026-11-09T23:15:29.717Z"
+  "status": "custom",
+  "source": "curated:v1/right",
+  "intent": "A short card-swipe cue keeps the stripe attached.",
+  "updatedAt": "2026-11-12T20:46:09.541Z"
 }

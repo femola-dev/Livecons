@@ -3,34 +3,89 @@
   "iconId": "livecons/Food/Soup",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "steam-1",
+      "label": "Steam wisp 1",
+      "pathIds": [
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 20.5
+        "x": 8.405,
+        "y": 5.66
       },
-      "recipe": "wiggle",
+      "recipe": "float",
       "params": {
-        "amount": 7
+        "distance": 0.7
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.78,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "steam-2",
+      "label": "Steam wisp 2",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12.005,
+        "y": 5.66
+      },
+      "recipe": "float",
+      "params": {
+        "distance": 0.7
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.78,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.09
+    },
+    {
+      "id": "steam-3",
+      "label": "Steam wisp 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 15.595,
+        "y": 5.66
+      },
+      "recipe": "float",
+      "params": {
+        "distance": 0.7
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.78,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.18
     }
   ],
-  "status": "auto",
-  "source": "fallback:Food",
-  "updatedAt": "2026-11-09T23:15:29.734Z"
+  "status": "custom",
+  "source": "curated:v1/steam",
+  "intent": "Steam wisps rise over the stationary soup bowl.",
+  "updatedAt": "2026-11-12T20:46:09.546Z"
 }

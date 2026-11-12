@@ -3,35 +3,40 @@
   "iconId": "livecons/Travel/Palm",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "sway-1",
+      "label": "Sway",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
       "origin": {
         "x": 12,
-        "y": 21.25
+        "y": 12.477
       },
-      "recipe": "ring",
+      "recipe": "tilt",
       "params": {
-        "amount": 14,
-        "swings": 4
+        "amount": 4
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:hand",
-  "updatedAt": "2026-11-09T23:15:29.816Z"
+  "status": "custom",
+  "source": "curated:v1/sway",
+  "intent": "The fronds sway from their crown; the trunk stays planted.",
+  "updatedAt": "2026-11-12T20:46:09.568Z"
 }

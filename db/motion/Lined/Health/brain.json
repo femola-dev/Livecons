@@ -3,35 +3,120 @@
   "iconId": "livecons/Health/Brain",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-5",
+        "path-6"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 15.56,
+        "y": 16.49
       },
-      "recipe": "beat",
+      "recipe": "fade",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.46,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "signal-2",
+      "label": "Signal stage 2",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 16.03,
+        "y": 10.972
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.085
+    },
+    {
+      "id": "signal-3",
+      "label": "Signal stage 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 7.958,
+        "y": 15.068
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.17
+    },
+    {
+      "id": "signal-4",
+      "label": "Signal stage 4",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 10.084,
+        "y": 8.425
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.255
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.737Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "A short thought response travels through the brain details.",
+  "updatedAt": "2026-11-12T20:46:09.547Z"
 }

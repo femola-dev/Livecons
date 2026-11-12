@@ -3,35 +3,281 @@
   "iconId": "livecons/Devices/Keypad",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
+      "pathIds": [
+        "path-9"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 6.451
       },
-      "recipe": "lift",
+      "recipe": "pop",
       "params": {
-        "distance": 1.5,
-        "grow": 0.03
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.36,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "typing-2",
+      "label": "Key acknowledgement 2",
+      "pathIds": [
+        "path-10"
+      ],
+      "origin": {
+        "x": 15.6,
+        "y": 6.451
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.036
+    },
+    {
+      "id": "typing-3",
+      "label": "Key acknowledgement 3",
+      "pathIds": [
+        "path-8"
+      ],
+      "origin": {
+        "x": 8.4,
+        "y": 6.457
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.071
+    },
+    {
+      "id": "typing-4",
+      "label": "Key acknowledgement 4",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 8.4,
+        "y": 10.149
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.107
+    },
+    {
+      "id": "typing-5",
+      "label": "Key acknowledgement 5",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 10.151
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.142
+    },
+    {
+      "id": "typing-6",
+      "label": "Key acknowledgement 6",
+      "pathIds": [
+        "path-7"
+      ],
+      "origin": {
+        "x": 15.6,
+        "y": 10.151
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.178
+    },
+    {
+      "id": "typing-7",
+      "label": "Key acknowledgement 7",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 15.6,
+        "y": 13.849
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.213
+    },
+    {
+      "id": "typing-8",
+      "label": "Key acknowledgement 8",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 8.4,
+        "y": 13.858
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.249
+    },
+    {
+      "id": "typing-9",
+      "label": "Key acknowledgement 9",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 13.858
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.284
+    },
+    {
+      "id": "typing-10",
+      "label": "Key acknowledgement 10",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 17.558
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.32
     }
   ],
-  "status": "auto",
-  "source": "fallback:Devices",
-  "updatedAt": "2026-11-09T23:15:29.688Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "A compact number-entry sequence inside a stable keypad.",
+  "updatedAt": "2026-11-12T20:46:09.531Z"
 }

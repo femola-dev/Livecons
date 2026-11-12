@@ -3,38 +3,39 @@
   "iconId": "livecons/Interface/Download",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Arrow",
+      "id": "down-1",
+      "label": "Down cue",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 12,
+        "x": 12.009,
         "y": 7
       },
       "recipe": "nudge",
       "params": {
         "direction": "down",
-        "distance": 3,
-        "overshoot": 0.3
+        "distance": 1.5,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.759Z"
+  "status": "custom",
+  "source": "curated:v1/down",
+  "intent": "Only the incoming arrow travels toward its tray.",
+  "updatedAt": "2026-11-12T20:46:09.555Z"
 }

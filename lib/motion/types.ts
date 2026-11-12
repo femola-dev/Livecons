@@ -83,6 +83,8 @@ export interface MotionSpec {
   status: "auto" | "reviewed" | "custom";
   /** What produced an auto spec, e.g. "rule:bell" or "fallback:Weather". */
   source?: string;
+  /** Authored motion intent, shown to the owner during review. */
+  intent?: string;
   updatedAt: string;
 }
 

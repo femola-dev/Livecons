@@ -3,35 +3,36 @@
   "iconId": "livecons/Brand/Pinterest",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "hop-1",
+      "label": "Lift and settle",
       "pathIds": "*",
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "pop",
+      "recipe": "lift",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "distance": 0.7,
+        "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.56,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.670Z"
+  "status": "custom",
+  "source": "curated:v1/hop",
+  "intent": "A compact pin-like lift.",
+  "updatedAt": "2026-11-12T20:46:09.526Z"
 }

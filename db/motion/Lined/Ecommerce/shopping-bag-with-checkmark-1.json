@@ -3,25 +3,25 @@
   "iconId": "livecons/Ecommerce/Shopping Bag With Checkmark 1",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "check-1",
+      "label": "Check stroke 1",
       "pathIds": [
-        "path-1"
+        "path-2"
       ],
       "origin": {
         "x": 12,
-        "y": 6.75
+        "y": 15.085
       },
       "recipe": "draw",
       "params": {
-        "reverse": true
+        "reverse": false
       },
       "transition": {
         "type": "easing",
-        "duration": 0.18,
+        "duration": 0.28,
         "ease": [
           0.22,
           1,
@@ -30,35 +30,10 @@
         ]
       },
       "delay": 0
-    },
-    {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-2"
-      ],
-      "origin": {
-        "x": 12,
-        "y": 15
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.26,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.16
     }
   ],
-  "status": "auto",
-  "source": "rule:check",
-  "updatedAt": "2026-11-09T23:15:29.708Z"
+  "status": "custom",
+  "source": "curated:v1/check",
+  "intent": "The confirmation writes inside the still bag.",
+  "updatedAt": "2026-11-12T20:46:09.538Z"
 }

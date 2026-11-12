@@ -3,38 +3,92 @@
   "iconId": "livecons/Devices/Server Locker",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Shackle",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "signal-2",
+      "label": "Signal stage 2",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 19.06
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.085
+    },
+    {
+      "id": "signal-3",
+      "label": "Signal stage 3",
       "pathIds": [
         "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 5
+        "y": 4.94
       },
-      "recipe": "nudge",
+      "recipe": "fade",
       "params": {
-        "direction": "up",
-        "distance": 1.75,
-        "overshoot": 0.3
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0
+      "delay": 0.17
     }
   ],
-  "status": "auto",
-  "source": "rule:lock",
-  "updatedAt": "2026-11-09T23:15:29.829Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "Server rows acknowledge in vertical order.",
+  "updatedAt": "2026-11-12T20:46:09.572Z"
 }

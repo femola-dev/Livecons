@@ -3,34 +3,38 @@
   "iconId": "livecons/Weather/Thermometer",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "thermal-1",
+      "label": "Mercury stem",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 10.46,
+        "y": 16.11
       },
-      "recipe": "float",
+      "recipe": "stretch",
       "params": {
-        "distance": 1.75
+        "axis": "y",
+        "amount": -0.3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.65,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Weather",
-  "updatedAt": "2026-11-09T23:15:29.824Z"
+  "status": "custom",
+  "source": "curated:v1/thermal",
+  "intent": "The mercury stem responds upward from its bulb.",
+  "updatedAt": "2026-11-12T20:46:09.570Z"
 }

@@ -3,35 +3,38 @@
   "iconId": "livecons/Health/Heartbeat",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "trace-1",
+      "label": "Content detail",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 11.3
       },
-      "recipe": "beat",
+      "recipe": "fade",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.46,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:heartbeat",
-  "updatedAt": "2026-11-09T23:15:29.740Z"
+  "status": "custom",
+  "source": "curated:v1/trace",
+  "intent": "The pulse trace resolves while the heart outline stays still.",
+  "updatedAt": "2026-11-12T20:46:09.548Z"
 }

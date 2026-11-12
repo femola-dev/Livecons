@@ -3,35 +3,39 @@
   "iconId": "livecons/Devices/Storage Drive",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "rotate-1",
+      "label": "Controlled turn",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 9.945
       },
-      "recipe": "lift",
+      "recipe": "spin",
       "params": {
-        "distance": 1.5,
-        "grow": 0.02
+        "degrees": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.68,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:layers",
-  "updatedAt": "2026-11-09T23:15:29.698Z"
+  "status": "custom",
+  "source": "curated:v1/rotate",
+  "intent": "The platter and its hub turn together inside the drive.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

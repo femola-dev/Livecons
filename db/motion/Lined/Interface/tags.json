@@ -3,34 +3,36 @@
   "iconId": "livecons/Interface/Tags",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "swing-1",
+      "label": "Suspended swing",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 4.5
+        "x": 11.995,
+        "y": 4.503
       },
-      "recipe": "tilt",
+      "recipe": "ring",
       "params": {
-        "amount": -12
+        "amount": 8,
+        "swings": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.64,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:tag",
-  "updatedAt": "2026-11-09T23:15:29.780Z"
+  "status": "custom",
+  "source": "curated:v1/swing",
+  "intent": "The complete tag swings about its punched corner.",
+  "updatedAt": "2026-11-12T20:46:09.559Z"
 }

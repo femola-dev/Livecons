@@ -3,34 +3,37 @@
   "iconId": "livecons/Food/Fish",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "up-right-1",
+      "label": "Directional cue",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 11.997,
+        "y": 11.987
       },
-      "recipe": "wiggle",
+      "recipe": "nudge",
       "params": {
-        "amount": 7
+        "direction": "up-right",
+        "distance": 0.9,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Food",
-  "updatedAt": "2026-11-09T23:15:29.730Z"
+  "status": "custom",
+  "source": "curated:v1/up-right",
+  "intent": "The complete fish swims along its drawn diagonal.",
+  "updatedAt": "2026-11-12T20:46:09.545Z"
 }

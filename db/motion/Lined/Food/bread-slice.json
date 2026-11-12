@@ -3,34 +3,36 @@
   "iconId": "livecons/Food/Bread Slice",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "hop-1",
+      "label": "Lift and settle",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 11.995,
+        "y": 11.995
       },
-      "recipe": "wiggle",
+      "recipe": "lift",
       "params": {
-        "amount": 7
+        "distance": 0.7,
+        "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Food",
-  "updatedAt": "2026-11-09T23:15:29.726Z"
+  "status": "custom",
+  "source": "curated:v1/hop",
+  "intent": "A compact toast-like rise keeps every crumb attached.",
+  "updatedAt": "2026-11-12T20:46:09.543Z"
 }

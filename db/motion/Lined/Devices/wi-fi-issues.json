@@ -3,40 +3,39 @@
   "iconId": "livecons/Devices/Wi-Fi Issues",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "alert-1",
+      "label": "Warning acknowledgement",
       "pathIds": [
-        "path-0",
-        "path-1",
-        "path-2",
         "path-5",
         "path-6"
       ],
       "origin": {
-        "x": 13.75,
-        "y": 14.25
+        "x": 17.675,
+        "y": 17.665
       },
-      "recipe": "shake",
+      "recipe": "fade",
       "params": {
-        "distance": 1
+        "dim": 0.35,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.4,
+        "duration": 0.48,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:wifi",
-  "updatedAt": "2026-11-09T23:15:29.700Z"
+  "status": "custom",
+  "source": "curated:v1/alert",
+  "intent": "The question mark gives a short restrained warning.",
+  "updatedAt": "2026-11-12T20:46:09.535Z"
 }

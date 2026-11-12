@@ -3,11 +3,11 @@
   "iconId": "livecons/Interface/X-Mark (Normal)",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "cross-1",
+      "label": "Joined cross",
       "pathIds": "*",
       "origin": {
         "x": 12,
@@ -18,14 +18,20 @@
         "degrees": 90
       },
       "transition": {
-        "type": "spring",
-        "visualDuration": 0.45,
-        "bounce": 0.3
+        "type": "easing",
+        "duration": 0.5,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:close",
-  "updatedAt": "2026-11-09T23:15:29.785Z"
+  "status": "custom",
+  "source": "curated:v1/cross",
+  "intent": "The joined cross gives a compact quarter-turn response.",
+  "updatedAt": "2026-11-12T20:46:09.561Z"
 }

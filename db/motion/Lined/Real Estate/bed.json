@@ -3,35 +3,65 @@
   "iconId": "livecons/Real Estate/Bed",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "squash-1",
+      "label": "Soft settling",
+      "pathIds": [
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 19.25
+        "x": 8.915,
+        "y": 12
       },
-      "recipe": "lift",
+      "recipe": "stretch",
       "params": {
-        "distance": 1.75,
-        "grow": 0.03
+        "axis": "y",
+        "amount": -0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "squash-2",
+      "label": "Soft settling 2",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 15.085,
+        "y": 12
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.035
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.04
     }
   ],
-  "status": "auto",
-  "source": "fallback:Real Estate",
-  "updatedAt": "2026-11-09T23:15:29.796Z"
+  "status": "custom",
+  "source": "curated:v1/squash",
+  "intent": "The pillows settle gently over a stationary bed frame.",
+  "updatedAt": "2026-11-12T20:46:09.563Z"
 }

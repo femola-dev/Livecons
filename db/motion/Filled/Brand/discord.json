@@ -3,35 +3,35 @@
   "iconId": "livecons/Brand/Discord",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "sway-1",
+      "label": "Sway",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 22
       },
-      "recipe": "pop",
+      "recipe": "tilt",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "amount": 6
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.58,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.662Z"
+  "status": "custom",
+  "source": "curated:v1/sway",
+  "intent": "A friendly controller-like nod without separating the eyes.",
+  "updatedAt": "2026-11-12T20:46:09.523Z"
 }

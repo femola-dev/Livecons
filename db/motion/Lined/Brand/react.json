@@ -3,35 +3,35 @@
   "iconId": "livecons/Brand/React",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "orbit-1",
+      "label": "Complete orbit",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 12.002
       },
-      "recipe": "pop",
+      "recipe": "orbit",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "degrees": 360
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 1.1,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.670Z"
+  "status": "custom",
+  "source": "curated:v1/orbit",
+  "intent": "One complete orbit while retaining the atom geometry.",
+  "updatedAt": "2026-11-12T20:46:09.526Z"
 }

@@ -3,38 +3,11 @@
   "iconId": "livecons/Music/Volume High 1",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
-      "pathIds": [
-        "path-0"
-      ],
-      "origin": {
-        "x": 4.5,
-        "y": 12
-      },
-      "recipe": "fade",
-      "params": {
-        "dim": 0.15,
-        "flashes": 1
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.45,
-        "ease": [
-          0.45,
-          0,
-          0.55,
-          1
-        ]
-      },
-      "delay": 0
-    },
-    {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "signal-1",
+      "label": "Signal stage 1",
       "pathIds": [
         "path-4"
       ],
@@ -44,77 +17,78 @@
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
+        "dim": 0.25,
         "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.1
+      "delay": 0
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "signal-2",
+      "label": "Signal stage 2",
       "pathIds": [
         "path-3"
       ],
       "origin": {
-        "x": 17.5,
+        "x": 17.56,
         "y": 12
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
+        "dim": 0.25,
         "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.2
+      "delay": 0.085
     },
     {
-      "id": "part-4",
-      "label": "Part 4",
+      "id": "signal-3",
+      "label": "Signal stage 3",
       "pathIds": [
         "path-2"
       ],
       "origin": {
-        "x": 20,
+        "x": 20.12,
         "y": 12
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
+        "dim": 0.25,
         "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.3
+      "delay": 0.17
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.794Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "Three sound stages answer from the speaker outward.",
+  "updatedAt": "2026-11-12T20:46:09.563Z"
 }

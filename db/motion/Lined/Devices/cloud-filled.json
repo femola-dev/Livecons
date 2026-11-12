@@ -3,34 +3,35 @@
   "iconId": "livecons/Devices/Cloud Filled",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "float-1",
+      "label": "Drift",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.003,
+        "y": 11.999
       },
       "recipe": "float",
       "params": {
-        "distance": 1.75
+        "distance": 0.85
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.86,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:cloud",
-  "updatedAt": "2026-11-09T23:15:29.683Z"
+  "status": "custom",
+  "source": "curated:v1/float",
+  "intent": "A slow, shallow drift and return.",
+  "updatedAt": "2026-11-12T20:46:09.529Z"
 }

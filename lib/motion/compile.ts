@@ -39,9 +39,19 @@ export interface CompileOptions {
   loop?: boolean;
   loopDelay?: number;
   reducedMotion?: boolean;
+  /** Preview-only playback rate. Exports keep the authored timing. */
+  playbackRate?: number;
 }
 
 export function compilePart(part: MotionPart, opts: CompileOptions = {}): Variants | null {
+  const rate = Math.max(0.1, Math.min(2, opts.playbackRate ?? 1));
+  const timed = (t: Transition): Transition => ({
+    ...t,
+    ...(typeof t.duration === "number" ? { duration: t.duration / rate } : {}),
+    ...(typeof t.visualDuration === "number" ? { visualDuration: t.visualDuration / rate } : {}),
+    ...(typeof t.stiffness === "number" ? { stiffness: t.stiffness * rate * rate } : {}),
+    ...(typeof t.damping === "number" ? { damping: t.damping * rate } : {}),
+  });
   const recipe = RECIPES[part.recipe];
   const frames = partKeyframes(part);
   const props = Object.keys(frames) as AnimProp[];
@@ -69,19 +79,19 @@ export function compilePart(part: MotionPart, opts: CompileOptions = {}): Varian
   }
 
   const transition: Transition = {
-    ...toMotionTransition(part.transition, maxFrames),
-    delay: part.delay,
+    ...timed(toMotionTransition(part.transition, maxFrames)),
+    delay: part.delay / rate,
   };
   if (opts.loop) {
     transition.repeat = Infinity;
-    transition.repeatDelay = opts.loopDelay ?? 0.6;
+    transition.repeatDelay = (opts.loopDelay ?? 0.6) / rate;
     if (recipe.hold) transition.repeatType = "reverse";
   }
 
   return {
     normal: {
       ...normal,
-      transition: recipe.hold ? toMotionTransition(part.transition, 2) : RETURN_TRANSITION,
+      transition: timed(recipe.hold ? toMotionTransition(part.transition, 2) : RETURN_TRANSITION),
     },
     animate: { ...animate, transition },
   };

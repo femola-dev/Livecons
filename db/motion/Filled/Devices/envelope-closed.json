@@ -3,35 +3,38 @@
   "iconId": "livecons/Devices/Envelope Closed",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "flap-1",
+      "label": "Cover fold",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.005,
+        "y": 4.25
       },
-      "recipe": "lift",
+      "recipe": "stretch",
       "params": {
-        "distance": 2,
-        "grow": 0.03
+        "axis": "y",
+        "amount": -0.16
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:mail",
-  "updatedAt": "2026-11-09T23:15:29.685Z"
+  "status": "custom",
+  "source": "curated:v1/flap",
+  "intent": "The top flap folds inward from its top edge.",
+  "updatedAt": "2026-11-12T20:46:09.530Z"
 }

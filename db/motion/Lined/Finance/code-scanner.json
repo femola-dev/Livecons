@@ -3,35 +3,37 @@
   "iconId": "livecons/Finance/Code Scanner",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "scan-1",
+      "label": "Scan ridge 1",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.995,
+        "y": 11.995
       },
-      "recipe": "pop",
+      "recipe": "draw",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "reverse": false
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
-          0,
-          0.2,
+          0.22,
+          1,
+          0.36,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:camera",
-  "updatedAt": "2026-11-09T23:15:29.716Z"
+  "status": "custom",
+  "source": "curated:v1/scan",
+  "intent": "The code acknowledges within the fixed scan brackets.",
+  "updatedAt": "2026-11-12T20:46:09.541Z"
 }

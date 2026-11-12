@@ -3,34 +3,38 @@
   "iconId": "livecons/Devices/Quill",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "write-1",
+      "label": "Writing stroke",
+      "pathIds": [
+        "path-1",
+        "path-2"
+      ],
       "origin": {
-        "x": 2.75,
-        "y": 19.25
+        "x": 6.86,
+        "y": 19.06
       },
-      "recipe": "wiggle",
+      "recipe": "tilt",
       "params": {
-        "amount": 10
+        "amount": 5
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:edit",
-  "updatedAt": "2026-11-09T23:15:29.693Z"
+  "status": "custom",
+  "source": "curated:v1/write",
+  "intent": "The feather writes about its tip; the ink mark stays put.",
+  "updatedAt": "2026-11-12T20:46:09.532Z"
 }

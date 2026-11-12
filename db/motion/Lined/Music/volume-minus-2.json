@@ -3,37 +3,38 @@
   "iconId": "livecons/Music/Volume - 2",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "pulse-1",
+      "label": "Quiet response",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 19,
-        "y": 12
+        "x": 18.99,
+        "y": 11.985
       },
-      "recipe": "fade",
+      "recipe": "beat",
       "params": {
-        "dim": 0.15,
-        "flashes": 1
+        "amount": 0.08,
+        "beats": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.793Z"
+  "status": "custom",
+  "source": "curated:v1/pulse",
+  "intent": "The minus gives a restrained volume-down response.",
+  "updatedAt": "2026-11-12T20:46:09.563Z"
 }

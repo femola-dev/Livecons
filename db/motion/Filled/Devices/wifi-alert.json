@@ -3,37 +3,38 @@
   "iconId": "livecons/Devices/Wifi Alert",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "alert-1",
+      "label": "Warning acknowledgement",
       "pathIds": [
         "path-0"
       ],
       "origin": {
-        "x": 17.75,
-        "y": 17.75
+        "x": 17.655,
+        "y": 17.635
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.15,
+        "dim": 0.35,
         "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.48,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:wifi",
-  "updatedAt": "2026-11-09T23:15:29.829Z"
+  "status": "custom",
+  "source": "curated:v1/alert",
+  "intent": "The warning badge responds inside the still wireless frame.",
+  "updatedAt": "2026-11-12T20:46:09.572Z"
 }

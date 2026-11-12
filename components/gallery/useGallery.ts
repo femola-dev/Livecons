@@ -11,6 +11,8 @@ export function useGallery() {
   const [icons, setIcons] = useState<IconMetadata[]>([]);
   const [motion, setMotion] = useState<Record<string, IconMotion>>({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   const [category, setCategory] = useState("All");
   const [variant, setVariant] = useState<IconVariant>("Lined");
@@ -22,10 +24,14 @@ export function useGallery() {
   useEffect(() => {
     let alive = true;
     (async () => {
+      setLoading(true);
+      setError(null);
       try {
         const res = await fetch("/api/icons");
+        if (!res.ok) throw new Error("The icon library could not be loaded.");
         const data = await res.json();
-        if (!alive || !data.icons) return;
+        if (!Array.isArray(data.icons)) throw new Error("The icon library could not be loaded.");
+        if (!alive) return;
         setIcons(data.icons);
         const map: Record<string, IconMotion> = {};
         for (const i of data.icons as (IconMetadata & { motion?: IconMotion })[]) {
@@ -33,7 +39,7 @@ export function useGallery() {
         }
         setMotion(map);
       } catch (err) {
-        console.error("Failed to load icons:", err);
+        if (alive) setError("We couldn’t load your library. Please try again.");
       } finally {
         if (alive) setLoading(false);
       }
@@ -41,7 +47,7 @@ export function useGallery() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
 
   const categories = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -60,10 +66,10 @@ export function useGallery() {
     return icons.filter((icon) => {
       if (!icon.variants[variant]) return false;
       if (category !== "All" && icon.category !== category) return false;
-      if (q && !icon.name.toLowerCase().includes(q) && !icon.category.toLowerCase().includes(q)) return false;
+      if (q && !icon.name.toLowerCase().includes(q) && !icon.category.toLowerCase().includes(q) && !icon.tags?.some((tag) => tag.toLowerCase().includes(q))) return false;
       if (trigger !== "all") {
         const spec = motion[icon.id]?.[variant];
-        if (spec && spec.trigger !== trigger) return false;
+        if (!spec || spec.trigger !== trigger) return false;
       }
       return true;
     });
@@ -90,6 +96,8 @@ export function useGallery() {
     icons,
     motion,
     loading,
+    error,
+    retry: () => setAttempt((n) => n + 1),
     category,
     setCategory,
     variant,

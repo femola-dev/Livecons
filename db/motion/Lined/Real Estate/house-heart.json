@@ -3,35 +3,38 @@
   "iconId": "livecons/Real Estate/House + Heart",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "heart-1",
+      "label": "Heartbeat",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
         "x": 12,
-        "y": 14
+        "y": 13.674
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.14,
+        "amount": 0.12,
         "beats": 2
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.68,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:heart",
-  "updatedAt": "2026-11-09T23:15:29.798Z"
+  "status": "custom",
+  "source": "curated:v1/heart",
+  "intent": "The heart beats inside the fixed house.",
+  "updatedAt": "2026-11-12T20:46:09.564Z"
 }

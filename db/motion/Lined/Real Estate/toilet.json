@@ -3,35 +3,38 @@
   "iconId": "livecons/Real Estate/Toilet",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "shine-1",
+      "label": "Highlight",
+      "pathIds": [
+        "path-5"
+      ],
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 14.06,
+        "y": 9.43
       },
-      "recipe": "lift",
+      "recipe": "fade",
       "params": {
-        "distance": 1.75,
-        "grow": 0.03
+        "dim": 0.6,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.48,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Real Estate",
-  "updatedAt": "2026-11-09T23:15:29.805Z"
+  "status": "custom",
+  "source": "curated:v1/shine",
+  "intent": "The flush detail acknowledges within the stationary fixture.",
+  "updatedAt": "2026-11-12T20:46:09.565Z"
 }

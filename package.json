@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "ingest": "tsx scripts/ingest.ts",
-    "motion:generate": "tsx scripts/generate-motion.ts"
+    "motion:generate": "tsx scripts/generate-motion.ts",
+    "check:workspace": "node --import tsx scripts/check-workspace-export.ts",
+    "motion:curate": "tsx scripts/curate-motion.ts",
+    "motion:check": "tsx scripts/check-curated-motion.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -3,37 +3,39 @@
   "iconId": "livecons/Interface/User 3",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "hop-1",
+      "label": "Lift and settle",
       "pathIds": [
-        "path-0"
+        "path-4",
+        "path-5"
       ],
       "origin": {
-        "x": 5.25,
-        "y": 5.25
+        "x": 11.995,
+        "y": 11.645
       },
       "recipe": "lift",
       "params": {
-        "distance": 1.5,
-        "grow": 0.05
+        "distance": 0.65,
+        "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:user",
-  "updatedAt": "2026-11-09T23:15:29.784Z"
+  "status": "custom",
+  "source": "curated:v1/hop",
+  "intent": "The complete user responds inside stationary focus corners.",
+  "updatedAt": "2026-11-12T20:46:09.560Z"
 }

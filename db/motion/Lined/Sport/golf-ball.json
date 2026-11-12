@@ -3,35 +3,40 @@
   "iconId": "livecons/Sport/Golf Ball",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "nod-1",
+      "label": "Small turn",
+      "pathIds": [
+        "path-0",
+        "path-5",
+        "path-6",
+        "path-7"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 10.46
       },
-      "recipe": "lift",
+      "recipe": "tilt",
       "params": {
-        "distance": 3.5,
-        "grow": 0
+        "amount": 5
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.33,
+          0.37,
           0,
-          0.67,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:ball",
-  "updatedAt": "2026-11-09T23:15:29.808Z"
+  "status": "custom",
+  "source": "curated:v1/nod",
+  "intent": "A small poised ball response above its stationary tee.",
+  "updatedAt": "2026-11-12T20:46:09.566Z"
 }

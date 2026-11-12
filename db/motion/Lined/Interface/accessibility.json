@@ -3,37 +3,40 @@
   "iconId": "livecons/Interface/Accessibility",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "sway-1",
+      "label": "Sway",
       "pathIds": [
-        "path-1"
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4"
       ],
       "origin": {
         "x": 12,
-        "y": 6.75
+        "y": 17.45
       },
-      "recipe": "lift",
+      "recipe": "tilt",
       "params": {
-        "distance": 1.5,
-        "grow": 0.05
+        "amount": 6
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:user",
-  "updatedAt": "2026-11-09T23:15:29.745Z"
+  "status": "custom",
+  "source": "curated:v1/sway",
+  "intent": "A friendly wave within the stationary outer circle.",
+  "updatedAt": "2026-11-12T20:46:09.551Z"
 }

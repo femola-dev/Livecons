@@ -3,35 +3,40 @@
   "iconId": "livecons/Health/Syringe",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "down-left-1",
+      "label": "Directional cue",
+      "pathIds": [
+        "path-2",
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 17.355,
+        "y": 6.642
       },
-      "recipe": "beat",
+      "recipe": "nudge",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "direction": "down-left",
+        "distance": 1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.52,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.743Z"
+  "status": "custom",
+  "source": "curated:v1/down-left",
+  "intent": "The plunger presses toward the needle while the barrel stays put. Filled: the fused silhouette makes a short cue along the needle axis.",
+  "updatedAt": "2026-11-12T20:58:34.886Z"
 }

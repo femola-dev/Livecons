@@ -3,11 +3,11 @@
   "iconId": "livecons/Health/Cancer Ribbon",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "breathe-1",
+      "label": "Quiet response",
       "pathIds": "*",
       "origin": {
         "x": 12,
@@ -15,23 +15,24 @@
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": 0.035,
+        "beats": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.56,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.738Z"
+  "status": "custom",
+  "source": "curated:v1/breathe",
+  "intent": "A quiet supportive response preserves the ribbon overlap.",
+  "updatedAt": "2026-11-12T20:46:09.547Z"
 }

@@ -3,34 +3,35 @@
   "iconId": "livecons/Food/Tea Pot",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "pour-1",
+      "label": "Pour",
       "pathIds": "*",
       "origin": {
-        "x": 12,
+        "x": 11.995,
         "y": 21.25
       },
-      "recipe": "wiggle",
+      "recipe": "tilt",
       "params": {
-        "amount": 7
+        "amount": -8
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Food",
-  "updatedAt": "2026-11-09T23:15:29.736Z"
+  "status": "custom",
+  "source": "curated:v1/pour",
+  "intent": "A controlled pour keeps lid, handle, and spout joined.",
+  "updatedAt": "2026-11-12T20:46:09.547Z"
 }

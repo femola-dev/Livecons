@@ -3,34 +3,173 @@
   "iconId": "livecons/Finance/Coins",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "shine-1",
+      "label": "Highlight",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 9.965,
+        "y": 10.765
       },
-      "recipe": "flip",
+      "recipe": "fade",
       "params": {
-        "turns": 1
+        "dim": 0.6,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.48,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "shine-2",
+      "label": "Highlight 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 9.975,
+        "y": 13.34
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.6,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.48,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.045
+    },
+    {
+      "id": "shine-3",
+      "label": "Highlight 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 9.975,
+        "y": 15.785
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.6,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.48,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.09
+    },
+    {
+      "id": "shine-4",
+      "label": "Highlight 4",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 14.055,
+        "y": 8.335
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.6,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.48,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.135
+    },
+    {
+      "id": "shine-5",
+      "label": "Highlight 5",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 15.795,
+        "y": 10.895
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.6,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.48,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.18
+    },
+    {
+      "id": "shine-6",
+      "label": "Highlight 6",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 15.795,
+        "y": 13.335
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.6,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.48,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.225
     }
   ],
-  "status": "auto",
-  "source": "rule:coin",
-  "updatedAt": "2026-11-09T23:15:29.830Z"
+  "status": "custom",
+  "source": "curated:v1/shine",
+  "intent": "A short highlight travels through the stationary coin stack.",
+  "updatedAt": "2026-11-12T20:46:09.572Z"
 }

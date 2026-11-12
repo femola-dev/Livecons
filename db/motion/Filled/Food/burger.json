@@ -3,36 +3,36 @@
   "iconId": "livecons/Food/Burger",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "squash-1",
+      "label": "Soft settling",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 20.97
       },
-      "recipe": "nudge",
+      "recipe": "stretch",
       "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.25
+        "axis": "y",
+        "amount": -0.08
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.727Z"
+  "status": "custom",
+  "source": "curated:v1/squash",
+  "intent": "A compact soft compression keeps all fillings together.",
+  "updatedAt": "2026-11-12T20:46:09.544Z"
 }

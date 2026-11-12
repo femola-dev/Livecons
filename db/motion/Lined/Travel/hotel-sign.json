@@ -3,35 +3,35 @@
   "iconId": "livecons/Travel/Hotel Sign",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "sign-1",
+      "label": "Hanging sign",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 3.75
+        "x": 11.995,
+        "y": 3.7
       },
-      "recipe": "ring",
+      "recipe": "tilt",
       "params": {
-        "amount": 8,
-        "swings": 3
+        "amount": 5
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.7,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:door",
-  "updatedAt": "2026-11-09T23:15:29.814Z"
+  "status": "custom",
+  "source": "curated:v1/sign",
+  "intent": "The entire readable sign swings from its top fixing.",
+  "updatedAt": "2026-11-12T20:46:09.567Z"
 }

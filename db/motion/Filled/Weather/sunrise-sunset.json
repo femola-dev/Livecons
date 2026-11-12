@@ -3,42 +3,39 @@
   "iconId": "livecons/Weather/Sunrise-Sunset",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "up-1",
+      "label": "Up cue",
       "pathIds": [
-        "path-0",
-        "path-1",
-        "path-2",
-        "path-4",
-        "path-5"
+        "path-3"
       ],
       "origin": {
         "x": 12,
-        "y": 11.25
+        "y": 14.44
       },
       "recipe": "nudge",
       "params": {
         "direction": "up",
-        "distance": 2,
-        "overshoot": 0.25
+        "distance": 0.9,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:sun",
-  "updatedAt": "2026-11-09T23:15:29.824Z"
+  "status": "custom",
+  "source": "curated:v1/up",
+  "intent": "The sun rises slightly among stationary horizon rays.",
+  "updatedAt": "2026-11-12T20:46:09.570Z"
 }

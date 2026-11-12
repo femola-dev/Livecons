@@ -3,35 +3,38 @@
   "iconId": "livecons/Real Estate/Door",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "door-1",
+      "label": "Door hinge",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 4.75,
-        "y": 12
+        "x": 10.57,
+        "y": 11.997
       },
       "recipe": "stretch",
       "params": {
         "axis": "x",
-        "amount": -0.12
+        "amount": -0.16
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:door",
-  "updatedAt": "2026-11-09T23:15:29.797Z"
+  "status": "custom",
+  "source": "curated:v1/door",
+  "intent": "The complete door folds slightly about its left hinge.",
+  "updatedAt": "2026-11-12T20:46:09.564Z"
 }

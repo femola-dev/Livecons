@@ -3,34 +3,95 @@
   "iconId": "livecons/Weather/Wave",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "wave-1",
+      "label": "Wave 1",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 7.89
       },
-      "recipe": "float",
+      "recipe": "nudge",
       "params": {
-        "distance": 1.75
+        "direction": "right",
+        "distance": 0.65,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "wave-2",
+      "label": "Wave 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 11.99
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "left",
+        "distance": 0.65,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.07
+    },
+    {
+      "id": "wave-3",
+      "label": "Wave 3",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 16.11
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "right",
+        "distance": 0.65,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.14
     }
   ],
-  "status": "auto",
-  "source": "rule:cloud",
-  "updatedAt": "2026-11-09T23:15:29.825Z"
+  "status": "custom",
+  "source": "curated:v1/wave",
+  "intent": "Water lines ripple in a short vertical sequence.",
+  "updatedAt": "2026-11-12T20:46:09.571Z"
 }

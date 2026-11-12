@@ -3,35 +3,92 @@
   "iconId": "livecons/Devices/Speech Bubble",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 2.75,
-        "y": 21.25
+        "x": 7.89,
+        "y": 12
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "typing-2",
+      "label": "Key acknowledgement 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.08
+    },
+    {
+      "id": "typing-3",
+      "label": "Key acknowledgement 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 16.11,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.16
     }
   ],
-  "status": "auto",
-  "source": "rule:chat",
-  "updatedAt": "2026-11-09T23:15:29.698Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "Three typing dots respond within a stable bubble.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

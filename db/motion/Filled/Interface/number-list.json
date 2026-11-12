@@ -3,36 +3,36 @@
   "iconId": "livecons/Interface/Number List",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "rows-1",
+      "label": "Content acknowledgement",
       "pathIds": "*",
       "origin": {
         "x": 10,
         "y": 10
       },
-      "recipe": "nudge",
+      "recipe": "fade",
       "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.25
+        "dim": 0.65,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.773Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "Each number stays paired with its content row. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

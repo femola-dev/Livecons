@@ -3,35 +3,36 @@
   "iconId": "livecons/Devices/Phone",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "ring-1",
+      "label": "Ring",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.998,
+        "y": 11.995
       },
       "recipe": "ring",
       "params": {
-        "amount": 10,
-        "swings": 5
+        "amount": 8,
+        "swings": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.64,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:phone",
-  "updatedAt": "2026-11-09T23:15:29.691Z"
+  "status": "custom",
+  "source": "curated:v1/ring",
+  "intent": "A compact handset ring with a decaying swing.",
+  "updatedAt": "2026-11-12T20:46:09.532Z"
 }

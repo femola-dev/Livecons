@@ -3,38 +3,37 @@
   "iconId": "livecons/Interface/Navigation",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Arrow",
+      "id": "needle-1",
+      "label": "Needle sweep",
       "pathIds": [
         "path-0"
       ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.985,
+        "y": 12.04
       },
-      "recipe": "nudge",
+      "recipe": "tilt",
       "params": {
-        "direction": "up-right",
-        "distance": 3,
-        "overshoot": 0.3
+        "amount": 16
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.772Z"
+  "status": "custom",
+  "source": "curated:v1/needle",
+  "intent": "The pointer searches briefly within its fixed surround.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

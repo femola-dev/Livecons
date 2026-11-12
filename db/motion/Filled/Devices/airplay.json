@@ -3,35 +3,39 @@
   "iconId": "livecons/Devices/Airplay",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "up-1",
+      "label": "Up cue",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.995,
+        "y": 16.315
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 1.5,
-        "grow": 0.03
+        "direction": "up",
+        "distance": 1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Devices",
-  "updatedAt": "2026-11-09T23:15:29.826Z"
+  "status": "custom",
+  "source": "curated:v1/up",
+  "intent": "The casting triangle lifts toward the still display.",
+  "updatedAt": "2026-11-12T20:46:09.571Z"
 }

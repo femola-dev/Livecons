@@ -3,34 +3,38 @@
   "iconId": "livecons/Devices/Microphone",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "drum-1",
+      "label": "Audio pulse",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 11.995,
+        "y": 8.525
       },
-      "recipe": "tilt",
+      "recipe": "beat",
       "params": {
-        "amount": -10
+        "amount": 0.06,
+        "beats": 2
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.56,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:music",
-  "updatedAt": "2026-11-09T23:15:29.689Z"
+  "status": "custom",
+  "source": "curated:v1/drum",
+  "intent": "A short recording pulse in the capsule, keeping its stand still.",
+  "updatedAt": "2026-11-12T20:46:09.531Z"
 }

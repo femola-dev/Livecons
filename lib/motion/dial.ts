@@ -5,6 +5,11 @@ import type { DialConfig } from "dialkit";
 import { RECIPES, RECIPE_IDS, defaultParams } from "./recipes";
 import type { MotionPart, MotionSpec, MotionTransition, ParamValue, RecipeId } from "./types";
 
+const preciseStep = (value: number, step: number) => {
+  const decimals = String(value).split(".")[1]?.length ?? 0;
+  return Math.min(step, Math.pow(10, -Math.min(decimals, 3)));
+};
+
 const GRID = 24; // viewBox size; DialKit's pad Y axis points up, the SVG's points down.
 
 const K = {
@@ -51,17 +56,17 @@ export function specToDialConfig(spec: MotionSpec, opts: { ownerMode: boolean })
     };
     for (const [key, def] of Object.entries(recipe.params)) {
       const v = part.params[key] ?? def.default;
-      if (def.kind === "number") folder[def.label] = [Number(v), def.min, def.max, def.step];
+      if (def.kind === "number") folder[def.label] = [Number(v), def.min, def.max, preciseStep(Number(v), def.step)];
       else if (def.kind === "select") folder[def.label] = { type: "select", options: def.options, default: String(v) };
       else folder[def.label] = Boolean(v);
     }
     if (part.recipe !== "none") {
       folder[K.transition] = transitionControl(part.transition);
-      folder[K.delay] = [part.delay, 0, 1, 0.01];
+      folder[K.delay] = [part.delay, 0, 1, preciseStep(part.delay, 0.01)];
       folder[K.origin] = {
         type: "pad",
-        x: [part.origin.x, 0, GRID, 0.25],
-        y: [GRID - part.origin.y, 0, GRID, 0.25],
+        x: [part.origin.x, 0, GRID, 0.001],
+        y: [GRID - part.origin.y, 0, GRID, 0.001],
         labels: { x: "x", y: "y" },
       };
     }
@@ -76,14 +81,20 @@ export function specToDialConfig(spec: MotionSpec, opts: { ownerMode: boolean })
 
 type Values = Record<string, any>;
 
-const round2 = (n: number) => Math.round(n * 100) / 100;
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
-export function dialValuesToSpec(values: Values, spec: MotionSpec): MotionSpec {
+export function dialValuesToSpec(values: Values, spec: MotionSpec, previous?: Values): MotionSpec {
+  // DialKit can normalize control values. Only commit fields that actually changed
+  // since the previous panel snapshot, preserving the authored precision elsewhere.
+  const changed = (next: unknown, prev: unknown) => !previous || JSON.stringify(next) !== JSON.stringify(prev);
+  const pick = <T,>(next: T | undefined, prev: unknown, current: T): T =>
+    next !== undefined && changed(next, prev) ? next : current;
   const parts: MotionPart[] = spec.parts.map((part) => {
     const folder: Values | undefined = values[part.label];
     if (!folder) return part;
 
-    const nextRecipe = (folder[K.recipe] ?? part.recipe) as RecipeId;
+    const prior: Values = previous?.[part.label] ?? {};
+    const nextRecipe = pick(folder[K.recipe], prior[K.recipe], part.recipe) as RecipeId;
     if (nextRecipe !== part.recipe) {
       // New recipe: start from its defaults; the panel remounts with the new controls.
       return {
@@ -96,23 +107,26 @@ export function dialValuesToSpec(values: Values, spec: MotionSpec): MotionSpec {
 
     const params: Record<string, ParamValue> = {};
     for (const [key, def] of Object.entries(RECIPES[part.recipe].params)) {
-      params[key] = folder[def.label] ?? part.params[key] ?? def.default;
+      params[key] = pick(folder[def.label], prior[def.label], part.params[key] ?? def.default);
     }
     const pad = folder[K.origin] as { x: number; y: number } | undefined;
     const t = folder[K.transition] as MotionTransition | undefined;
     return {
       ...part,
       params,
-      transition: t ?? part.transition,
-      delay: Number(folder[K.delay] ?? part.delay),
-      origin: pad ? { x: round2(pad.x), y: round2(GRID - pad.y) } : part.origin,
+      transition: pick(t, prior[K.transition], part.transition),
+      delay: Number(pick(folder[K.delay], prior[K.delay], part.delay)),
+      origin: pad ? {
+        x: pick(changed(pad.x, prior[K.origin]?.x) ? round3(pad.x) : undefined, undefined, part.origin.x),
+        y: pick(changed(pad.y, prior[K.origin]?.y) ? round3(GRID - pad.y) : undefined, undefined, part.origin.y),
+      } : part.origin,
     };
   });
 
   return {
     ...spec,
-    trigger: (values[K.trigger] ?? spec.trigger) as MotionSpec["trigger"],
-    loopDelay: Number(values[K.loopDelay] ?? spec.loopDelay),
+    trigger: pick(values[K.trigger], previous?.[K.trigger], spec.trigger) as MotionSpec["trigger"],
+    loopDelay: Number(pick(values[K.loopDelay], previous?.[K.loopDelay], spec.loopDelay)),
     parts,
   };
 }

@@ -3,18 +3,14 @@
   "iconId": "livecons/Interface/Stopwatch",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Hands",
+      "id": "clock-1",
+      "label": "Clock hands",
       "pathIds": [
-        "path-1",
-        "path-2",
-        "path-3",
         "path-4",
-        "path-5",
-        "path-6"
+        "path-5"
       ],
       "origin": {
         "x": 12,
@@ -26,18 +22,19 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.82,
         "ease": [
-          0.5,
+          0.37,
           0,
-          0.3,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:clock",
-  "updatedAt": "2026-11-09T23:15:29.779Z"
+  "status": "custom",
+  "source": "curated:v1/clock",
+  "intent": "The timer hand advances within the stationary case.",
+  "updatedAt": "2026-11-12T20:46:09.559Z"
 }

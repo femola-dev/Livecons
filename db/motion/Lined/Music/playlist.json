@@ -3,166 +3,95 @@
   "iconId": "livecons/Music/Playlist",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "rows-1",
+      "label": "Content detail",
       "pathIds": [
-        "path-2"
+        "path-2",
+        "path-0"
       ],
       "origin": {
-        "x": 5.5,
-        "y": 6.5
+        "x": 11.625,
+        "y": 6.6
       },
-      "recipe": "draw",
+      "recipe": "fade",
       "params": {
-        "reverse": false
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.46,
         "ease": [
-          0.22,
-          1,
-          0.36,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "rows-2",
+      "label": "Content detail 2",
       "pathIds": [
-        "path-0"
-      ],
-      "origin": {
-        "x": 14.25,
-        "y": 6.5
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.06
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
-      "pathIds": [
-        "path-3"
-      ],
-      "origin": {
-        "x": 5.5,
-        "y": 12
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.12
-    },
-    {
-      "id": "part-4",
-      "label": "Part 4",
-      "pathIds": [
+        "path-3",
         "path-1"
       ],
       "origin": {
-        "x": 14.25,
+        "x": 11.625,
         "y": 12
       },
-      "recipe": "draw",
+      "recipe": "fade",
       "params": {
-        "reverse": false
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.46,
         "ease": [
-          0.22,
-          1,
-          0.36,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
-      "delay": 0.18
+      "delay": 0.065
     },
     {
-      "id": "part-5",
-      "label": "Part 5",
+      "id": "rows-3",
+      "label": "Content detail 3",
       "pathIds": [
-        "path-4"
-      ],
-      "origin": {
-        "x": 5.5,
-        "y": 17.5
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.24
-    },
-    {
-      "id": "part-6",
-      "label": "Part 6",
-      "pathIds": [
+        "path-4",
         "path-5"
       ],
       "origin": {
-        "x": 14.25,
-        "y": 17.5
+        "x": 11.625,
+        "y": 17.4
       },
-      "recipe": "draw",
+      "recipe": "fade",
       "params": {
-        "reverse": false
+        "dim": 0.4,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.46,
         "ease": [
-          0.22,
-          1,
-          0.36,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
-      "delay": 0.3
+      "delay": 0.13
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.790Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "Each bullet stays with its own playlist row.",
+  "updatedAt": "2026-11-12T20:46:09.562Z"
 }

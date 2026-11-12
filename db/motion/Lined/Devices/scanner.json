@@ -3,38 +3,37 @@
   "iconId": "livecons/Devices/Scanner",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "scan-1",
+      "label": "Scan ridge 1",
       "pathIds": [
-        "path-2",
-        "path-3"
+        "path-2"
       ],
       "origin": {
-        "x": 12,
-        "y": 15.25
+        "x": 13.025,
+        "y": 11.89
       },
-      "recipe": "pop",
+      "recipe": "draw",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "reverse": false
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
-          0,
-          0.2,
+          0.22,
+          1,
+          0.36,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:camera",
-  "updatedAt": "2026-11-09T23:15:29.695Z"
+  "status": "custom",
+  "source": "curated:v1/scan",
+  "intent": "The scan line passes across the stationary scanner bed.",
+  "updatedAt": "2026-11-12T20:46:09.533Z"
 }

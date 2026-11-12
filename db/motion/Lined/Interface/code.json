@@ -3,35 +3,91 @@
   "iconId": "livecons/Interface/Code",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "rows-1",
+      "label": "Content stroke 1",
+      "pathIds": [
+        "path-7"
+      ],
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 14.835
       },
-      "recipe": "pop",
+      "recipe": "draw",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "reverse": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
-          0,
-          0.2,
+          0.22,
+          1,
+          0.36,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "rows-2",
+      "label": "Content stroke 2",
+      "pathIds": [
+        "path-3",
+        "path-4"
+      ],
+      "origin": {
+        "x": 7.915,
+        "y": 14.895
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.065
+    },
+    {
+      "id": "rows-3",
+      "label": "Content stroke 3",
+      "pathIds": [
+        "path-5",
+        "path-6"
+      ],
+      "origin": {
+        "x": 16.145,
+        "y": 14.895
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.13
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.757Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "The two brackets and slash resolve inside the fixed editor.",
+  "updatedAt": "2026-11-12T20:46:09.554Z"
 }

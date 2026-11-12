@@ -3,35 +3,38 @@
   "iconId": "livecons/Health/Thermometer",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "thermal-1",
+      "label": "Temperature acknowledgement",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 13.5,
+        "x": 11.96,
         "y": 12
       },
-      "recipe": "beat",
+      "recipe": "fade",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "dim": 0.6,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.46,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.744Z"
+  "status": "custom",
+  "source": "curated:v1/thermal",
+  "intent": "The mercury stem responds upward from its bulb.",
+  "updatedAt": "2026-11-12T20:46:09.551Z"
 }

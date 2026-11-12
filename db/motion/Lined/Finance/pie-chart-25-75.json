@@ -3,37 +3,39 @@
   "iconId": "livecons/Finance/Pie Chart 25-75",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "up-right-1",
+      "label": "Directional cue",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 17.5,
-        "y": 6.5
+        "x": 17.41,
+        "y": 6.595
       },
-      "recipe": "pop",
+      "recipe": "nudge",
       "params": {
-        "amount": 0.15,
-        "squash": 0.08
+        "direction": "up-right",
+        "distance": 0.6,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:bars",
-  "updatedAt": "2026-11-09T23:15:29.722Z"
+  "status": "custom",
+  "source": "curated:v1/up-right",
+  "intent": "The small quarter separates slightly from the fixed main sector.",
+  "updatedAt": "2026-11-12T20:46:09.542Z"
 }

@@ -3,35 +3,36 @@
   "iconId": "livecons/Sport/Trophy",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "twinkle-1",
+      "label": "Glint",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 22
+        "y": 12
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.14,
-        "squash": 0.08
+        "amount": 0.12,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:trophy",
-  "updatedAt": "2026-11-09T23:15:29.810Z"
+  "status": "custom",
+  "source": "curated:v1/twinkle",
+  "intent": "The award seal glints above the stable trophy base. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.566Z"
 }

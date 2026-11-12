@@ -3,35 +3,39 @@
   "iconId": "livecons/Interface/Information",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "pulse-1",
+      "label": "Quiet response",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "pop",
+      "recipe": "beat",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.08,
+        "beats": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.56,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.766Z"
+  "status": "custom",
+  "source": "curated:v1/pulse",
+  "intent": "The information glyph acknowledges within its stable ring.",
+  "updatedAt": "2026-11-12T20:46:09.556Z"
 }

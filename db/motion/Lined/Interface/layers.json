@@ -3,91 +3,95 @@
   "iconId": "livecons/Interface/Layers",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "layers-1",
+      "label": "Layer 1",
       "pathIds": [
-        "path-0"
+        "path-2"
       ],
       "origin": {
-        "x": 12,
-        "y": 8
+        "x": 11.963,
+        "y": 18.438
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 1.5,
-        "grow": 0
+        "direction": "up",
+        "distance": 0.35,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "layers-2",
+      "label": "Layer 2",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 12,
-        "y": 14.5
+        "x": 11.958,
+        "y": 14.438
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 1.5,
-        "grow": 0
+        "direction": "up",
+        "distance": 0.7,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.07
+      "delay": 0.065
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "layers-3",
+      "label": "Layer 3",
       "pathIds": [
-        "path-2"
+        "path-0"
       ],
       "origin": {
-        "x": 12,
-        "y": 18.5
+        "x": 11.966,
+        "y": 8.025
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 1.5,
-        "grow": 0
+        "direction": "up",
+        "distance": 1.0499999999999998,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.14
+      "delay": 0.13
     }
   ],
-  "status": "auto",
-  "source": "rule:layers",
-  "updatedAt": "2026-11-09T23:15:29.767Z"
+  "status": "custom",
+  "source": "curated:v1/layers",
+  "intent": "Layer spacing opens subtly from bottom to top.",
+  "updatedAt": "2026-11-12T20:46:09.557Z"
 }

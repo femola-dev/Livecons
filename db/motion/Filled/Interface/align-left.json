@@ -3,94 +3,67 @@
   "iconId": "livecons/Interface/Align Left",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "left-1",
+      "label": "Left cue",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 10.5,
-        "y": 7.75
+        "x": 10.405,
+        "y": 7.67
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.2
+        "direction": "left",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-0"
-      ],
-      "origin": {
-        "x": 3.75,
-        "y": 12
-      },
-      "recipe": "nudge",
-      "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.2
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.5,
-        "ease": [
-          0.45,
-          0,
-          0.55,
-          1
-        ]
-      },
-      "delay": 0.05
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "left-2",
+      "label": "Left cue 2",
       "pathIds": [
         "path-2"
       ],
       "origin": {
-        "x": 13.5,
-        "y": 16.25
+        "x": 13.47,
+        "y": 16.27
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.2
+        "direction": "left",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.1
+      "delay": 0.045
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.747Z"
+  "status": "custom",
+  "source": "curated:v1/left",
+  "intent": "The two blocks move toward their stationary left guide.",
+  "updatedAt": "2026-11-12T20:46:09.552Z"
 }

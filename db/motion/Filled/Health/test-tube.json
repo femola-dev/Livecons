@@ -3,35 +3,35 @@
   "iconId": "livecons/Health/Test Tube",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "nod-1",
+      "label": "Small turn",
       "pathIds": "*",
       "origin": {
         "x": 12,
         "y": 12
       },
-      "recipe": "beat",
+      "recipe": "tilt",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": -5
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.58,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.743Z"
+  "status": "custom",
+  "source": "curated:v1/nod",
+  "intent": "A small mixing tilt preserves the tube and liquid line. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.551Z"
 }

@@ -3,35 +3,39 @@
   "iconId": "livecons/Sport/Golf Hole",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "left-1",
+      "label": "Left cue",
+      "pathIds": [
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 17.65,
+        "y": 16.11
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 3.5,
-        "grow": 0
+        "direction": "left",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.33,
+          0.37,
           0,
-          0.67,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:ball",
-  "updatedAt": "2026-11-09T23:15:29.808Z"
+  "status": "custom",
+  "source": "curated:v1/left",
+  "intent": "The ball nudges toward the still hole and flag.",
+  "updatedAt": "2026-11-12T20:46:09.566Z"
 }

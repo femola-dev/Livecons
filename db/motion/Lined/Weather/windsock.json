@@ -3,34 +3,40 @@
   "iconId": "livecons/Weather/Windsock",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "flag-1",
+      "label": "Attached fabric",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 6.86,
+        "y": 6.865
       },
-      "recipe": "wiggle",
+      "recipe": "stretch",
       "params": {
-        "amount": 8
+        "axis": "x",
+        "amount": -0.09
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.65,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:cloud",
-  "updatedAt": "2026-11-09T23:15:29.826Z"
+  "status": "custom",
+  "source": "curated:v1/flag",
+  "intent": "The joined fabric flexes at its fixed attachment to the pole.",
+  "updatedAt": "2026-11-12T20:46:09.571Z"
 }

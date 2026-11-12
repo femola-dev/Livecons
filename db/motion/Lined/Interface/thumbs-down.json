@@ -3,34 +3,35 @@
   "iconId": "livecons/Interface/Thumbs Down",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "nod-1",
+      "label": "Small turn",
       "pathIds": "*",
       "origin": {
-        "x": 2.75,
-        "y": 21.25
+        "x": 12,
+        "y": 11.99
       },
       "recipe": "tilt",
       "params": {
-        "amount": 14
+        "amount": 9
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:thumbs",
-  "updatedAt": "2026-11-09T23:15:29.781Z"
+  "status": "custom",
+  "source": "curated:v1/nod",
+  "intent": "A small downward wrist cue with the cuff attached.",
+  "updatedAt": "2026-11-12T20:46:09.560Z"
 }

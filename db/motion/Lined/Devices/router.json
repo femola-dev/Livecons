@@ -3,35 +3,92 @@
   "iconId": "livecons/Devices/Router",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-8"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12.25
+        "x": 12.04,
+        "y": 7.32
       },
-      "recipe": "lift",
+      "recipe": "fade",
       "params": {
-        "distance": 1.5,
-        "grow": 0.03
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "signal-2",
+      "label": "Signal stage 2",
+      "pathIds": [
+        "path-9"
+      ],
+      "origin": {
+        "x": 12.12,
+        "y": 10.17
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.085
+    },
+    {
+      "id": "signal-3",
+      "label": "Signal stage 3",
+      "pathIds": [
+        "path-7"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 4.465
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.17
     }
   ],
-  "status": "auto",
-  "source": "fallback:Devices",
-  "updatedAt": "2026-11-09T23:15:29.695Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "Broadcast waves answer above the stationary router.",
+  "updatedAt": "2026-11-12T20:46:09.533Z"
 }

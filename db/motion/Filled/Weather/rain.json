@@ -3,114 +3,123 @@
   "iconId": "livecons/Weather/Rain",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "rain-1",
+      "label": "Rain drop 1",
       "pathIds": [
         "path-0"
       ],
       "origin": {
-        "x": 4.25,
-        "y": 20.75
+        "x": 4.291,
+        "y": 20.736
       },
-      "recipe": "drop",
+      "recipe": "nudge",
       "params": {
-        "distance": 3
+        "direction": "down",
+        "distance": 0.75,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
-          1.4,
-          0.64,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "rain-2",
+      "label": "Rain drop 2",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 8.5,
-        "y": 20.75
+        "x": 8.405,
+        "y": 20.736
       },
-      "recipe": "drop",
+      "recipe": "nudge",
       "params": {
-        "distance": 3
+        "direction": "down",
+        "distance": 0.75,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
-          1.4,
-          0.64,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0.08
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "rain-3",
+      "label": "Rain drop 3",
       "pathIds": [
         "path-2"
       ],
       "origin": {
-        "x": 12.5,
-        "y": 20.75
+        "x": 12.515,
+        "y": 20.736
       },
-      "recipe": "drop",
+      "recipe": "nudge",
       "params": {
-        "distance": 3
+        "direction": "down",
+        "distance": 0.75,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
-          1.4,
-          0.64,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0.16
     },
     {
-      "id": "part-4",
-      "label": "Part 4",
+      "id": "rain-4",
+      "label": "Rain drop 4",
       "pathIds": [
         "path-3"
       ],
       "origin": {
-        "x": 16.75,
-        "y": 20.75
+        "x": 16.625,
+        "y": 20.736
       },
-      "recipe": "drop",
+      "recipe": "nudge",
       "params": {
-        "distance": 3
+        "direction": "down",
+        "distance": 0.75,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
-          1.4,
-          0.64,
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0.24
     }
   ],
-  "status": "auto",
-  "source": "rule:rain",
-  "updatedAt": "2026-11-09T23:15:29.823Z"
+  "status": "custom",
+  "source": "curated:v1/rain",
+  "intent": "Drops descend in sequence below the stationary cloud.",
+  "updatedAt": "2026-11-12T20:46:09.570Z"
 }

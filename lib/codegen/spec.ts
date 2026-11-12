@@ -10,6 +10,7 @@ import type { IconMetadata, IconVariant, SemanticPath } from "@/lib/types";
 export interface SpecCodeOptions {
   size?: number;
   strokeWidth?: number;
+  color?: string;
   componentName?: string;
   syntax?: "motion" | "framer-motion";
 }
@@ -43,7 +44,8 @@ export function generateSpecComponent(
   if (!data) return `// No ${variant} version of ${icon.name}`;
 
   const base = icon.name.replace(/[^a-zA-Z0-9]/g, "");
-  const name = options.componentName || `${base.charAt(0).toUpperCase()}${base.slice(1)}${variant}Icon`;
+  const requestedName = options.componentName || `${base.charAt(0).toUpperCase()}${base.slice(1)}${variant}Icon`;
+  const name = /^\d/.test(requestedName) ? `Icon${requestedName}` : requestedName;
   const pkg = options.syntax === "framer-motion" ? "framer-motion" : "motion/react";
   const size = options.size ?? 24;
   const strokeWidth = options.strokeWidth ?? 1.5;
@@ -61,6 +63,10 @@ export function generateSpecComponent(
     decls.push(`const ${c}: Variants = ${literal(v)};`);
   }
 
+  const movingPart = spec.parts.find((part) => part.recipe !== "none");
+  const reducedVariants = movingPart ? compilePart(movingPart, { reducedMotion: true }) : null;
+  if (reducedVariants) decls.push(`const REDUCED_MOTION_VARIANTS: Variants = ${literal(reducedVariants)};`);
+
   const usesStroke = data.paths.some((p) => p.stroke || !p.fill || p.fill === "none");
 
   const pathTag = (p: SemanticPath, part: MotionPart | null, pad: string) => {
@@ -68,12 +74,12 @@ export function generateSpecComponent(
     const stroke = p.stroke || (p.fill && p.fill !== "none" ? "none" : "currentColor");
     const attrs = [`d="${p.d}"`, `fill="${fill}"`, `stroke="${stroke}"`];
     if (stroke !== "none") {
-      attrs.push(p.strokeWidth ? `strokeWidth={${p.strokeWidth}}` : `strokeWidth={strokeWidth}`);
+      attrs.push(variant === "Filled" && p.strokeWidth !== undefined ? `strokeWidth={${p.strokeWidth}}` : `strokeWidth={strokeWidth}`);
       attrs.push(`strokeLinecap="round"`, `strokeLinejoin="round"`);
     }
     const c = part && RECIPES[part.recipe].pathLevel ? compiled.get(part.id) : undefined;
     if (c && part) {
-      return `${pad}<motion.path ${attrs.join(" ")} variants={${c}} initial="normal" animate={controls} style={${originStyle(part)}} />`;
+      return `${pad}<motion.path ${attrs.join(" ")} variants={reducedMotion ? REDUCED_MOTION_VARIANTS : ${c}} initial="normal" animate={controls} style={${originStyle(part)}} />`;
     }
     return `${pad}<path ${attrs.join(" ")} />`;
   };
@@ -92,7 +98,7 @@ export function generateSpecComponent(
     const c = RECIPES[part.recipe].pathLevel ? undefined : compiled.get(part.id);
     body.push(
       c
-        ? `${pad}<motion.g variants={${c}} initial="normal" animate={controls} style={${originStyle(part)}}>`
+        ? `${pad}<motion.g variants={reducedMotion ? REDUCED_MOTION_VARIANTS : ${c}} initial="normal" animate={controls} style={${originStyle(part)}}>`
         : `${pad}<g>`
     );
     for (const id of ids) body.push(pathTag(byId.get(id)!, part, pad + "  "));
@@ -102,7 +108,7 @@ export function generateSpecComponent(
 
   const rootConst = root && !rootPathLevel ? compiled.get(root.id) : undefined;
   const rootOpen = rootConst
-    ? `<motion.g variants={${rootConst}} initial="normal" animate={controls} style={${originStyle(root!)}}>`
+    ? `<motion.g variants={reducedMotion ? REDUCED_MOTION_VARIANTS : ${rootConst}} initial="normal" animate={controls} style={${originStyle(root!)}}>`
     : `<motion.g initial="normal" animate={controls}>`;
 
   const replay = `controls.set("normal");\n      requestAnimationFrame(() => controls.start("animate"));`;
@@ -161,7 +167,7 @@ export function generateSpecComponent(
 import type { HTMLAttributes${trigger === "hover" || trigger === "click" ? ", MouseEvent" : ""} } from "react";
 import { ${reactImports.sort().join(", ")} } from "react";
 import type { Variants } from "${pkg}";
-import { motion, useAnimation } from "${pkg}";
+import { motion, useAnimation, useReducedMotion } from "${pkg}";
 
 export interface ${name}Handle {
   startAnimation: () => void;
@@ -177,6 +183,7 @@ ${decls.join("\n\n")}
 const ${name} = forwardRef<${name}Handle, ${name}Props>(
   ({ ${destructured}className, size = ${size},${usesStroke ? ` strokeWidth = ${strokeWidth},` : ""} ...props }, ref) => {
     const controls = useAnimation();
+    const reducedMotion = useReducedMotion();
     const isControlledRef = useRef(false);
 
     useImperativeHandle(ref, () => {
@@ -188,7 +195,7 @@ const ${name} = forwardRef<${name}Handle, ${name}Props>(
     });
 ${handlers}
     return (
-      <div className={className}${divHandlers} {...props}>
+      <div className={className}${options.color && options.color !== "currentColor" ? ` style={{ color: ${JSON.stringify(options.color)} }}` : ""}${divHandlers} {...props}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width={size}

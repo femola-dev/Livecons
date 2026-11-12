@@ -3,35 +3,308 @@
   "iconId": "livecons/Interface/Calendar",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
+      "pathIds": [
+        "path-7"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 6,
+        "y": 11
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "typing-2",
+      "label": "Key acknowledgement 2",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 10,
+        "y": 11
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.032
+    },
+    {
+      "id": "typing-3",
+      "label": "Key acknowledgement 3",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 14,
+        "y": 11
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.064
+    },
+    {
+      "id": "typing-4",
+      "label": "Key acknowledgement 4",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 18,
+        "y": 11
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.096
+    },
+    {
+      "id": "typing-5",
+      "label": "Key acknowledgement 5",
+      "pathIds": [
+        "path-11"
+      ],
+      "origin": {
+        "x": 6,
+        "y": 14.49
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.128
+    },
+    {
+      "id": "typing-6",
+      "label": "Key acknowledgement 6",
+      "pathIds": [
+        "path-10"
+      ],
+      "origin": {
+        "x": 10,
+        "y": 14.49
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "typing-7",
+      "label": "Key acknowledgement 7",
+      "pathIds": [
+        "path-9"
+      ],
+      "origin": {
+        "x": 14,
+        "y": 14.49
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.192
+    },
+    {
+      "id": "typing-8",
+      "label": "Key acknowledgement 8",
+      "pathIds": [
+        "path-8"
+      ],
+      "origin": {
+        "x": 18,
+        "y": 14.49
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.224
+    },
+    {
+      "id": "typing-9",
+      "label": "Key acknowledgement 9",
+      "pathIds": [
+        "path-14"
+      ],
+      "origin": {
+        "x": 6,
+        "y": 17.97
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.256
+    },
+    {
+      "id": "typing-10",
+      "label": "Key acknowledgement 10",
+      "pathIds": [
+        "path-13"
+      ],
+      "origin": {
+        "x": 10,
+        "y": 17.97
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.288
+    },
+    {
+      "id": "typing-11",
+      "label": "Key acknowledgement 11",
+      "pathIds": [
+        "path-12"
+      ],
+      "origin": {
+        "x": 14,
+        "y": 17.97
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.32
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.754Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "Date cells acknowledge in reading order beneath fixed bindings.",
+  "updatedAt": "2026-11-12T20:46:09.553Z"
 }

@@ -3,34 +3,36 @@
   "iconId": "livecons/Food/Hot Dog",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "squash-1",
+      "label": "Soft settling",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 21.25
+        "y": 21.251
       },
-      "recipe": "wiggle",
+      "recipe": "stretch",
       "params": {
-        "amount": 7
+        "axis": "y",
+        "amount": -0.06
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Food",
-  "updatedAt": "2026-11-09T23:15:29.732Z"
+  "status": "custom",
+  "source": "curated:v1/squash",
+  "intent": "A soft serving response keeps bun and filling aligned.",
+  "updatedAt": "2026-11-12T20:46:09.546Z"
 }

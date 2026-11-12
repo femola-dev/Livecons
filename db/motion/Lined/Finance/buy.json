@@ -3,35 +3,41 @@
   "iconId": "livecons/Finance/Buy",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "down-left-1",
+      "label": "Directional cue",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 19.195,
+        "y": 4.81
       },
-      "recipe": "lift",
+      "recipe": "nudge",
       "params": {
-        "distance": 2,
-        "grow": 0.03
+        "direction": "down-left",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:cart",
-  "updatedAt": "2026-11-09T23:15:29.714Z"
+  "status": "custom",
+  "source": "curated:v1/down-left",
+  "intent": "The buy arrow moves toward the stationary coin.",
+  "updatedAt": "2026-11-12T20:46:09.540Z"
 }

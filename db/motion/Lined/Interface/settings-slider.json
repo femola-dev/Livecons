@@ -3,178 +3,95 @@
   "iconId": "livecons/Interface/Settings Slider",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "sliders-1",
+      "label": "Fader 1",
       "pathIds": [
-        "path-0"
+        "path-2"
       ],
       "origin": {
-        "x": 20.25,
-        "y": 4.75
+        "x": 17.14,
+        "y": 4.85
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.2
+        "direction": "left",
+        "distance": 1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "sliders-2",
+      "label": "Fader 2",
       "pathIds": [
-        "path-1"
+        "path-5"
       ],
       "origin": {
-        "x": 9,
-        "y": 4.75
-      },
-      "recipe": "nudge",
-      "params": {
-        "direction": "left",
-        "distance": 2,
-        "overshoot": 0.2
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.5,
-        "ease": [
-          0.45,
-          0,
-          0.55,
-          1
-        ]
-      },
-      "delay": 0.06
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
-      "pathIds": [
-        "path-3"
-      ],
-      "origin": {
-        "x": 20.25,
-        "y": 19.25
+        "x": 17.14,
+        "y": 19.15
       },
       "recipe": "nudge",
       "params": {
         "direction": "right",
-        "distance": 2,
-        "overshoot": 0.2
+        "distance": 1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.12
+      "delay": 0.07
     },
     {
-      "id": "part-4",
-      "label": "Part 4",
+      "id": "sliders-3",
+      "label": "Fader 3",
       "pathIds": [
-        "path-4"
+        "path-8"
       ],
       "origin": {
-        "x": 9,
-        "y": 19.25
-      },
-      "recipe": "nudge",
-      "params": {
-        "direction": "left",
-        "distance": 2,
-        "overshoot": 0.2
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.5,
-        "ease": [
-          0.45,
-          0,
-          0.55,
-          1
-        ]
-      },
-      "delay": 0.18
-    },
-    {
-      "id": "part-5",
-      "label": "Part 5",
-      "pathIds": [
-        "path-6"
-      ],
-      "origin": {
-        "x": 15,
-        "y": 12
-      },
-      "recipe": "nudge",
-      "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.2
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.5,
-        "ease": [
-          0.45,
-          0,
-          0.55,
-          1
-        ]
-      },
-      "delay": 0.24
-    },
-    {
-      "id": "part-6",
-      "label": "Part 6",
-      "pathIds": [
-        "path-7"
-      ],
-      "origin": {
-        "x": 3.75,
+        "x": 6.86,
         "y": 12
       },
       "recipe": "nudge",
       "params": {
         "direction": "left",
-        "distance": 2,
-        "overshoot": 0.2
+        "distance": 1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.3
+      "delay": 0.14
     }
   ],
-  "status": "auto",
-  "source": "rule:sliders",
-  "updatedAt": "2026-11-09T23:15:29.777Z"
+  "status": "custom",
+  "source": "curated:v1/sliders",
+  "intent": "Slider controls answer in alternating directions.",
+  "updatedAt": "2026-11-12T20:46:09.559Z"
 }

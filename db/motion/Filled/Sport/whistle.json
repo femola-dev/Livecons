@@ -3,35 +3,92 @@
   "iconId": "livecons/Sport/Whistle",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 13.03,
+        "y": 4.295
       },
-      "recipe": "lift",
+      "recipe": "fade",
       "params": {
-        "distance": 2.5,
-        "grow": 0
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "signal-2",
+      "label": "Signal stage 2",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 9.945,
+        "y": 4.296
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.085
+    },
+    {
+      "id": "signal-3",
+      "label": "Signal stage 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 16.11,
+        "y": 4.296
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.17
     }
   ],
-  "status": "auto",
-  "source": "fallback:Sport",
-  "updatedAt": "2026-11-09T23:15:29.810Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "Three sound marks answer above the stationary whistle.",
+  "updatedAt": "2026-11-12T20:46:09.567Z"
 }

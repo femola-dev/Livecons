@@ -3,29 +3,43 @@
   "iconId": "livecons/Finance/Diamond",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "twinkle-1",
+      "label": "Glint",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4",
+        "path-5"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.02,
+        "y": 11.31
       },
-      "recipe": "spin",
+      "recipe": "pop",
       "params": {
-        "degrees": 15
+        "amount": 0.1,
+        "squash": 0.035
       },
       "transition": {
-        "type": "spring",
-        "visualDuration": 0.5,
-        "bounce": 0.4
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:money",
-  "updatedAt": "2026-11-09T23:15:29.718Z"
+  "status": "custom",
+  "source": "curated:v1/twinkle",
+  "intent": "The joined gemstone glints inside its fixed ring.",
+  "updatedAt": "2026-11-12T20:46:09.541Z"
 }

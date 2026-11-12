@@ -3,35 +3,38 @@
   "iconId": "livecons/Interface/Certificate",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "twinkle-1",
+      "label": "Glint",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.985,
+        "y": 10.095
       },
-      "recipe": "lift",
+      "recipe": "pop",
       "params": {
-        "distance": 2,
-        "grow": 0.02
+        "amount": 0.1,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:folder",
-  "updatedAt": "2026-11-09T23:15:29.754Z"
+  "status": "custom",
+  "source": "curated:v1/twinkle",
+  "intent": "The seal acknowledges above the stationary ribbons.",
+  "updatedAt": "2026-11-12T20:46:09.553Z"
 }

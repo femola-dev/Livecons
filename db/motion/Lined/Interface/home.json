@@ -3,35 +3,38 @@
   "iconId": "livecons/Interface/Home",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "door-1",
+      "label": "Door hinge",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 9.22,
+        "y": 17.775
       },
-      "recipe": "pop",
+      "recipe": "stretch",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "axis": "x",
+        "amount": -0.16
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.58,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.764Z"
+  "status": "custom",
+  "source": "curated:v1/door",
+  "intent": "The doorway folds slightly inside the stable house.",
+  "updatedAt": "2026-11-12T20:46:09.556Z"
 }

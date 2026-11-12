@@ -3,35 +3,71 @@
   "iconId": "livecons/Interface/Arrow Expand",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "expand-1",
+      "label": "Paired directional cue",
+      "pathIds": [
+        "path-1",
+        "path-2",
+        "path-3"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 14.57,
+        "y": 9.43
       },
-      "recipe": "pop",
+      "recipe": "nudge",
       "params": {
-        "amount": 0.1,
-        "squash": 0.05
+        "direction": "up-right",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "expand-2",
+      "label": "Paired directional cue 2",
+      "pathIds": [
+        "path-4",
+        "path-5",
+        "path-6"
+      ],
+      "origin": {
+        "x": 9.43,
+        "y": 14.57
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "down-left",
+        "distance": 0.8,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.035
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.748Z"
+  "status": "custom",
+  "source": "curated:v1/expand",
+  "intent": "Opposite arrowheads separate along the diagonal inside the ring.",
+  "updatedAt": "2026-11-12T20:46:09.552Z"
 }

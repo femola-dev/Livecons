@@ -3,35 +3,146 @@
   "iconId": "livecons/Brand/Figma",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "assemble-1",
+      "label": "Module acknowledgement",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.995,
+        "y": 5.84
       },
-      "recipe": "pop",
+      "recipe": "fade",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "dim": 0.45,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "assemble-2",
+      "label": "Module acknowledgement 2",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 6.05
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.45,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.065
+    },
+    {
+      "id": "assemble-3",
+      "label": "Module acknowledgement 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 15.09,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.45,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.13
+    },
+    {
+      "id": "assemble-4",
+      "label": "Module acknowledgement 4",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 8.92,
+        "y": 12.005
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.45,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.195
+    },
+    {
+      "id": "assemble-5",
+      "label": "Module acknowledgement 5",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 8.916,
+        "y": 18.165
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.45,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.26
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.663Z"
+  "status": "custom",
+  "source": "curated:v1/assemble",
+  "intent": "The five modules answer in reading order.",
+  "updatedAt": "2026-11-12T20:46:09.524Z"
 }

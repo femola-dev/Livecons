@@ -3,36 +3,119 @@
   "iconId": "livecons/Devices/USB Port",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-5"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12.25
+        "x": 16.865,
+        "y": 7.73
       },
-      "recipe": "nudge",
+      "recipe": "fade",
       "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.25
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "signal-2",
+      "label": "Signal stage 2",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 7.14,
+        "y": 9.76
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.085
+    },
+    {
+      "id": "signal-3",
+      "label": "Signal stage 3",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 11.46,
+        "y": 19.915
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.17
+    },
+    {
+      "id": "signal-4",
+      "label": "Signal stage 4",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 11.473,
+        "y": 4.95
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.255
     }
   ],
-  "status": "auto",
-  "source": "rule:battery",
-  "updatedAt": "2026-11-09T23:15:29.699Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "The connector endpoints acknowledge a data transfer.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

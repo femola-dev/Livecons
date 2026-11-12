@@ -3,36 +3,38 @@
   "iconId": "livecons/Music/Mute 2",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "alert-1",
+      "label": "Warning acknowledgement",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 19,
-        "y": 12
+        "x": 19.015,
+        "y": 12.002
       },
-      "recipe": "shake",
+      "recipe": "fade",
       "params": {
-        "distance": 1
+        "dim": 0.35,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.4,
+        "duration": 0.48,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.788Z"
+  "status": "custom",
+  "source": "curated:v1/alert",
+  "intent": "Only the mute cross acknowledges beside the still speaker.",
+  "updatedAt": "2026-11-12T20:46:09.561Z"
 }

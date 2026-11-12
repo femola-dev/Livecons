@@ -3,34 +3,36 @@
   "iconId": "livecons/Interface/Eye Off",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "off-1",
+      "label": "Muted acknowledgement",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 12.001
       },
-      "recipe": "blink",
+      "recipe": "fade",
       "params": {
-        "squeeze": 0.5
+        "dim": 0.6,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.35,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:eye",
-  "updatedAt": "2026-11-09T23:15:29.760Z"
+  "status": "custom",
+  "source": "curated:v1/off",
+  "intent": "The eye dims while the slash draws across it, the way visibility is switched off. Filled: the fused silhouette gives one muted pulse.",
+  "updatedAt": "2026-11-12T20:58:34.897Z"
 }

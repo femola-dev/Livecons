@@ -3,29 +3,35 @@
   "iconId": "livecons/Health/Radioactive",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "rotate-1",
+      "label": "Controlled turn",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 12.014
       },
       "recipe": "spin",
       "params": {
-        "degrees": 60
+        "degrees": 120
       },
       "transition": {
-        "type": "spring",
-        "visualDuration": 0.6,
-        "bounce": 0.25
+        "type": "easing",
+        "duration": 0.68,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:snowflake",
-  "updatedAt": "2026-11-09T23:15:29.742Z"
+  "status": "custom",
+  "source": "curated:v1/rotate",
+  "intent": "The trefoil turns one third, landing on its own symmetry. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:58:34.886Z"
 }

@@ -3,38 +3,38 @@
   "iconId": "livecons/Ecommerce/Shopping Bag With Heart",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "heart-1",
+      "label": "Heartbeat",
       "pathIds": [
-        "path-1",
         "path-2"
       ],
       "origin": {
-        "x": 12,
-        "y": 10.5
+        "x": 11.994,
+        "y": 15.591
       },
       "recipe": "beat",
       "params": {
-        "amount": 0.14,
+        "amount": 0.12,
         "beats": 2
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.68,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:heart",
-  "updatedAt": "2026-11-09T23:15:29.709Z"
+  "status": "custom",
+  "source": "curated:v1/heart",
+  "intent": "The heart beats inside the stationary shopping bag.",
+  "updatedAt": "2026-11-12T20:46:09.538Z"
 }

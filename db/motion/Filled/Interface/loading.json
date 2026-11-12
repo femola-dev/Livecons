@@ -6,8 +6,8 @@
   "loopDelay": 0,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "loading-1",
+      "label": "Loading rotation",
       "pathIds": "*",
       "origin": {
         "x": 12,
@@ -19,7 +19,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 1,
+        "duration": 1.1,
         "ease": [
           0,
           0,
@@ -30,7 +30,8 @@
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:loading",
-  "updatedAt": "2026-11-09T23:15:29.768Z"
+  "status": "custom",
+  "source": "curated:v1/loading",
+  "intent": "A continuous even-speed rotation reserved for loading. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.557Z"
 }

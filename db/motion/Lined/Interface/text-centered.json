@@ -3,11 +3,11 @@
   "iconId": "livecons/Interface/Text Centered",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "rows-1",
+      "label": "Content stroke 1",
       "pathIds": [
         "path-2"
       ],
@@ -17,11 +17,11 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -32,8 +32,8 @@
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "rows-2",
+      "label": "Content stroke 2",
       "pathIds": [
         "path-1"
       ],
@@ -43,11 +43,11 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -55,11 +55,11 @@
           1
         ]
       },
-      "delay": 0.06
+      "delay": 0.065
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "rows-3",
+      "label": "Content stroke 3",
       "pathIds": [
         "path-0"
       ],
@@ -69,11 +69,11 @@
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -81,10 +81,11 @@
           1
         ]
       },
-      "delay": 0.12
+      "delay": 0.13
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.780Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "Centered text resolves around its existing alignment.",
+  "updatedAt": "2026-11-12T20:46:09.560Z"
 }

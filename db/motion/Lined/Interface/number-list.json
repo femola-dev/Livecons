@@ -3,17 +3,18 @@
   "iconId": "livecons/Interface/Number List",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "rows-1",
+      "label": "Content stroke 1",
       "pathIds": [
-        "path-5"
+        "path-5",
+        "path-2"
       ],
       "origin": {
-        "x": 5.25,
-        "y": 5.25
+        "x": 12.085,
+        "y": 5.155
       },
       "recipe": "draw",
       "params": {
@@ -21,7 +22,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -32,66 +33,15 @@
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "rows-2",
+      "label": "Content stroke 2",
       "pathIds": [
-        "path-2"
-      ],
-      "origin": {
-        "x": 14.5,
-        "y": 5.25
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.06
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
-      "pathIds": [
-        "path-0"
-      ],
-      "origin": {
-        "x": 5,
-        "y": 12
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.12
-    },
-    {
-      "id": "part-4",
-      "label": "Part 4",
-      "pathIds": [
+        "path-0",
         "path-4"
       ],
       "origin": {
-        "x": 14.5,
-        "y": 12
+        "x": 11.72,
+        "y": 12.007
       },
       "recipe": "draw",
       "params": {
@@ -99,7 +49,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -107,43 +57,18 @@
           1
         ]
       },
-      "delay": 0.18
+      "delay": 0.065
     },
     {
-      "id": "part-5",
-      "label": "Part 5",
+      "id": "rows-3",
+      "label": "Content stroke 3",
       "pathIds": [
-        "path-1"
-      ],
-      "origin": {
-        "x": 5.25,
-        "y": 18.75
-      },
-      "recipe": "draw",
-      "params": {
-        "reverse": false
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.3,
-        "ease": [
-          0.22,
-          1,
-          0.36,
-          1
-        ]
-      },
-      "delay": 0.24
-    },
-    {
-      "id": "part-6",
-      "label": "Part 6",
-      "pathIds": [
+        "path-1",
         "path-3"
       ],
       "origin": {
-        "x": 14.5,
-        "y": 18.75
+        "x": 11.775,
+        "y": 18.861
       },
       "recipe": "draw",
       "params": {
@@ -151,7 +76,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.3,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -159,10 +84,11 @@
           1
         ]
       },
-      "delay": 0.3
+      "delay": 0.13
     }
   ],
-  "status": "auto",
-  "source": "rule:lines",
-  "updatedAt": "2026-11-09T23:15:29.773Z"
+  "status": "custom",
+  "source": "curated:v1/rows",
+  "intent": "Each number stays paired with its content row.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

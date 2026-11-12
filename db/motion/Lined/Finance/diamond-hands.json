@@ -3,29 +3,36 @@
   "iconId": "livecons/Finance/Diamond Hands",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "breathe-1",
+      "label": "Quiet response",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.995,
+        "y": 11.995
       },
-      "recipe": "spin",
+      "recipe": "beat",
       "params": {
-        "degrees": 15
+        "amount": 0.045,
+        "beats": 1
       },
       "transition": {
-        "type": "spring",
-        "visualDuration": 0.5,
-        "bounce": 0.4
+        "type": "easing",
+        "duration": 0.56,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:money",
-  "updatedAt": "2026-11-09T23:15:29.717Z"
+  "status": "custom",
+  "source": "curated:v1/breathe",
+  "intent": "A compact hold response retains the complete hand silhouette.",
+  "updatedAt": "2026-11-12T20:46:09.541Z"
 }

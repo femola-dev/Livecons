@@ -3,38 +3,38 @@
   "iconId": "livecons/Interface/Menu Icon (3 Dots Horizontal)",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "dots-1",
+      "label": "Dot wave",
       "pathIds": [
         "path-2"
       ],
       "origin": {
-        "x": 4.75,
+        "x": 4.81,
         "y": 12
       },
       "recipe": "lift",
       "params": {
-        "distance": 2,
+        "distance": 1.2,
         "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.44,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "dots-2",
+      "label": "Dot wave 2",
       "pathIds": [
         "path-1"
       ],
@@ -44,50 +44,51 @@
       },
       "recipe": "lift",
       "params": {
-        "distance": 2,
+        "distance": 1.2,
         "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.44,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0.08
     },
     {
-      "id": "part-3",
-      "label": "Part 3",
+      "id": "dots-3",
+      "label": "Dot wave 3",
       "pathIds": [
         "path-0"
       ],
       "origin": {
-        "x": 19.25,
+        "x": 19.19,
         "y": 12
       },
       "recipe": "lift",
       "params": {
-        "distance": 2,
+        "distance": 1.2,
         "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.44,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0.16
     }
   ],
-  "status": "auto",
-  "source": "rule:dots",
-  "updatedAt": "2026-11-09T23:15:29.771Z"
+  "status": "custom",
+  "source": "curated:v1/dots",
+  "intent": "A compact left-to-right wave of dots.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

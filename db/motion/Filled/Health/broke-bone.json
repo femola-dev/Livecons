@@ -3,35 +3,67 @@
   "iconId": "livecons/Health/Broke Bone",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "split-diagonal-1",
+      "label": "Paired directional cue",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 16.211,
+        "y": 7.71
       },
-      "recipe": "beat",
+      "recipe": "nudge",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "direction": "up-right",
+        "distance": 0.45,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.52,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "split-diagonal-2",
+      "label": "Paired directional cue 2",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 7.503,
+        "y": 16.585
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "down-left",
+        "distance": 0.45,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.035
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.738Z"
+  "status": "custom",
+  "source": "curated:v1/split-diagonal",
+  "intent": "The fracture opens slightly along the drawn bone axis.",
+  "updatedAt": "2026-11-12T20:46:09.547Z"
 }

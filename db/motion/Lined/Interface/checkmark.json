@@ -3,11 +3,11 @@
   "iconId": "livecons/Interface/Checkmark",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "check-1",
+      "label": "Check stroke 1",
       "pathIds": [
         "path-0"
       ],
@@ -32,8 +32,8 @@
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "check-2",
+      "label": "Check stroke 2",
       "pathIds": [
         "path-1"
       ],
@@ -47,7 +47,7 @@
       },
       "transition": {
         "type": "easing",
-        "duration": 0.26,
+        "duration": 0.28,
         "ease": [
           0.22,
           1,
@@ -55,10 +55,11 @@
           1
         ]
       },
-      "delay": 0.16
+      "delay": 0.15
     }
   ],
-  "status": "auto",
-  "source": "rule:check",
-  "updatedAt": "2026-11-09T23:15:29.755Z"
+  "status": "custom",
+  "source": "curated:v1/check",
+  "intent": "The short stroke leads into the longer confirmation stroke.",
+  "updatedAt": "2026-11-12T20:46:09.553Z"
 }

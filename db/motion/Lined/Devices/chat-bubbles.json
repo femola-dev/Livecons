@@ -3,145 +3,92 @@
   "iconId": "livecons/Devices/Chat Bubbles",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
       "pathIds": [
-        "path-0"
+        "path-1"
       ],
       "origin": {
-        "x": 2.75,
-        "y": 20
+        "x": 10.86,
+        "y": 11
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
-      "pathIds": [
-        "path-4"
-      ],
-      "origin": {
-        "x": 6.75,
-        "y": 18
-      },
-      "recipe": "pop",
-      "params": {
-        "amount": 0.12,
-        "squash": 0.08
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.45,
-        "ease": [
-          0.34,
-          0,
-          0.2,
-          1
-        ]
-      },
-      "delay": 0.1
-    },
-    {
-      "id": "part-3",
-      "label": "Part 3",
-      "pathIds": [
-        "path-1"
-      ],
-      "origin": {
-        "x": 10,
-        "y": 11.75
-      },
-      "recipe": "pop",
-      "params": {
-        "amount": 0.12,
-        "squash": 0.08
-      },
-      "transition": {
-        "type": "easing",
-        "duration": 0.45,
-        "ease": [
-          0.34,
-          0,
-          0.2,
-          1
-        ]
-      },
-      "delay": 0.2
-    },
-    {
-      "id": "part-4",
-      "label": "Part 4",
+      "id": "typing-2",
+      "label": "Key acknowledgement 2",
       "pathIds": [
         "path-2"
       ],
       "origin": {
-        "x": 13.25,
-        "y": 11.75
+        "x": 14.06,
+        "y": 11
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
-      "delay": 0.3
+      "delay": 0.08
     },
     {
-      "id": "part-5",
-      "label": "Part 5",
+      "id": "typing-3",
+      "label": "Key acknowledgement 3",
       "pathIds": [
         "path-3"
       ],
       "origin": {
-        "x": 16.5,
-        "y": 11.75
+        "x": 17.25,
+        "y": 11
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
-      "delay": 0.4
+      "delay": 0.16
     }
   ],
-  "status": "auto",
-  "source": "rule:chat",
-  "updatedAt": "2026-11-09T23:15:29.682Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "Typing dots answer inside the unmoving conversation bubbles.",
+  "updatedAt": "2026-11-12T20:46:09.529Z"
 }

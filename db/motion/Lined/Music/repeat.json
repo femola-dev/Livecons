@@ -3,34 +3,69 @@
   "iconId": "livecons/Music/Repeat",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "split-x-1",
+      "label": "Paired directional cue",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.155,
+        "y": 7
       },
-      "recipe": "orbit",
+      "recipe": "nudge",
       "params": {
-        "degrees": 360
+        "direction": "left",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.52,
         "ease": [
-          0.5,
+          0.37,
           0,
-          0.3,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "split-x-2",
+      "label": "Paired directional cue 2",
+      "pathIds": [
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12.82,
+        "y": 17
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "right",
+        "distance": 0.8,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.035
     }
   ],
-  "status": "auto",
-  "source": "rule:sync",
-  "updatedAt": "2026-11-09T23:15:29.791Z"
+  "status": "custom",
+  "source": "curated:v1/split-x",
+  "intent": "Both arrowheads push along their track, top to the left and bottom to the right. Filled: the fused silhouette makes a short returning turn.",
+  "updatedAt": "2026-11-12T20:58:34.919Z"
 }

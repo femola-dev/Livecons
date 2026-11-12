@@ -3,35 +3,36 @@
   "iconId": "livecons/Health/Tooth",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "twinkle-1",
+      "label": "Glint",
       "pathIds": "*",
       "origin": {
-        "x": 12,
+        "x": 12.004,
         "y": 12
       },
-      "recipe": "beat",
+      "recipe": "pop",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "amount": 0.055,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.46,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.744Z"
+  "status": "custom",
+  "source": "curated:v1/twinkle",
+  "intent": "A small clean-tooth glint preserves its silhouette.",
+  "updatedAt": "2026-11-12T20:46:09.551Z"
 }

@@ -3,36 +3,35 @@
   "iconId": "livecons/Food/Milk Carton",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "pour-1",
+      "label": "Pour",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 22
       },
-      "recipe": "nudge",
+      "recipe": "tilt",
       "params": {
-        "direction": "right",
-        "distance": 2,
-        "overshoot": 0.35
+        "amount": -6
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:cart",
-  "updatedAt": "2026-11-09T23:15:29.733Z"
+  "status": "custom",
+  "source": "curated:v1/pour",
+  "intent": "The carton tips briefly with its folded top connected.",
+  "updatedAt": "2026-11-12T20:46:09.546Z"
 }

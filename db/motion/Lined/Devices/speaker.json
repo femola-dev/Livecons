@@ -3,64 +3,65 @@
   "iconId": "livecons/Devices/Speaker",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "drum-1",
+      "label": "Audio pulse",
       "pathIds": [
         "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 15
+        "y": 15.08
       },
-      "recipe": "fade",
+      "recipe": "beat",
       "params": {
-        "dim": 0.15,
-        "flashes": 1
+        "amount": 0.1,
+        "beats": 2
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Part 2",
+      "id": "drum-2",
+      "label": "Audio pulse 2",
       "pathIds": [
         "path-2"
       ],
       "origin": {
         "x": 12,
-        "y": 7.5
+        "y": 7.38
       },
-      "recipe": "fade",
+      "recipe": "beat",
       "params": {
-        "dim": 0.15,
-        "flashes": 1
+        "amount": 0.1,
+        "beats": 2
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.1
+      "delay": 0.055
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.697Z"
+  "status": "custom",
+  "source": "curated:v1/drum",
+  "intent": "The speaker cones pulse without moving the enclosure.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

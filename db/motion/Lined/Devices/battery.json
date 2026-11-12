@@ -3,41 +3,119 @@
   "iconId": "livecons/Devices/Battery",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "charge-1",
+      "label": "Charge segment 1",
       "pathIds": [
-        "path-1",
-        "path-2",
-        "path-3",
-        "path-4",
-        "path-5"
+        "path-2"
       ],
       "origin": {
         "x": 12,
-        "y": 10.5
+        "y": 18.17
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.2,
-        "flashes": 2
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.42,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "charge-2",
+      "label": "Charge segment 2",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 15.08
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.42,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.09
+    },
+    {
+      "id": "charge-3",
+      "label": "Charge segment 3",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.42,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.18
+    },
+    {
+      "id": "charge-4",
+      "label": "Charge segment 4",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 8.92
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.42,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.27
     }
   ],
-  "status": "auto",
-  "source": "rule:battery",
-  "updatedAt": "2026-11-09T23:15:29.679Z"
+  "status": "custom",
+  "source": "curated:v1/charge",
+  "intent": "Charge segments light from the bottom upward.",
+  "updatedAt": "2026-11-12T20:46:09.528Z"
 }

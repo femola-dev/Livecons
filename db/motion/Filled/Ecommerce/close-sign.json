@@ -3,32 +3,35 @@
   "iconId": "livecons/Ecommerce/Close Sign",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
-      "pathIds": [
-        "path-0",
-        "path-1"
-      ],
+      "id": "sign-1",
+      "label": "Hanging sign",
+      "pathIds": "*",
       "origin": {
-        "x": 14.75,
-        "y": 15.25
+        "x": 12,
+        "y": 2.02
       },
-      "recipe": "spin",
+      "recipe": "tilt",
       "params": {
-        "degrees": 90
+        "amount": 5
       },
       "transition": {
-        "type": "spring",
-        "visualDuration": 0.45,
-        "bounce": 0.3
+        "type": "easing",
+        "duration": 0.7,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:close",
-  "updatedAt": "2026-11-09T23:15:29.702Z"
+  "status": "custom",
+  "source": "curated:v1/sign",
+  "intent": "The complete hanging sign swings from its top fixing.",
+  "updatedAt": "2026-11-12T20:46:09.536Z"
 }

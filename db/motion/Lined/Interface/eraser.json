@@ -3,34 +3,40 @@
   "iconId": "livecons/Interface/Eraser",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "left-1",
+      "label": "Left cue",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.525,
+        "y": 11.56
       },
-      "recipe": "shake",
+      "recipe": "nudge",
       "params": {
-        "distance": 1.5
+        "direction": "left",
+        "distance": 1.1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.4,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:edit",
-  "updatedAt": "2026-11-09T23:15:29.759Z"
+  "status": "custom",
+  "source": "curated:v1/left",
+  "intent": "The eraser strokes once along its stationary baseline.",
+  "updatedAt": "2026-11-12T20:46:09.555Z"
 }

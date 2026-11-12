@@ -3,35 +3,67 @@
   "iconId": "livecons/Finance/Exchange-Swap",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "split-x-1",
+      "label": "Paired directional cue",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 8.87,
+        "y": 10.51
       },
-      "recipe": "pop",
+      "recipe": "nudge",
       "params": {
-        "amount": 0.12,
-        "squash": 0.06
+        "direction": "left",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.52,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "split-x-2",
+      "label": "Paired directional cue 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 15.13,
+        "y": 13.59
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "right",
+        "distance": 0.8,
+        "overshoot": 0.12
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.035
     }
   ],
-  "status": "auto",
-  "source": "fallback:Finance",
-  "updatedAt": "2026-11-09T23:15:29.719Z"
+  "status": "custom",
+  "source": "curated:v1/split-x",
+  "intent": "The paired exchange arrows answer in opposite directions.",
+  "updatedAt": "2026-11-12T20:46:09.541Z"
 }

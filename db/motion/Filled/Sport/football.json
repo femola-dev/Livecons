@@ -3,35 +3,35 @@
   "iconId": "livecons/Sport/Football",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "roll-1",
+      "label": "Short roll",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.978,
+        "y": 12.01
       },
-      "recipe": "lift",
+      "recipe": "tilt",
       "params": {
-        "distance": 3.5,
-        "grow": 0
+        "amount": 18
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.62,
         "ease": [
-          0.33,
+          0.37,
           0,
-          0.67,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:ball",
-  "updatedAt": "2026-11-09T23:15:29.807Z"
+  "status": "custom",
+  "source": "curated:v1/roll",
+  "intent": "The complete ball rolls without separating its panels.",
+  "updatedAt": "2026-11-12T20:46:09.566Z"
 }

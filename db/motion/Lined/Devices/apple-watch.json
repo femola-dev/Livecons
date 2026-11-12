@@ -3,35 +3,38 @@
   "iconId": "livecons/Devices/Apple Watch",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "clock-1",
+      "label": "Clock hands",
+      "pathIds": [
+        "path-4",
+        "path-5"
+      ],
       "origin": {
         "x": 12.5,
         "y": 12
       },
-      "recipe": "lift",
+      "recipe": "orbit",
       "params": {
-        "distance": 2.5,
-        "grow": 0.04
+        "degrees": 360
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.82,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:clock",
-  "updatedAt": "2026-11-09T23:15:29.678Z"
+  "status": "custom",
+  "source": "curated:v1/clock",
+  "intent": "The hands advance while the watch body and straps remain still.",
+  "updatedAt": "2026-11-12T20:46:09.528Z"
 }

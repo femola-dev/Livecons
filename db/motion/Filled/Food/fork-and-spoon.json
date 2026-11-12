@@ -3,34 +3,63 @@
   "iconId": "livecons/Food/Fork & Spoon",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "cutlery-1",
+      "label": "Utensil 1",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
+        "x": 6.86,
         "y": 22
       },
-      "recipe": "wiggle",
+      "recipe": "tilt",
       "params": {
-        "amount": 7
+        "amount": -4
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.56,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "cutlery-2",
+      "label": "Utensil 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 16.625,
+        "y": 22
+      },
+      "recipe": "tilt",
+      "params": {
+        "amount": 4
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.56,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.09
     }
   ],
-  "status": "auto",
-  "source": "fallback:Food",
-  "updatedAt": "2026-11-09T23:15:29.731Z"
+  "status": "custom",
+  "source": "curated:v1/cutlery",
+  "intent": "A small paired utensil response preserves both handles.",
+  "updatedAt": "2026-11-12T20:46:09.545Z"
 }

@@ -3,11 +3,11 @@
   "iconId": "livecons/Interface/Cmd (Keyboard Sign)",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "press-1",
+      "label": "Key press",
       "pathIds": "*",
       "origin": {
         "x": 12,
@@ -15,23 +15,24 @@
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
+        "amount": 0,
         "squash": 0.08
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.757Z"
+  "status": "custom",
+  "source": "curated:v1/press",
+  "intent": "A short command-key press keeps the looped symbol intact.",
+  "updatedAt": "2026-11-12T20:46:09.554Z"
 }

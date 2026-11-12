@@ -3,37 +3,36 @@
   "iconId": "livecons/Ecommerce/Shopping Bag With Checkmark 4",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
-      "pathIds": [
-        "path-1"
-      ],
+      "id": "tap-1",
+      "label": "Acknowledgement",
+      "pathIds": "*",
       "origin": {
-        "x": 19.25,
-        "y": 14
+        "x": 12,
+        "y": 12
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.16,
-        "squash": 0.12
+        "amount": 0.07,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:check",
-  "updatedAt": "2026-11-09T23:15:29.830Z"
+  "status": "custom",
+  "source": "curated:v1/tap",
+  "intent": "The filled bag confirms as a single joined object.",
+  "updatedAt": "2026-11-12T20:46:09.572Z"
 }

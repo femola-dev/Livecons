@@ -3,35 +3,89 @@
   "iconId": "livecons/Health/Wheelchair",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "vehicle-1",
+      "label": "Forward roll",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 12
+        "y": 12.005
       },
-      "recipe": "beat",
+      "recipe": "nudge",
       "params": {
-        "amount": 0.1,
-        "beats": 2
+        "direction": "right",
+        "distance": 1.1,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.52,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "vehicle-2",
+      "label": "Wheel 1",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 6.35,
+        "y": 15.6
+      },
+      "recipe": "orbit",
+      "params": {
+        "degrees": 360
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.62,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "vehicle-3",
+      "label": "Wheel 2",
+      "pathIds": [
+        "path-7"
+      ],
+      "origin": {
+        "x": 19.71,
+        "y": 17.65
+      },
+      "recipe": "orbit",
+      "params": {
+        "degrees": 360
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.62,
+        "ease": [
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Health",
-  "updatedAt": "2026-11-09T23:15:29.745Z"
+  "status": "custom",
+  "source": "curated:v1/vehicle",
+  "intent": "The chair rolls forward while both wheels turn in place. Filled: the fused silhouette rolls as one.",
+  "updatedAt": "2026-11-12T20:58:34.887Z"
 }

@@ -3,35 +3,40 @@
   "iconId": "livecons/Interface/Hand",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "ring-1",
+      "label": "Ring",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2"
+      ],
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 11.99,
+        "y": 11.995
       },
       "recipe": "ring",
       "params": {
-        "amount": 14,
-        "swings": 4
+        "amount": 10,
+        "swings": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.64,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:hand",
-  "updatedAt": "2026-11-09T23:15:29.764Z"
+  "status": "custom",
+  "source": "curated:v1/ring",
+  "intent": "The hand waves inside the stationary circle.",
+  "updatedAt": "2026-11-12T20:46:09.556Z"
 }

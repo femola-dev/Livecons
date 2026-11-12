@@ -3,34 +3,146 @@
   "iconId": "livecons/Interface/Voice Id",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "bars-1",
+      "label": "Column 1",
+      "pathIds": [
+        "path-4"
+      ],
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 5.83,
+        "y": 13.03
       },
-      "recipe": "tilt",
+      "recipe": "stretch",
       "params": {
-        "amount": -10
+        "axis": "y",
+        "amount": -0.3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "bars-2",
+      "label": "Column 2",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 8.92,
+        "y": 15.08
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.075
+    },
+    {
+      "id": "bars-3",
+      "label": "Column 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 17.14
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.15
+    },
+    {
+      "id": "bars-4",
+      "label": "Column 4",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 15.08,
+        "y": 15.08
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.225
+    },
+    {
+      "id": "bars-5",
+      "label": "Column 5",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 18.17,
+        "y": 13.03
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.3
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.3
     }
   ],
-  "status": "auto",
-  "source": "rule:music",
-  "updatedAt": "2026-11-09T23:15:29.785Z"
+  "status": "custom",
+  "source": "curated:v1/bars",
+  "intent": "Voice bars answer inside the stationary capture brackets.",
+  "updatedAt": "2026-11-12T20:46:09.561Z"
 }

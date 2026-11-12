@@ -3,35 +3,98 @@
   "iconId": "livecons/Finance/Candlesticks Chart Up",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "candles-1",
+      "label": "Candle with wicks 1",
+      "pathIds": [
+        "path-0",
+        "path-3",
+        "path-6"
+      ],
       "origin": {
-        "x": 12,
-        "y": 21.25
+        "x": 4.77,
+        "y": 21.27
       },
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": 0.1
+        "amount": -0.28
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "candles-2",
+      "label": "Candle with wicks 2",
+      "pathIds": [
+        "path-1",
+        "path-4",
+        "path-7"
+      ],
+      "origin": {
+        "x": 11.995,
+        "y": 19.23
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.28
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.58,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.08
+    },
+    {
+      "id": "candles-3",
+      "label": "Candle with wicks 3",
+      "pathIds": [
+        "path-2",
+        "path-5",
+        "path-8"
+      ],
+      "origin": {
+        "x": 19.17,
+        "y": 17.11
+      },
+      "recipe": "stretch",
+      "params": {
+        "axis": "y",
+        "amount": -0.28
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.58,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.16
     }
   ],
-  "status": "auto",
-  "source": "rule:fire",
-  "updatedAt": "2026-11-09T23:15:29.716Z"
+  "status": "custom",
+  "source": "curated:v1/candles",
+  "intent": "Each complete candle rises without detaching its wicks.",
+  "updatedAt": "2026-11-12T20:46:09.540Z"
 }

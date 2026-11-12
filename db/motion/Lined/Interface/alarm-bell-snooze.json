@@ -3,66 +3,66 @@
   "iconId": "livecons/Interface/Alarm Bell Snooze",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Bell",
+      "id": "ring-1",
+      "label": "Ring",
       "pathIds": [
         "path-0",
-        "path-1",
-        "path-3"
+        "path-1"
       ],
       "origin": {
         "x": 12,
-        "y": 2.75
+        "y": 10.455
       },
       "recipe": "ring",
       "params": {
-        "amount": 14,
-        "swings": 4
+        "amount": 6,
+        "swings": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.64,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     },
     {
-      "id": "part-2",
-      "label": "Clapper",
+      "id": "ring-2",
+      "label": "Ring 2",
       "pathIds": [
         "path-2"
       ],
       "origin": {
         "x": 12,
-        "y": 2.75
+        "y": 19.71
       },
       "recipe": "ring",
       "params": {
-        "amount": 20,
-        "swings": 4
+        "amount": 6,
+        "swings": 3
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.64,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
-      "delay": 0.05
+      "delay": 0.04
     }
   ],
-  "status": "auto",
-  "source": "rule:bell",
-  "updatedAt": "2026-11-09T23:15:29.746Z"
+  "status": "custom",
+  "source": "curated:v1/ring",
+  "intent": "A soft bell sway lets the snooze mark remain legible.",
+  "updatedAt": "2026-11-12T20:46:09.552Z"
 }

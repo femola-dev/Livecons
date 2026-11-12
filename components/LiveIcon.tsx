@@ -32,6 +32,8 @@ export interface LiveIconProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   spec: MotionSpec | null;
   size?: number;
   strokeWidth?: number;
+  /** Slow playback for owner review, without changing the authored spec. */
+  playbackRate?: number;
   /** Part to outline while it's being edited. */
   highlightPartId?: string | null;
   /** Shows the pivot point of the highlighted part. */
@@ -54,6 +56,7 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
     spec,
     size = 28,
     strokeWidth,
+    playbackRate = 1,
     highlightPartId = null,
     showOrigin = false,
     className,
@@ -110,11 +113,11 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
     for (const part of spec?.parts ?? []) {
       out.set(
         part.id,
-        compilePart(part, { loop, loopDelay: spec?.loopDelay, reducedMotion })
+        compilePart(part, { loop, loopDelay: spec?.loopDelay, reducedMotion, playbackRate })
       );
     }
     return out;
-  }, [spec, loop, reducedMotion]);
+  }, [spec, loop, reducedMotion, playbackRate]);
 
   const root = spec?.parts.find((p) => p.pathIds === "*") ?? null;
   const rootPathLevel = root ? RECIPES[root.recipe].pathLevel === true : false;

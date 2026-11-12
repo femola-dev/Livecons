@@ -3,36 +3,37 @@
   "iconId": "livecons/Devices/USB Drive",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "up-1",
+      "label": "Up cue",
       "pathIds": "*",
       "origin": {
-        "x": 12,
+        "x": 11.99,
         "y": 12
       },
       "recipe": "nudge",
       "params": {
-        "direction": "right",
-        "distance": 1.5,
-        "overshoot": 0.25
+        "direction": "up",
+        "distance": 0.8,
+        "overshoot": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:battery",
-  "updatedAt": "2026-11-09T23:15:29.699Z"
+  "status": "custom",
+  "source": "curated:v1/up",
+  "intent": "A short insertion cue along the connector axis.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

@@ -3,34 +3,65 @@
   "iconId": "livecons/Interface/Scissors",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "snip-1",
+      "label": "Blade 1",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
       "origin": {
         "x": 12,
-        "y": 11.75
+        "y": 7.4
       },
-      "recipe": "wiggle",
+      "recipe": "tilt",
       "params": {
-        "amount": 6
+        "amount": 8
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "snip-2",
+      "label": "Blade 2",
+      "pathIds": [
+        "path-2",
+        "path-3"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 7.4
+      },
+      "recipe": "tilt",
+      "params": {
+        "amount": -8
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.52,
+        "ease": [
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:scissors",
-  "updatedAt": "2026-11-09T23:15:29.776Z"
+  "status": "custom",
+  "source": "curated:v1/snip",
+  "intent": "The paired blades close around their shared pivot.",
+  "updatedAt": "2026-11-12T20:46:09.559Z"
 }

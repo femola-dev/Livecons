@@ -3,35 +3,38 @@
   "iconId": "livecons/Real Estate/School Building",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "flag-1",
+      "label": "Attached fabric",
+      "pathIds": [
+        "path-2"
+      ],
       "origin": {
         "x": 12,
-        "y": 21.25
+        "y": 4.29
       },
-      "recipe": "lift",
+      "recipe": "stretch",
       "params": {
-        "distance": 1.75,
-        "grow": 0.03
+        "axis": "x",
+        "amount": -0.09
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.65,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Real Estate",
-  "updatedAt": "2026-11-09T23:15:29.802Z"
+  "status": "custom",
+  "source": "curated:v1/flag",
+  "intent": "The school flag flexes above its stationary pole and building.",
+  "updatedAt": "2026-11-12T20:46:09.564Z"
 }

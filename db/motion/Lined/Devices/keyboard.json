@@ -3,35 +3,200 @@
   "iconId": "livecons/Devices/Keyboard",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "typing-1",
+      "label": "Key acknowledgement",
+      "pathIds": [
+        "path-7"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 5.875,
+        "y": 9.962
       },
-      "recipe": "lift",
+      "recipe": "pop",
       "params": {
-        "distance": 1.5,
-        "grow": 0.03
+        "amount": 0.045,
+        "squash": 0.11
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.36,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "typing-2",
+      "label": "Key acknowledgement 2",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 9.955,
+        "y": 9.962
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.053
+    },
+    {
+      "id": "typing-3",
+      "label": "Key acknowledgement 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 18.115,
+        "y": 9.962
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.107
+    },
+    {
+      "id": "typing-4",
+      "label": "Key acknowledgement 4",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 14.03,
+        "y": 9.971
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.16
+    },
+    {
+      "id": "typing-5",
+      "label": "Key acknowledgement 5",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 14.04
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.213
+    },
+    {
+      "id": "typing-6",
+      "label": "Key acknowledgement 6",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 5.875,
+        "y": 14.043
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.267
+    },
+    {
+      "id": "typing-7",
+      "label": "Key acknowledgement 7",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 18.115,
+        "y": 14.153
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.045,
+        "squash": 0.11
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.32
     }
   ],
-  "status": "auto",
-  "source": "fallback:Devices",
-  "updatedAt": "2026-11-09T23:15:29.687Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "Keys press in a short reading-order sequence.",
+  "updatedAt": "2026-11-12T20:46:09.530Z"
 }

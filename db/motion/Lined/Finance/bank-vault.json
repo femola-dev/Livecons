@@ -3,38 +3,41 @@
   "iconId": "livecons/Finance/Bank Vault",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Shackle",
+      "id": "rotate-1",
+      "label": "Controlled turn",
       "pathIds": [
-        "path-6"
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4",
+        "path-5"
       ],
       "origin": {
-        "x": 3.75,
-        "y": 7.5
+        "x": 12,
+        "y": 12
       },
-      "recipe": "nudge",
+      "recipe": "spin",
       "params": {
-        "direction": "up",
-        "distance": 1.75,
-        "overshoot": 0.3
+        "degrees": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.68,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:lock",
-  "updatedAt": "2026-11-09T23:15:29.711Z"
+  "status": "custom",
+  "source": "curated:v1/rotate",
+  "intent": "The complete locking wheel turns inside the stable vault door.",
+  "updatedAt": "2026-11-12T20:46:09.539Z"
 }

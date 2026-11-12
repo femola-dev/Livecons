@@ -3,35 +3,69 @@
   "iconId": "livecons/Interface/Cursor Click",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "click-1",
+      "label": "Pointer press",
+      "pathIds": [
+        "path-5"
+      ],
       "origin": {
-        "x": 2,
-        "y": 2
+        "x": 16.028,
+        "y": 16.026
       },
       "recipe": "pop",
       "params": {
         "amount": 0,
-        "squash": 0.12
+        "squash": 0.08
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.38,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "click-2",
+      "label": "Click rays",
+      "pathIds": [
+        "path-0",
+        "path-1",
+        "path-2",
+        "path-3",
+        "path-4"
+      ],
+      "origin": {
+        "x": 9.879,
+        "y": 9.885
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.4,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.1
     }
   ],
-  "status": "auto",
-  "source": "rule:arrow",
-  "updatedAt": "2026-11-09T23:15:29.758Z"
+  "status": "custom",
+  "source": "curated:v1/click",
+  "intent": "The cursor presses once, followed by a short ray response.",
+  "updatedAt": "2026-11-12T20:46:09.554Z"
 }

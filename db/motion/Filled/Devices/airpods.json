@@ -3,35 +3,38 @@
   "iconId": "livecons/Devices/Airpods",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "flap-1",
+      "label": "Cover fold",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
-        "y": 11.5
+        "x": 12.01,
+        "y": 1.44
       },
-      "recipe": "beat",
+      "recipe": "stretch",
       "params": {
-        "amount": 0.08,
-        "beats": 2
+        "axis": "y",
+        "amount": -0.16
       },
       "transition": {
         "type": "easing",
-        "duration": 0.7,
+        "duration": 0.58,
         "ease": [
-          0.4,
+          0.37,
           0,
-          0.6,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:music",
-  "updatedAt": "2026-11-09T23:15:29.827Z"
+  "status": "custom",
+  "source": "curated:v1/flap",
+  "intent": "The case lid folds slightly from its hinge.",
+  "updatedAt": "2026-11-12T20:46:09.571Z"
 }

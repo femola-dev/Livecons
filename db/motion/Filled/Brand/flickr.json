@@ -3,35 +3,65 @@
   "iconId": "livecons/Brand/Flickr",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "dots-1",
+      "label": "Dot wave",
+      "pathIds": [
+        "path-1"
+      ],
       "origin": {
-        "x": 12,
+        "x": 7.925,
         "y": 12
       },
-      "recipe": "pop",
+      "recipe": "lift",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "distance": 0.6,
+        "grow": 0
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.44,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "dots-2",
+      "label": "Dot wave 2",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 16.145,
+        "y": 12
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 0.6,
+        "grow": 0
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.44,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.08
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.664Z"
+  "status": "custom",
+  "source": "curated:v1/dots",
+  "intent": "A soft two-dot response, preserving the enclosure.",
+  "updatedAt": "2026-11-12T20:46:09.525Z"
 }

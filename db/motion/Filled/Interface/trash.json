@@ -3,36 +3,37 @@
   "iconId": "livecons/Interface/Trash",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Lid",
+      "id": "lid-1",
+      "label": "Lid hinge",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 3,
-        "y": 4.25
+        "x": 3.03,
+        "y": 4.29
       },
       "recipe": "tilt",
       "params": {
-        "amount": -16
+        "amount": -12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:bin",
-  "updatedAt": "2026-11-09T23:15:29.782Z"
+  "status": "custom",
+  "source": "curated:v1/lid",
+  "intent": "The complete lid tilts from its left edge; the body stays still.",
+  "updatedAt": "2026-11-12T20:46:09.560Z"
 }

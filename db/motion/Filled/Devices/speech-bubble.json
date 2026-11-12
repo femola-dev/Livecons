@@ -3,35 +3,36 @@
   "iconId": "livecons/Devices/Speech Bubble",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "typing-1",
+      "label": "Input acknowledgement",
       "pathIds": "*",
       "origin": {
-        "x": 2,
-        "y": 22
+        "x": 12.01,
+        "y": 12
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "amount": 0.04,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:chat",
-  "updatedAt": "2026-11-09T23:15:29.698Z"
+  "status": "custom",
+  "source": "curated:v1/typing",
+  "intent": "Three typing dots respond within a stable bubble. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

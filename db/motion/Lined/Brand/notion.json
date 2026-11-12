@@ -3,35 +3,35 @@
   "iconId": "livecons/Brand/Notion",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "nod-1",
+      "label": "Small turn",
       "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 11.995,
+        "y": 11.99
       },
-      "recipe": "pop",
+      "recipe": "tilt",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "amount": -4
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.58,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.669Z"
+  "status": "custom",
+  "source": "curated:v1/nod",
+  "intent": "A small notebook-like nod with all letter edges joined.",
+  "updatedAt": "2026-11-12T20:46:09.526Z"
 }

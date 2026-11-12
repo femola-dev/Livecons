@@ -3,37 +3,36 @@
   "iconId": "livecons/Interface/Clock",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Hands",
-      "pathIds": [
-        "path-0",
-        "path-2"
-      ],
+      "id": "clock-1",
+      "label": "Time acknowledgement",
+      "pathIds": "*",
       "origin": {
-        "x": 12,
-        "y": 13.25
+        "x": 12.008,
+        "y": 12.003
       },
-      "recipe": "orbit",
+      "recipe": "fade",
       "params": {
-        "degrees": 360
+        "dim": 0.65,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.8,
+        "duration": 0.46,
         "ease": [
-          0.5,
+          0.37,
           0,
-          0.3,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:clock",
-  "updatedAt": "2026-11-09T23:15:29.756Z"
+  "status": "custom",
+  "source": "curated:v1/clock",
+  "intent": "The hands advance together around the clock face.",
+  "updatedAt": "2026-11-12T20:46:09.554Z"
 }

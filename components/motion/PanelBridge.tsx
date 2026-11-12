@@ -38,9 +38,15 @@ export function PanelBridge({
   const changeRef = useRef(onChange);
   changeRef.current = onChange;
   const valuesKey = JSON.stringify(values);
+  const previousValues = useRef<Record<string, unknown> | null>(null);
 
   useEffect(() => {
-    const next = dialValuesToSpec(values as Record<string, unknown>, specRef.current);
+    const snapshot = JSON.parse(valuesKey) as Record<string, unknown>;
+    const previous = previousValues.current;
+    previousValues.current = snapshot;
+    // Register the initial panel values without treating normalization as an edit.
+    if (!previous) return;
+    const next = dialValuesToSpec(snapshot, specRef.current, previous);
     if (!sameMotion(next, specRef.current)) changeRef.current(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valuesKey]);

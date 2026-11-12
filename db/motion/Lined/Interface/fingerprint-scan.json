@@ -3,35 +3,141 @@
   "iconId": "livecons/Interface/Fingerprint Scan",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "scan-1",
+      "label": "Scan ridge 1",
+      "pathIds": [
+        "path-8"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.02,
+        "y": 11.88
       },
-      "recipe": "pop",
+      "recipe": "draw",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "reverse": false
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.36,
         "ease": [
-          0.34,
-          0,
-          0.2,
+          0.22,
+          1,
+          0.36,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "scan-2",
+      "label": "Scan ridge 2",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 11.285,
+        "y": 13.26
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.065
+    },
+    {
+      "id": "scan-3",
+      "label": "Scan ridge 3",
+      "pathIds": [
+        "path-7"
+      ],
+      "origin": {
+        "x": 12.66,
+        "y": 11.04
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.13
+    },
+    {
+      "id": "scan-4",
+      "label": "Scan ridge 4",
+      "pathIds": [
+        "path-4"
+      ],
+      "origin": {
+        "x": 13.715,
+        "y": 13.495
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.195
+    },
+    {
+      "id": "scan-5",
+      "label": "Scan ridge 5",
+      "pathIds": [
+        "path-5"
+      ],
+      "origin": {
+        "x": 11.219,
+        "y": 11.24
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.36,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.26
     }
   ],
-  "status": "auto",
-  "source": "fallback:Interface",
-  "updatedAt": "2026-11-09T23:15:29.761Z"
+  "status": "custom",
+  "source": "curated:v1/scan",
+  "intent": "Ridges resolve from the core inside stationary scan corners.",
+  "updatedAt": "2026-11-12T20:46:09.555Z"
 }

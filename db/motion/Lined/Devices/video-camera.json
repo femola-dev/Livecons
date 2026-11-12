@@ -3,39 +3,63 @@
   "iconId": "livecons/Devices/Video Camera",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "rotate-1",
+      "label": "Controlled turn",
       "pathIds": [
-        "path-1",
-        "path-2",
-        "path-3"
+        "path-2"
       ],
       "origin": {
-        "x": 12.75,
-        "y": 10
+        "x": 6.69,
+        "y": 5.21
       },
-      "recipe": "pop",
+      "recipe": "spin",
       "params": {
-        "amount": 0.12,
-        "squash": 0.08
+        "degrees": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.68,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "rotate-2",
+      "label": "Controlled turn 2",
+      "pathIds": [
+        "path-3"
+      ],
+      "origin": {
+        "x": 12.69,
+        "y": 5.21
+      },
+      "recipe": "spin",
+      "params": {
+        "degrees": 90
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.68,
+        "ease": [
+          0.37,
+          0,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:camera",
-  "updatedAt": "2026-11-09T23:15:29.699Z"
+  "status": "custom",
+  "source": "curated:v1/rotate",
+  "intent": "Both film reels turn in place over the fixed camera.",
+  "updatedAt": "2026-11-12T20:46:09.534Z"
 }

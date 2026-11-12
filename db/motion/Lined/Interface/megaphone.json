@@ -3,34 +3,92 @@
   "iconId": "livecons/Interface/Megaphone",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "signal-1",
+      "label": "Signal stage 1",
+      "pathIds": [
+        "path-5"
+      ],
       "origin": {
-        "x": 2.75,
-        "y": 12
+        "x": 20.25,
+        "y": 11.25
       },
-      "recipe": "tilt",
+      "recipe": "fade",
       "params": {
-        "amount": -10
+        "dim": 0.25,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "signal-2",
+      "label": "Signal stage 2",
+      "pathIds": [
+        "path-7"
+      ],
+      "origin": {
+        "x": 12.75,
+        "y": 3.75
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.085
+    },
+    {
+      "id": "signal-3",
+      "label": "Signal stage 3",
+      "pathIds": [
+        "path-6"
+      ],
+      "origin": {
+        "x": 18.055,
+        "y": 5.945
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.25,
+        "flashes": 1
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.46,
+        "ease": [
+          0.37,
+          0,
+          0.24,
+          1
+        ]
+      },
+      "delay": 0.17
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.771Z"
+  "status": "custom",
+  "source": "curated:v1/signal",
+  "intent": "The sound rays answer while the horn stays intact.",
+  "updatedAt": "2026-11-12T20:46:09.558Z"
 }

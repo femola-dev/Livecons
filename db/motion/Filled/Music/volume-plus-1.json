@@ -3,37 +3,38 @@
   "iconId": "livecons/Music/Volume + 1",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "tap-1",
+      "label": "Acknowledgement",
       "pathIds": [
         "path-1"
       ],
       "origin": {
-        "x": 19,
+        "x": 18.88,
         "y": 12
       },
-      "recipe": "fade",
+      "recipe": "pop",
       "params": {
-        "dim": 0.15,
-        "flashes": 1
+        "amount": 0.12,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:volume",
-  "updatedAt": "2026-11-09T23:15:29.793Z"
+  "status": "custom",
+  "source": "curated:v1/tap",
+  "intent": "The joined plus responds beside the stationary speaker.",
+  "updatedAt": "2026-11-12T20:46:09.562Z"
 }

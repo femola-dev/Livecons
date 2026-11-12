@@ -3,35 +3,36 @@
   "iconId": "livecons/Real Estate/Sofa",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "squash-1",
+      "label": "Soft settling",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 21
+        "y": 20.97
       },
-      "recipe": "lift",
+      "recipe": "stretch",
       "params": {
-        "distance": 1.75,
-        "grow": 0.03
+        "axis": "y",
+        "amount": -0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.52,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Real Estate",
-  "updatedAt": "2026-11-09T23:15:29.804Z"
+  "status": "custom",
+  "source": "curated:v1/squash",
+  "intent": "The seat cushion settles within the stationary sofa frame. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.565Z"
 }

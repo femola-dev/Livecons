@@ -3,35 +3,38 @@
   "iconId": "livecons/Travel/Fireplace",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "flicker-1",
+      "label": "Flame",
+      "pathIds": [
+        "path-3"
+      ],
       "origin": {
-        "x": 12,
-        "y": 20.25
+        "x": 12.005,
+        "y": 20.11
       },
       "recipe": "stretch",
       "params": {
         "axis": "y",
-        "amount": 0.1
+        "amount": 0.12
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.58,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:fire",
-  "updatedAt": "2026-11-09T23:15:29.812Z"
+  "status": "custom",
+  "source": "curated:v1/flicker",
+  "intent": "The flame stretches inside the stationary fireplace.",
+  "updatedAt": "2026-11-12T20:46:09.567Z"
 }

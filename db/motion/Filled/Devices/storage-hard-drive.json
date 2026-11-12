@@ -3,35 +3,37 @@
   "iconId": "livecons/Devices/Storage (Hard Drive)",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "rotate-1",
+      "label": "Controlled turn",
+      "pathIds": [
+        "path-0"
+      ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.005,
+        "y": 9.945
       },
-      "recipe": "lift",
+      "recipe": "spin",
       "params": {
-        "distance": 1.5,
-        "grow": 0.02
+        "degrees": 90
       },
       "transition": {
         "type": "easing",
-        "duration": 0.5,
+        "duration": 0.68,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:layers",
-  "updatedAt": "2026-11-09T23:15:29.829Z"
+  "status": "custom",
+  "source": "curated:v1/rotate",
+  "intent": "The platter turns within the fixed drive housing.",
+  "updatedAt": "2026-11-12T20:46:09.572Z"
 }

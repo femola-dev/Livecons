@@ -3,25 +3,25 @@
   "iconId": "livecons/Finance/Line Chart Down",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Part 1",
+      "id": "trace-1",
+      "label": "Content stroke 1",
       "pathIds": [
         "path-3"
       ],
       "origin": {
-        "x": 12,
-        "y": 12
+        "x": 12.055,
+        "y": 12.075
       },
       "recipe": "draw",
       "params": {
-        "reverse": false
+        "reverse": true
       },
       "transition": {
         "type": "easing",
-        "duration": 0.4,
+        "duration": 0.36,
         "ease": [
           0.22,
           1,
@@ -32,7 +32,8 @@
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:line-chart",
-  "updatedAt": "2026-11-09T23:15:29.720Z"
+  "status": "custom",
+  "source": "curated:v1/trace",
+  "intent": "The trend line resolves while its nodes keep their position.",
+  "updatedAt": "2026-11-12T20:46:09.542Z"
 }

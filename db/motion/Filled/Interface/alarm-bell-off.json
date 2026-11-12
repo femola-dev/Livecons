@@ -3,35 +3,36 @@
   "iconId": "livecons/Interface/Alarm Bell Off",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "bell-off-1",
+      "label": "Muted acknowledgement",
       "pathIds": "*",
       "origin": {
         "x": 12,
-        "y": 2.25
+        "y": 12.005
       },
-      "recipe": "ring",
+      "recipe": "fade",
       "params": {
-        "amount": 14,
-        "swings": 4
+        "dim": 0.6,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.6,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "rule:bell",
-  "updatedAt": "2026-11-09T23:15:29.746Z"
+  "status": "custom",
+  "source": "curated:v1/bell-off",
+  "intent": "The silenced bell tries a small ring while the slash strikes through it. Filled: the fused silhouette gives one muted pulse.",
+  "updatedAt": "2026-11-12T20:58:34.888Z"
 }

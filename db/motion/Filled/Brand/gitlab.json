@@ -3,35 +3,36 @@
   "iconId": "livecons/Brand/Gitlab",
   "variant": "Filled",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
+      "id": "tap-1",
+      "label": "Acknowledgement",
       "pathIds": "*",
       "origin": {
-        "x": 12,
+        "x": 12.021,
         "y": 12
       },
       "recipe": "pop",
       "params": {
-        "amount": 0.1,
-        "squash": 0.06
+        "amount": 0.06,
+        "squash": 0.035
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.34,
+          0.37,
           0,
-          0.2,
+          0.24,
           1
         ]
       },
       "delay": 0
     }
   ],
-  "status": "auto",
-  "source": "fallback:Brand",
-  "updatedAt": "2026-11-09T23:15:29.665Z"
+  "status": "custom",
+  "source": "curated:v1/tap",
+  "intent": "A crisp fox-shaped acknowledgement with joined facets. The Filled artwork is one compound silhouette, so it responds as one piece.",
+  "updatedAt": "2026-11-12T20:46:09.525Z"
 }

@@ -3,35 +3,65 @@
   "iconId": "livecons/Interface/Flash Off",
   "variant": "Lined",
   "trigger": "hover",
-  "loopDelay": 0,
+  "loopDelay": 0.9,
   "parts": [
     {
-      "id": "part-1",
-      "label": "Icon",
-      "pathIds": "*",
+      "id": "off-1",
+      "label": "Dimmed object",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
       "origin": {
         "x": 12,
         "y": 12
       },
       "recipe": "fade",
       "params": {
-        "dim": 0.25,
-        "flashes": 2
+        "dim": 0.5,
+        "flashes": 1
       },
       "transition": {
         "type": "easing",
-        "duration": 0.45,
+        "duration": 0.46,
         "ease": [
-          0.45,
+          0.37,
           0,
-          0.55,
+          0.24,
           1
         ]
       },
       "delay": 0
+    },
+    {
+      "id": "off-2",
+      "label": "Slash",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "draw",
+      "params": {
+        "reverse": false
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.34,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0.08
     }
   ],
-  "status": "auto",
-  "source": "rule:flash",
-  "updatedAt": "2026-11-09T23:15:29.762Z"
+  "status": "custom",
+  "source": "curated:v1/off",
+  "intent": "The bolt dims while the slash strikes through it. Filled: the fused silhouette gives one muted pulse.",
+  "updatedAt": "2026-11-12T20:58:34.899Z"
 }
