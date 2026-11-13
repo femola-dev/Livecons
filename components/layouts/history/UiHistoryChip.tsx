@@ -20,6 +20,21 @@ export function UiHistoryChip() {
   const active = UI_VERSIONS.find((v) => v.id === version) ?? UI_VERSIONS[UI_VERSIONS.length - 1];
   const index = UI_VERSIONS.indexOf(active);
 
+  // ⌘↑ / ⌘↓ (Ctrl on Windows/Linux) steps to the previous / next recorded UI, oldest → newest.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      // Leave ⌘↑/⌘↓ alone in text fields, where they move the caret.
+      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]")) return;
+      e.preventDefault();
+      const next = UI_VERSIONS[index + (e.key === "ArrowDown" ? 1 : -1)];
+      if (next) setVersion(next.id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [index, setVersion]);
+
   useEffect(() => {
     if (!open) return;
     listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
@@ -58,7 +73,7 @@ export function UiHistoryChip() {
         >
           <div className="flex items-baseline justify-between border-b border-line px-4 py-3">
             <span className="text-[13px] font-semibold">UI history</span>
-            <span className="font-mono text-[11px] text-fg-muted">{UI_VERSIONS.length} versions · oldest first</span>
+            <span className="font-mono text-[11px] text-fg-muted">{UI_VERSIONS.length} versions · ⌘↑ ⌘↓ to step</span>
           </div>
           <ul ref={listRef} className="max-h-[min(520px,calc(100dvh-120px))] overflow-y-auto p-1.5" aria-label="Recorded UIs">
             {UI_VERSIONS.map((v, i) => {
@@ -114,6 +129,8 @@ export function UiHistoryChip() {
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-label={`UI history: showing ${active.name} (${index + 1} of ${UI_VERSIONS.length}). Choose another version`}
+        aria-keyshortcuts="Meta+ArrowUp Meta+ArrowDown Control+ArrowUp Control+ArrowDown"
+        title="UI history (⌘↑ / ⌘↓ to step)"
         onClick={() => setOpen((o) => !o)}
         className={cn(
           "press flex h-10 items-center gap-2 rounded-full border border-line bg-raised pl-3 pr-3.5 text-[13px] font-medium shadow-raised",
