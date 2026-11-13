@@ -72,6 +72,11 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
   const reducedMotion = useReducedMotion() ?? false;
   const isControlled = useRef(false);
   const isActive = useRef(false);
+  const replayFrame = useRef<number | null>(null);
+  const cancelReplay = useCallback(() => {
+    if (replayFrame.current !== null) cancelAnimationFrame(replayFrame.current);
+    replayFrame.current = null;
+  }, []);
   const trigger = spec?.trigger ?? "hover";
   const loop = trigger === "loop";
 
@@ -81,21 +86,29 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
   );
 
   const start = useCallback(() => {
+    cancelReplay();
     isActive.current = true;
     controls.start("animate");
-  }, [controls]);
+  }, [controls, cancelReplay]);
 
   const stop = useCallback(() => {
+    cancelReplay();
     isActive.current = false;
     controls.start("normal");
-  }, [controls]);
+  }, [controls, cancelReplay]);
 
   const replay = useCallback(() => {
+    cancelReplay();
     controls.set("normal");
     isActive.current = true;
     // Next frame, so the reset is painted before the gesture restarts.
-    requestAnimationFrame(() => controls.start("animate"));
-  }, [controls]);
+    replayFrame.current = requestAnimationFrame(() => {
+      replayFrame.current = null;
+      controls.start("animate");
+    });
+  }, [controls, cancelReplay]);
+
+  useEffect(() => cancelReplay, [cancelReplay]);
 
   // A parent that holds a ref drives the icon (e.g. a whole gallery tile is the hover target).
   useImperativeHandle(ref, () => {
@@ -104,9 +117,10 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
   }, [start, stop, replay]);
 
   useEffect(() => {
+    cancelReplay();
     if (trigger === "loop" || trigger === "mount") start();
     else controls.set("normal");
-  }, [trigger, spec, start, controls]);
+  }, [trigger, spec, start, controls, cancelReplay]);
 
   const compiled = useMemo(() => {
     const out = new Map<string, Variants | null>();

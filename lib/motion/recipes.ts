@@ -31,8 +31,8 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 /**
  * Expressive mode (Livecons 2): a three-act gesture modelled on studied reference packs.
  * Anticipation (a small counter-move or squash), a large action, then two or three damped
- * settle swings back to rest. Keyframes are evenly spaced, so the authored duration
- * (~0.9–1.3s) sets the pace. Parts without the flag keep their classic keyframes.
+ * settle swings back to rest. timing.ts coordinates the phases across properties;
+ * the authored duration sets the overall pace. Parts without the flag stay classic.
  */
 const EXPRESSIVE: ParamDef = { kind: "toggle", label: "Expressive", default: true };
 const on = (p: Record<string, ParamValue>) => p.expressive === true;

@@ -6,6 +6,7 @@ import { loadSpec } from '../lib/motion/store';
 import { dialValuesToSpec, sameMotion, specToDialConfig } from '../lib/motion/dial';
 import { REST, compilePart, partKeyframes } from '../lib/motion/compile';
 import { RECIPES, defaultParams, resolveParams } from '../lib/motion/recipes';
+import { recipeTiming } from '../lib/motion/timing';
 import { generateSpecComponent } from '../lib/codegen/spec';
 import { authorSpec, storyboards } from './curation/author';
 import type { IconStyle, MotionSpec } from '../lib/motion/types';
@@ -73,6 +74,21 @@ for (const icon of icons) for (const variant of ['Lined','Filled'] as IconStyle[
     const duration = active.transition.duration ?? active.transition.visualDuration;
     const slowDuration = slowActive.transition.duration ?? slowActive.transition.visualDuration;
     if (duration) assert.ok(Math.abs(slowDuration-duration*10)<0.00001,`${label}: slow playback timing`);
+    for (const [prop, timing] of Object.entries(recipeTiming(part.recipe, resolved, partKeyframes(part)))) {
+      const keyframes = partKeyframes(part)[prop as keyof typeof REST]!;
+      assert.equal(timing.times.length,keyframes.length,`${label} ${prop}: timing/keyframe mismatch`);
+      assert.equal(timing.times[0],0,`${label} ${prop}: late first frame`);
+      assert.equal(timing.times.at(-1),1,`${label} ${prop}: missing final frame`);
+      assert.ok(timing.times.every((time,i)=>Number.isFinite(time) && (i === 0 || time > timing.times[i-1])),`${label} ${prop}: unordered timing`);
+      const tr = active.transition[prop];
+      const slowTr = slowActive.transition[prop];
+      assert.deepEqual(tr.times,slowTr.times,`${label} ${prop}: speed changes choreography`);
+      assert.equal(tr.delay,part.delay,`${label} ${prop}: lost stagger`);
+      assert.equal(tr.repeat,active.transition.repeat,`${label} ${prop}: lost loop`);
+      assert.equal(tr.repeatDelay,active.transition.repeatDelay,`${label} ${prop}: lost loop pause`);
+      assert.ok(Math.abs(slowTr.duration-tr.duration*10)<0.00001,`${label} ${prop}: incorrect slow track duration`);
+      assert.ok(!Object.keys(tr).some(key=>key in REST),`${label} ${prop}: nested sibling tracks`);
+    }
     const reduced = compilePart(part,{reducedMotion:true,loop:true})!;
     assert.deepEqual(Object.keys(reduced.animate!).sort(),['opacity','transition'],`${label}: reduced motion moves geometry`);
     assert.equal((reduced.animate as Record<string,any>).transition.repeat,undefined,`${label}: reduced motion loops`);
@@ -90,6 +106,31 @@ for (const icon of icons) for (const variant of ['Lined','Filled'] as IconStyle[
   variants++;
   categories[icon.category]=(categories[icon.category]??0)+1;
 }
+// Variable-length gestures keep their timings valid at the studio's parameter limits.
+for (const recipe of ['ring','beat','fade'] as const) for (const count of [1,2,4,8]) {
+  const p={...defaultParams(recipe),expressive:true,swings:count,beats:count,flashes:count};
+  const frames=RECIPES[recipe].build(p);
+  for (const [prop,timing] of Object.entries(recipeTiming(recipe,p,frames))) {
+    assert.equal(timing.times.length,frames[prop as keyof typeof REST]!.length,`${recipe}: variable-length timing`);
+  }
+}
+// A travelling arrow is hidden for the entire wrap, and is back on stage quickly.
+const throughParams={...defaultParams('nudge'),expressive:true,mode:'through'};
+const throughFrames=RECIPES.nudge.build(throughParams);
+const throughTiming=recipeTiming('nudge',throughParams,throughFrames);
+assert.equal(throughFrames.opacity![3],0);
+assert.equal(throughFrames.opacity![4],0);
+assert.ok(throughTiming.opacity!.times[4]-throughTiming.opacity!.times[3] <= 0.05);
+const probe=loadSpec('livecons/Interface/Upload','Lined')!.parts[0];
+const interruptible=compilePart(probe)!.animate as Record<string,any>;
+assert.equal(interruptible.y[0],null,'Interrupted hover continues from the current pose');
+const looping=compilePart(probe,{loop:true,loopDelay:0.75})!.animate as Record<string,any>;
+assert.equal(looping.y[0],0,'Loops retain a concrete start pose');
+assert.equal(looping.transition.y.repeatDelay,0.75,'Per-track loop pause');
+const classic={...probe,params:{...probe.params,expressive:false}};
+assert.equal((compilePart(classic)!.animate as any).transition.y,undefined,'Classic timing stays unchanged');
+const customEase=[0.1,0.2,0.3,1] as [number,number,number,number];
+assert.deepEqual((compilePart({...probe,transition:{type:'easing',duration:0.8,ease:customEase}})!.animate as any).transition.y.ease,customEase,'Studio easing remains editable');
 // Every recipe, classic and expressive, leaves and returns to its rest pose.
 for (const [id,recipe] of Object.entries(RECIPES)) for (const expressive of [false,true]) for (const mode of ['bounce','through']) {
   const params = { ...defaultParams(id as any), expressive, mode };

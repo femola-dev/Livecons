@@ -1,5 +1,11 @@
 # Motion reference: what makes reference packs feel expressive
 
+Follow-up, 2026-11-13: the expressive recipes now have coordinated, nonuniform phase
+timing in `lib/motion/timing.ts`. Wind-ups are brief, actions arrive early, and the remaining
+time belongs to follow-through. Per-property tracks align scale with rotation and keep an
+arrow invisible during its wrap. Studio easing, durations, delays, and classic pacing remain
+editable. See [the implementation review](motion-polish-review.md) for scope and verification.
+
 Measured 2026-11-12 from Iconly's animated set (web.iconly.pro/animations, AI category
 `category_id=97` plus Alert, Arrow, Audio, Banking, Cloud and others, ~40 icons). The site ships
 pre-rendered GIFs, so each one was decoded frame by frame in the browser and measured for ink

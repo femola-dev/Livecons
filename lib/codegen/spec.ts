@@ -111,7 +111,7 @@ export function generateSpecComponent(
     ? `<motion.g variants={reducedMotion ? REDUCED_MOTION_VARIANTS : ${rootConst}} initial="normal" animate={controls} style={${originStyle(root!)}}>`
     : `<motion.g initial="normal" animate={controls}>`;
 
-  const replay = `controls.set("normal");\n      requestAnimationFrame(() => controls.start("animate"));`;
+  const replay = `cancelReplay();\n      controls.set("normal");\n      replayFrame.current = requestAnimationFrame(() => {\n        replayFrame.current = null;\n        controls.start("animate");\n      });`;
 
   const handlers =
     trigger === "hover"
@@ -141,7 +141,7 @@ export function generateSpecComponent(
         }
         onClick?.(e);
       },
-      [controls, onClick]
+      [controls, onClick, cancelReplay]
     );
 `
         : `
@@ -158,9 +158,7 @@ export function generateSpecComponent(
       : trigger === "click"
         ? ` onClick={handleClick}`
         : "";
-  const reactImports = ["forwardRef", "useImperativeHandle", "useRef"];
-  if (trigger === "hover" || trigger === "click") reactImports.push("useCallback");
-  else reactImports.push("useEffect");
+  const reactImports = ["forwardRef", "useCallback", "useEffect", "useImperativeHandle", "useRef"];
 
   return `"use client";
 
@@ -185,12 +183,18 @@ const ${name} = forwardRef<${name}Handle, ${name}Props>(
     const controls = useAnimation();
     const reducedMotion = useReducedMotion();
     const isControlledRef = useRef(false);
+    const replayFrame = useRef<number | null>(null);
+    const cancelReplay = useCallback(() => {
+      if (replayFrame.current !== null) cancelAnimationFrame(replayFrame.current);
+      replayFrame.current = null;
+    }, []);
+    useEffect(() => cancelReplay, [cancelReplay]);
 
     useImperativeHandle(ref, () => {
       isControlledRef.current = true;
       return {
-        startAnimation: () => controls.start("animate"),
-        stopAnimation: () => controls.start("normal"),
+        startAnimation: () => { cancelReplay(); controls.start("animate"); },
+        stopAnimation: () => { cancelReplay(); controls.start("normal"); },
       };
     });
 ${handlers}

@@ -3,12 +3,12 @@
 //
 //   tsx scripts/curation/filmstrip.ts out.html [--variant Filled] [--step 80] "Interface/Upload" ...
 //
-// Evaluates each part exactly as Motion does for keyframes: evenly spaced, one cubic-bezier
-// ease applied per segment, delay before the first frame, transform about the part origin.
+// Reads the compiled per-property timing, so reference strips match the live gestures.
+// Spring-only two-frame motions use an eased approximation for this static review aid.
 import fs from 'fs';
 import { getAllIcons } from '../../lib/db';
 import { loadSpec } from '../../lib/motion/store';
-import { REST, partKeyframes } from '../../lib/motion/compile';
+import { REST, compilePart, partKeyframes } from '../../lib/motion/compile';
 import { RECIPES, resolveParams } from '../../lib/motion/recipes';
 import type { AnimProp, IconStyle, MotionPart } from '../../lib/motion/types';
 
@@ -28,14 +28,18 @@ function bezier([x1, y1, x2, y2]: number[]) {
 }
 
 function valueAt(part: MotionPart, prop: AnimProp, frames: number[], t: number): number {
-  const tr = part.transition;
-  const duration = tr.type === 'easing' ? tr.duration : (tr.visualDuration ?? 0.5) * (frames.length > 2 ? 1.2 : 1);
-  const ease = bezier(tr.type === 'easing' ? tr.ease : [0.45, 0, 0.55, 1]);
+  const active = compilePart(part)!.animate as Record<string, any>;
+  const tr = active.transition[prop] ?? active.transition;
+  const duration = tr.duration ?? tr.visualDuration ?? 0.5;
   const u = (t - part.delay) / duration;
   if (u <= 0) return frames[0];
-  if (u >= 1) return RECIPES[part.recipe].hold ? frames.at(-1)! : frames.at(-1)!;
-  const seg = u * (frames.length - 1), i = Math.floor(seg);
-  return frames[i] + (frames[i + 1] - frames[i]) * ease(seg - i);
+  if (u >= 1) return frames.at(-1)!;
+  const times: number[] = tr.times ?? frames.map((_, i) => i / (frames.length - 1));
+  const end = times.findIndex(time => time > u);
+  const i = end - 1;
+  const curve = Array.isArray(tr.ease?.[0]) ? tr.ease[i] : tr.ease;
+  const ease = bezier(curve ?? [0.45, 0, 0.55, 1]);
+  return frames[i] + (frames[i + 1] - frames[i]) * ease((u - times[i]) / (times[i + 1] - times[i]));
 }
 
 function stateAt(part: MotionPart, t: number) {
@@ -64,8 +68,9 @@ for (const q of args) {
     const body = data.paths.map(path => {
       const part = owner.get(path.id);
       const st = part && stateAt(part, t);
+      const draw = st ?? (root && RECIPES[root.recipe].pathLevel ? stateAt(root, t) : undefined);
       const stroke = path.stroke && path.stroke !== 'none';
-      const dash = st?.draws ? ` pathLength="1" stroke-dasharray="${Math.max(0, st.pathLength)} 2" stroke-dashoffset="${-st.pathOffset}"` : '';
+      const dash = draw?.draws ? ` pathLength="1" stroke-dasharray="${Math.max(0, draw.pathLength)} 2" stroke-dashoffset="${-draw.pathOffset}"` : '';
       const el = `<path d="${path.d}" fill="${path.fill && path.fill !== 'none' ? 'currentColor' : 'none'}" stroke="${stroke ? 'currentColor' : 'none'}" stroke-width="${path.strokeWidth ?? 1.5}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
       return st ? `<g transform="${st.transform}" opacity="${st.opacity}">${el}</g>` : el;
     }).join('');

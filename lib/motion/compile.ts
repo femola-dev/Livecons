@@ -2,6 +2,7 @@
 
 import type { Transition, Variants } from "motion/react";
 import { RECIPES, resolveParams } from "./recipes";
+import { recipeTiming } from "./timing";
 import type { AnimProp, Keyframes, MotionPart, MotionTransition } from "./types";
 
 export const REST: Record<AnimProp, number> = {
@@ -16,7 +17,7 @@ export const REST: Record<AnimProp, number> = {
   pathOffset: 0,
 };
 
-const RETURN_TRANSITION: Transition = { duration: 0.25, ease: [0.25, 0.1, 0.25, 1] };
+const RETURN_TRANSITION: Transition = { duration: 0.2, ease: [0.22, 1, 0.36, 1] };
 
 /**
  * Springs only support two keyframes, so a multi-keyframe gesture with a spring picked
@@ -74,11 +75,15 @@ export function compilePart(part: MotionPart, opts: CompileOptions = {}): Varian
     const arr = frames[prop]!;
     maxFrames = Math.max(maxFrames, arr.length);
     // [rest, target] → just target, so re-hovering mid-return continues smoothly.
-    animate[prop] = arr.length === 2 && arr[0] === rest[prop] ? arr[1] : arr;
+    animate[prop] = arr.length === 2 && arr[0] === rest[prop]
+      ? arr[1]
+      // Continue from the current pose when re-entering during a return. Loops need
+      // explicit endpoints, and orbits deliberately restart at an equivalent angle.
+      : !opts.loop && arr[0] === rest[prop] ? [null, ...arr.slice(1)] : arr;
     normal[prop] = rest[prop];
   }
 
-  const transition: Transition = {
+  const transition: Transition & Partial<Record<AnimProp, Transition>> = {
     ...timed(toMotionTransition(part.transition, maxFrames)),
     delay: part.delay / rate,
   };
@@ -86,6 +91,15 @@ export function compilePart(part: MotionPart, opts: CompileOptions = {}): Varian
     transition.repeat = Infinity;
     transition.repeatDelay = (opts.loopDelay ?? 0.6) / rate;
     if (recipe.hold) transition.repeatType = "reverse";
+  }
+
+  // Value-specific transitions keep e.g. a bell's scale peak on its first strike,
+  // even though rotation has more keyframes. Copy the full transition so delays,
+  // slow playback and loop pauses remain identical in previews and exported TSX.
+  const timing = recipeTiming(part.recipe, resolveParams(part.recipe, part.params), frames);
+  const common = { ...transition };
+  for (const prop of props) {
+    if (timing[prop]) transition[prop] = { ...common, ...timing[prop] };
   }
 
   return {
