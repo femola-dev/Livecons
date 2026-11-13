@@ -8,7 +8,7 @@ import type { Gallery } from "@/components/gallery/useGallery";
 import { Glyph } from "@/components/gallery/parts";
 
 export function WorkspaceTile({ icon, g, onSelect, saved, onSave }: {
-  icon: IconMetadata; g: Gallery; onSelect: () => void; saved: boolean; onSave: () => void;
+  icon: IconMetadata; g: Omit<Gallery, "selected"> & { selected: IconMetadata | null }; onSelect: () => void; saved: boolean; onSave: () => void;
 }) {
   const [active, setActive] = useState(false);
   const selected = g.selected?.id === icon.id;

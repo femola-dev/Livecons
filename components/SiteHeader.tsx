@@ -16,7 +16,7 @@ export function SiteHeader() {
   const pathname = usePathname() ?? "/";
   const workspace = pathname === "/";
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-app">
+    <header className={cn("sticky top-0 z-40", workspace ? "workspace-header" : "border-b border-line bg-app")}>
       <div className={cn("mx-auto grid h-16 items-center px-5 lg:px-7", workspace ? "grid-cols-[1fr_auto]" : "max-w-[1440px] grid-cols-[1fr_auto_1fr]")}>
         <div className="flex items-center gap-5">
         <Link

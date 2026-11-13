@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowDownToLine, Bookmark, Check, ChevronDown,
-  ChevronRight, Code2, Copy, Grid2X2, Layers2,
+  Code2, Copy, Grid2X2, Layers2,
   LayoutGrid, MousePointer2, Palette, PanelLeft, PanelRight, Pause,
   Play, RotateCcw, Search, SearchX, Settings2, Shapes, Sparkles, X,
   type LucideIcon, BriefcaseBusiness, CloudSun, CreditCard, Monitor, MessageCircle,
@@ -22,8 +23,8 @@ import { IconPreview } from "./IconPreview";
 import { WorkspaceTile } from "./WorkspaceTile";
 
 type Module = "appearance" | "motion" | "code";
-type Preferences = { categories: boolean; compact: boolean; inspector: boolean };
-const DEFAULT_PREFS: Preferences = { categories: true, compact: false, inspector: true };
+type Preferences = { categories: boolean; compact: boolean };
+const DEFAULT_PREFS: Preferences = { categories: true, compact: false };
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   All: LayoutGrid, Interface: MousePointer2, Devices: Monitor, Finance: CreditCard,
   Communication: MessageCircle, Weather: CloudSun, Navigation, Business: BriefcaseBusiness,
@@ -36,12 +37,16 @@ export function IconWorkspace({ g }: { g: Gallery }) {
   const gridRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDetailsElement>(null);
   const inspectorRef = useRef<HTMLElement>(null);
+  const inspectorTriggerRef = useRef<HTMLElement | null>(null);
+  const reducedMotion = useReducedMotion();
   const [prefs, setPrefs] = useState(DEFAULT_PREFS);
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
   const [module, setModule] = useState<Module>("appearance");
-  const [mobileInspector, setMobileInspector] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [desktop, setDesktop] = useState(true);
+  const [activeIconId, setActiveIconId] = useState<string | null>(null);
   const [limit, setLimit] = useState(72);
   const [size, setSize] = useState(24);
   const [stroke, setStroke] = useState(1.5);
@@ -53,7 +58,9 @@ export function IconWorkspace({ g }: { g: Gallery }) {
   const [copyError, setCopyError] = useState("");
   const copyTimer = useRef<ReturnType<typeof setTimeout>>();
   const filtered = useMemo(() => savedOnly ? g.filtered.filter((i) => saved.includes(i.id)) : g.filtered, [g.filtered, savedOnly, saved]);
-  const icon = filtered.find((i) => i.id === g.selected?.id) ?? filtered[0] ?? null;
+  const icon = filtered.find((i) => i.id === activeIconId) ?? null;
+  const showInspector = inspectorOpen && !!icon;
+  const mobileInspector = showInspector && !desktop;
   const editKey = icon ? `${icon.id}/${g.variant}` : "";
   const originalSpec = icon ? g.motion[icon.id]?.[g.variant] ?? null : null;
   const spec = edits[editKey] ?? originalSpec;
@@ -69,7 +76,7 @@ export function IconWorkspace({ g }: { g: Gallery }) {
     try {
       const stored = JSON.parse(localStorage.getItem("livecons.workspace.v1") || "null");
       if (stored) {
-        setPrefs({ categories: typeof stored.categories === "boolean" ? stored.categories : true, compact: stored.compact === true, inspector: typeof stored.inspector === "boolean" ? stored.inspector : true });
+        setPrefs({ categories: typeof stored.categories === "boolean" ? stored.categories : true, compact: stored.compact === true });
       }
       const storedSaved = JSON.parse(localStorage.getItem("livecons.saved.v1") || "[]");
       if (Array.isArray(storedSaved)) setSaved(storedSaved.filter((id) => typeof id === "string"));
@@ -92,11 +99,18 @@ export function IconWorkspace({ g }: { g: Gallery }) {
     gridRef.current?.querySelector('[aria-label^="Select "][aria-pressed="true"]')?.scrollIntoView({ block: "nearest" });
   }, [icon?.id, limit]);
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const closeMobile = () => { if (desktop.matches) setMobileInspector(false); };
-    desktop.addEventListener("change", closeMobile);
-    return () => desktop.removeEventListener("change", closeMobile);
+    const media = window.matchMedia("(min-width: 1024px)");
+    const syncViewport = () => setDesktop(media.matches);
+    syncViewport();
+    media.addEventListener("change", syncViewport);
+    return () => media.removeEventListener("change", syncViewport);
   }, []);
+  useEffect(() => {
+    if (activeIconId && !icon) {
+      setInspectorOpen(false);
+      setActiveIconId(null);
+    }
+  }, [activeIconId, icon]);
   useEffect(() => { setCopied(false); setCopyError(""); setHighlight(null); clearTimeout(copyTimer.current); }, [code]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -107,19 +121,26 @@ export function IconWorkspace({ g }: { g: Gallery }) {
         if (!mobileInspector) searchRef.current?.focus();
         return;
       }
-      if (event.key === "Escape") { setMobileInspector(false); settingsRef.current?.removeAttribute("open"); return; }
+      if (event.key === "Escape") {
+        setInspectorOpen(false);
+        if (showInspector) inspectorTriggerRef.current?.focus({ preventScroll: true });
+        settingsRef.current?.removeAttribute("open");
+        return;
+      }
       if (typing || event.metaKey || event.ctrlKey || event.altKey || target.closest("button, a, summary")) return;
       if ((event.key === "j" || event.key === "k") && filtered.length) {
         event.preventDefault();
         const index = filtered.findIndex((i) => i.id === icon?.id);
         const next = (index + (event.key === "j" ? 1 : -1) + filtered.length) % filtered.length;
         g.setSelectedId(filtered[next].id);
+        setActiveIconId(filtered[next].id);
+        setInspectorOpen(true);
         setLimit((n) => Math.max(n, next + 1));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [filtered, icon, g.setSelectedId, mobileInspector]);
+  }, [filtered, icon, g.setSelectedId, mobileInspector, showInspector]);
   useEffect(() => {
     if (!mobileInspector) return;
     const previous = document.activeElement as HTMLElement | null;
@@ -134,17 +155,21 @@ export function IconWorkspace({ g }: { g: Gallery }) {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     };
     document.addEventListener("keydown", trap);
-    return () => { document.body.style.overflow = before; document.removeEventListener("keydown", trap); previous?.focus(); };
+    return () => { document.body.style.overflow = before; document.removeEventListener("keydown", trap); if (previous?.isConnected) previous.focus({ preventScroll: true }); };
   }, [mobileInspector]);
 
   const toggleSaved = (id: string) => setSaved((items) => items.includes(id) ? items.filter((item) => item !== id) : [...items, id]);
   const openModule = (next: Module) => {
-    setModule(next); setPrefs((p) => ({ ...p, inspector: true }));
-    if (window.matchMedia("(max-width: 1023px)").matches) setMobileInspector(true);
+    inspectorTriggerRef.current = document.activeElement as HTMLElement;
+    setModule(next); setInspectorOpen(true);
   };
   const selectIcon = (id: string) => {
-    g.setSelectedId(id); setPrefs((p) => ({ ...p, inspector: true }));
-    if (window.matchMedia("(max-width: 1023px)").matches) setMobileInspector(true);
+    inspectorTriggerRef.current = document.activeElement as HTMLElement;
+    g.setSelectedId(id); setActiveIconId(id); setInspectorOpen(true);
+  };
+  const closeInspector = () => {
+    setInspectorOpen(false);
+    inspectorTriggerRef.current?.focus({ preventScroll: true });
   };
   const updateSpec = (patch: Partial<MotionSpec>) => {
     if (spec) setEdits((all) => ({ ...all, [editKey]: { ...spec, ...patch, status: "custom" } }));
@@ -176,27 +201,8 @@ export function IconWorkspace({ g }: { g: Gallery }) {
 
   return (
     <div className="icon-workspace flex flex-col">
-      <div className="workspace-intro flex shrink-0 items-center justify-between gap-5 px-5 py-6 lg:px-7">
-        <div>
-          <div className="mb-1.5 flex items-center gap-2 text-xs font-medium text-fg-muted"><span className="h-1.5 w-1.5 rounded-full bg-accent" />YOUR CREATIVE WORKSPACE</div>
-          <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.04em] sm:text-[29px]">Small icons. Big personality<span className="text-fg-accent">.</span></h1>
-          <p className="mt-1.5 text-[13px] text-fg-muted">Find your icon, make it yours, and bring it to life.</p>
-        </div>
-        <div className="hidden items-center gap-2 sm:flex" aria-label="Icon workflow">
-          {([{ label: "Browse", icon: Search, tab: null }, { label: "Customize", icon: Settings2, tab: "appearance" }, { label: "Export", icon: Code2, tab: "code" }] as const).map((step, index) => (
-            <React.Fragment key={step.label}>
-              {index > 0 && <ChevronRight size={12} className="text-fg-subtle" />}
-              <button type="button" onClick={() => step.tab ? openModule(step.tab) : searchRef.current?.focus()}
-                className="flex min-h-10 items-center gap-2 rounded-lg px-2 text-xs text-fg-muted hover:bg-track hover:text-fg focus-visible:outline-none focus-visible:ring-2">
-                <span className={cn("flex h-6 w-6 items-center justify-center rounded-full", index === 0 ? "bg-accent-subtle text-fg-accent" : "border border-line")}><step.icon size={12} /></span>{step.label}
-              </button>
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-
-      <div className={cn("workspace-body flex min-h-0 flex-1 border-t border-line", !prefs.inspector && "inspector-hidden")}>
-        {prefs.categories && <aside className="category-rail hidden w-[202px] shrink-0 flex-col border-r border-line px-3 pb-3 pt-5 xl:flex" aria-label="Library categories">
+      <div className={cn("workspace-body flex min-h-0 flex-1", showInspector && "inspector-open")}>
+        {prefs.categories && <aside className="category-rail workspace-surface hidden w-[200px] shrink-0 flex-col px-2.5 pb-3 pt-4 lg:flex" aria-label="Library categories" aria-hidden={mobileInspector || undefined}>
           <div className="mb-3 flex items-center justify-between px-3"><span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-fg-muted">Library</span><Layers2 size={13} className="text-fg-muted" /></div>
           <button type="button" onClick={() => { clearFilters(); }} aria-pressed={!savedOnly && g.category === "All"}
             className={cn("category-button", !savedOnly && g.category === "All" && "category-active")}><LayoutGrid size={15} /><span>All icons</span><span className="category-count">{g.categories[0]?.count ?? "—"}</span></button>
@@ -208,11 +214,11 @@ export function IconWorkspace({ g }: { g: Gallery }) {
               return <button key={name} type="button" onClick={() => { g.setCategory(name); setSavedOnly(false); }} aria-pressed={g.category === name && !savedOnly} className={cn("category-button", g.category === name && !savedOnly && "category-active")}><CategoryIcon size={15} /><span className="truncate">{name}</span><span className="category-count">{count}</span></button>;
             })}
           </nav>
-          <div className="mt-5 rounded-xl border border-line bg-tile p-3.5"><div className="mb-2 flex items-center gap-2 text-xs font-medium"><Sparkles size={14} className="text-fg-accent" />Made to move</div><p className="text-xs leading-relaxed text-fg-muted">Hover an icon for a little inspiration. Select it to make it your own.</p></div>
+          <div className="mt-3 flex items-center gap-2 border-t border-line px-3 pb-1 pt-4 text-[11px] text-fg-muted"><Sparkles size={13} className="shrink-0 text-fg-accent" /><span>Hover to preview.<br />Select to make it yours.</span></div>
         </aside>}
 
-        <section className="flex min-w-0 flex-1 flex-col bg-tile/50" aria-label="Icon library">
-          <div className="flex shrink-0 flex-col gap-4 border-b border-line bg-app px-5 py-4">
+        <section className="workspace-library workspace-surface flex min-w-0 flex-1 flex-col" aria-label="Icon library" aria-hidden={mobileInspector || undefined}>
+          <div className="workspace-toolbar flex shrink-0 flex-col gap-3 border-b border-line px-4 py-3">
             <div className="flex items-center gap-3">
               <div className="relative flex min-w-0 flex-1 items-center">
                 <Search size={16} className="pointer-events-none absolute left-3 text-fg-muted" />
@@ -223,7 +229,7 @@ export function IconWorkspace({ g }: { g: Gallery }) {
                 <summary aria-label="Workspace setup" className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-[10px] border border-line-control text-fg-muted hover:bg-tile focus-visible:outline-none focus-visible:ring-2"><Settings2 size={17} /></summary>
                 <div className="absolute right-0 top-14 z-30 w-64 rounded-xl border border-line bg-raised p-3 shadow-raised">
                   <p className="px-2 pb-2 pt-1 text-sm font-semibold">Make room for your flow</p>
-                  {([{ key: "categories", label: "Category sidebar", Icon: PanelLeft }, { key: "inspector", label: "Inspector panel", Icon: PanelRight }, { key: "compact", label: "Compact grid", Icon: Grid2X2 }] as const).map(({ key, label, Icon }) => <label key={key} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-[13px] hover:bg-tile"><Icon size={15} className="text-fg-muted" /><span className="flex-1">{label}</span><input type="checkbox" checked={prefs[key]} onChange={(event) => setPrefs((p) => ({ ...p, [key]: event.target.checked }))} className="h-4 w-4 accent-accent" /></label>)}
+                  {([{ key: "categories", label: "Category sidebar", Icon: PanelLeft }, { key: "compact", label: "Compact grid", Icon: Grid2X2 }] as const).map(({ key, label, Icon }) => <label key={key} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-[13px] hover:bg-tile"><Icon size={15} className="text-fg-muted" /><span className="flex-1">{label}</span><input type="checkbox" checked={prefs[key]} onChange={(event) => setPrefs((p) => ({ ...p, [key]: event.target.checked }))} className="h-4 w-4 accent-accent" /></label>)}
                   <p className="px-2 pt-2 text-xs leading-relaxed text-fg-muted">Your setup is remembered on this device.</p>
                 </div>
               </details>
@@ -234,18 +240,18 @@ export function IconWorkspace({ g }: { g: Gallery }) {
                 <label className="sr-only" htmlFor="trigger-filter">Filter by motion trigger</label>
                 <select id="trigger-filter" value={g.trigger} onChange={(event) => g.setTrigger(event.target.value as TriggerFilter)} className="h-10 max-w-[130px] rounded-lg border border-line bg-app px-2 text-xs text-fg-muted focus-visible:outline-none focus-visible:ring-2"><option value="all">Any motion</option><option value="hover">On hover</option><option value="click">On click</option><option value="loop">Looping</option></select>
                 <Button variant="ghost" iconOnly aria-label={g.paused ? "Resume previews" : "Pause previews"} aria-pressed={g.paused} onClick={() => g.setPaused(!g.paused)}>{g.paused ? <Play size={15} /> : <Pause size={15} />}</Button>
-                {!prefs.inspector && prefs.categories && <Button variant="secondary" className="hidden xl:inline-flex" iconOnly aria-label="Show inspector" onClick={() => openModule(module)}><PanelRight size={16} /></Button>}
+                {icon && !showInspector && <Button variant="secondary" className="hidden lg:inline-flex" iconOnly aria-label="Show inspector" aria-controls="icon-inspector" aria-expanded={false} onClick={() => openModule(module)}><PanelRight size={16} /></Button>}
               </div>
             </div>
-              <div className={cn("flex items-center gap-2", prefs.categories && "xl:hidden")}>
+              <div className={cn("flex items-center gap-2", prefs.categories && "lg:hidden")}>
               <label className="sr-only" htmlFor="category-filter">Category</label><select id="category-filter" value={g.category} onChange={(event) => { g.setCategory(event.target.value); setSavedOnly(false); }} className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-app px-3 text-xs">{g.categories.map(({ name, count }) => <option key={name} value={name}>{name === "All" ? "All categories" : name} · {count}</option>)}</select>
               <Button variant={savedOnly ? "primary" : "secondary"} iconOnly aria-label="Show saved icons" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}><Bookmark size={15} /></Button>
-              <Button variant="secondary" iconOnly aria-label="Open inspector" onClick={() => openModule(module)}><PanelRight size={15} /></Button>
+              <Button variant="secondary" iconOnly aria-label="Open inspector" aria-controls="icon-inspector" aria-expanded={showInspector} disabled={!icon} onClick={() => openModule(module)}><PanelRight size={15} /></Button>
             </div>
           </div>
 
           <div className="flex h-14 shrink-0 items-center justify-between gap-3 px-5">
-            <div className="flex min-w-0 items-baseline gap-2"><h2 className="truncate text-[13px] font-semibold">{savedOnly ? "Saved icons" : g.category === "All" ? "All icons" : g.category}</h2><span className="font-mono text-[11px] tabular-nums text-fg-muted" aria-live="polite">{g.loading ? "Loading…" : filtered.length.toLocaleString()}</span></div>
+            <div className="flex min-w-0 items-baseline gap-2"><h1 className="truncate text-[13px] font-semibold">{savedOnly ? "Saved icons" : g.category === "All" ? "All icons" : g.category}</h1><span className="font-mono text-[11px] tabular-nums text-fg-muted" aria-live="polite">{g.loading ? "Loading…" : filtered.length.toLocaleString()}</span></div>
             <span className="hidden text-[11px] text-fg-muted sm:block">Select to customize <span className="ml-1 text-fg-accent">↗</span></span>
             {(g.query || g.trigger !== "all" || g.category !== "All" || savedOnly) && <button type="button" onClick={clearFilters} className="min-h-10 text-xs text-fg-accent hover:underline">Reset filters</button>}
           </div>
@@ -260,12 +266,16 @@ export function IconWorkspace({ g }: { g: Gallery }) {
           <div className="flex h-10 shrink-0 items-center justify-between border-t border-line bg-app px-5 text-[10px] text-fg-muted"><span>{g.loading ? "Getting things ready" : `${Math.min(limit, filtered.length)} of ${filtered.length.toLocaleString()} icons`}</span><span className="hidden items-center gap-1.5 sm:flex"><kbd className="shortcut-key">J</kbd><kbd className="shortcut-key">K</kbd> to explore<span className="mx-2 text-fg-subtle">·</span>Hover to preview</span></div>
         </section>
 
-        {mobileInspector && <button className="inspector-backdrop fixed inset-0 z-40 bg-inverted/30 lg:hidden" aria-label="Close inspector backdrop" onClick={() => setMobileInspector(false)} />}
-        {(prefs.inspector || mobileInspector) && <aside ref={inspectorRef} role={mobileInspector ? "dialog" : undefined} aria-modal={mobileInspector || undefined} aria-label="Icon inspector" className={cn("workspace-inspector min-h-0 w-[344px] shrink-0 flex-col border-l border-line bg-app", mobileInspector ? "mobile-inspector flex" : "hidden lg:flex")}>
-          <div className="flex h-[61px] shrink-0 items-center justify-between border-b border-line px-5"><span className="flex items-center gap-2 text-[13px] font-semibold"><Settings2 size={15} className="text-fg-muted" />Inspector</span><div className="flex items-center gap-1"><span className="rounded-md bg-accent-subtle px-2 py-1 text-[10px] font-medium text-fg-accent">Live preview</span><Button variant="ghost" iconOnly aria-label="Close inspector" className="close-inspector" onClick={() => { setMobileInspector(false); setPrefs((p) => ({ ...p, inspector: false })); }}><X size={14} /></Button></div></div>
+        <AnimatePresence initial={false}>
+          {mobileInspector && <motion.button key="inspector-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.18 }} className="inspector-backdrop fixed inset-0 z-40 bg-inverted/30 lg:hidden" aria-label="Close inspector backdrop" tabIndex={-1} onClick={closeInspector} />}
+        </AnimatePresence>
+        <div className="workspace-inspector-slot">
+        <AnimatePresence initial={false}>
+        {showInspector && <motion.aside key="inspector" ref={inspectorRef} id="icon-inspector" initial={{ x: reducedMotion ? 0 : 32, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: reducedMotion ? 0 : 24, opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }} role={mobileInspector ? "dialog" : undefined} aria-modal={mobileInspector || undefined} aria-label="Icon inspector" className={cn("workspace-inspector workspace-surface flex min-h-0 flex-col", mobileInspector && "mobile-inspector")}>
+          <div className="flex h-[53px] shrink-0 items-center justify-between border-b border-line px-4"><span className="flex items-center gap-2 text-xs font-semibold"><Settings2 size={14} className="text-fg-muted" />Customize</span><div className="flex items-center gap-1"><span className="rounded-md bg-accent-subtle px-2 py-1 text-[10px] font-medium text-fg-accent">Live preview</span><Button variant="ghost" iconOnly aria-label="Close inspector" className="close-inspector" onClick={closeInspector}><X size={14} /></Button></div></div>
           {icon ? <>
             <div className="min-h-0 flex-1 overflow-y-auto">
-              <div className="p-5 pb-4">
+              <div className="p-4 pb-3">
                 <div className="mb-4 flex items-start justify-between gap-2"><div className="min-w-0"><h2 className="truncate text-lg font-semibold tracking-tight">{icon.name}</h2><p className="mt-0.5 text-xs text-fg-muted">{icon.category}<span className="mx-1.5">/</span>{g.variant}</p></div><Button variant="ghost" iconOnly aria-label={`${saved.includes(icon.id) ? "Unsave" : "Save"} selected icon`} aria-pressed={saved.includes(icon.id)} onClick={() => toggleSaved(icon.id)}><Bookmark size={17} className={saved.includes(icon.id) ? "fill-current text-fg-accent" : ""} /></Button></div>
                 <IconPreview key={`${icon.id}/${g.variant}`} icon={icon} variant={g.variant} spec={spec} size={size} stroke={stroke} color={color} paused={g.paused} highlight={highlight} />
                 <div className="mt-3 flex items-center justify-between text-[10px] text-fg-muted"><span className="flex items-center gap-1.5"><span className="h-1 w-1 rounded-full bg-accent" />{spec ? spec.trigger === "hover" ? "Hover to bring it to life" : spec.trigger === "click" ? "Click to bring it to life" : spec.trigger === "loop" ? "A little motion, on repeat" : "Plays when mounted" : "Static icon"}</span><span>{icon.variants[g.variant]?.pathCount} paths</span></div>
@@ -302,7 +312,9 @@ export function IconWorkspace({ g }: { g: Gallery }) {
               <p role="status" className={cn("text-center text-[10px]", copyError ? "text-danger" : "text-fg-muted")}>{copyError || (copied ? "Ready to make something great." : format === "react" ? "React + Motion · All settings included" : "Static SVG · All appearance settings included")}</p>
             </div>
           </> : <div className="workspace-empty"><MousePointer2 size={24} /><p>{g.loading ? "Preparing your preview…" : "Select an icon to make it yours."}</p></div>}
-        </aside>}
+        </motion.aside>}
+        </AnimatePresence>
+        </div>
       </div>
     </div>
   );

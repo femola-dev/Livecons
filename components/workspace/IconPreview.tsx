@@ -25,7 +25,7 @@ export function IconPreview({ icon, variant, spec, size, stroke, color, paused, 
   }, [spec, paused]);
   const data = icon.variants[variant]!;
   return (
-    <div className="workspace-preview canvas-dots relative flex h-[210px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line"
+    <div className="workspace-preview canvas-dots relative flex h-[168px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line"
       onMouseEnter={() => { if (spec?.trigger === "hover") play(); }} onMouseLeave={() => { if (spec?.trigger === "hover") ref.current?.stopAnimation(); }}>
       <span className="absolute left-3 top-3 rounded-md border border-line bg-app px-2 py-1 font-mono text-[10px] text-fg-muted">PREVIEW · 3×</span>
       <button type="button" aria-label={`Preview ${icon.name} animation`} onClick={play} className="rounded-lg p-5 focus-visible:outline-none focus-visible:ring-2" style={{ color }}>
