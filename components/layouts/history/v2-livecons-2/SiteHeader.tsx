@@ -1,0 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Sparkles } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { ThemeToggle } from "@/components/ui/Theme";
+
+const NAV = [
+  { href: "/", label: "Gallery", match: (p: string) => p === "/" || p.startsWith("/icon/") },
+  { href: "/review", label: "Review", match: (p: string) => p.startsWith("/review") },
+  { href: "/ingest", label: "Ingest", match: (p: string) => p.startsWith("/ingest") },
+];
+
+export function SiteHeader() {
+  const pathname = usePathname() ?? "/";
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-app">
+      <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 justify-self-start rounded-lg focus-visible:outline-none focus-visible:ring-2"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-fg-on-accent">
+            <Sparkles className="h-4 w-4" />
+          </span>
+          <span className="text-base font-semibold tracking-tight text-fg">Livecons</span>
+        </Link>
+
+        <nav aria-label="Primary" className="flex h-16 items-stretch gap-6">
+          {NAV.map((item) => {
+            const active = item.match(pathname);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "-mb-px flex items-center border-b-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2",
+                  active ? "border-accent text-fg" : "border-transparent text-fg-muted hover:text-fg"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2 justify-self-end">
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeProvider, themeInitScript } from "@/components/ui/Theme";
+import { HomeHeaderGate, UiHistoryProvider } from "@/components/layouts/history/UiHistoryProvider";
 
 // UI font: Strichpunkt Sans, self-hosted from Google Fonts in public/fonts (see globals.css).
 // next@14's next/font/google list predates it, so it's declared with @font-face instead.
+// Inter only styles the recorded 8617c9b–4600e7f UIs (components/layouts/history), so it is not preloaded.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={mono.variable} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <link
           rel="preload"
@@ -28,8 +31,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen bg-app font-sans text-fg antialiased">
         <ThemeProvider>
-          <SiteHeader />
-          <main>{children}</main>
+          <UiHistoryProvider>
+            <HomeHeaderGate>
+              <SiteHeader />
+            </HomeHeaderGate>
+            <main>{children}</main>
+          </UiHistoryProvider>
         </ThemeProvider>
       </body>
     </html>
