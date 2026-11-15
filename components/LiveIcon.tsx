@@ -17,7 +17,7 @@ import type { MotionPart, MotionSpec } from "@/lib/motion/types";
 import type { SemanticPath } from "@/lib/types";
 
 /** The path fields the renderer needs. */
-export type RenderPath = Pick<SemanticPath, "id" | "d" | "fill" | "stroke" | "strokeWidth">;
+export type RenderPath = Pick<SemanticPath, "id" | "d" | "fill" | "stroke" | "strokeWidth" | "strokeLinecap" | "strokeLinejoin" | "fillRule">;
 
 export interface LiveIconHandle {
   startAnimation: () => void;
@@ -148,8 +148,9 @@ export const LiveIcon = forwardRef<LiveIconHandle, LiveIconProps>(function LiveI
       fill: p.fill || "none",
       stroke: p.stroke || (p.fill && p.fill !== "none" ? "none" : "currentColor"),
       strokeWidth: sw,
-      strokeLinecap: "round" as const,
-      strokeLinejoin: "round" as const,
+      strokeLinecap: p.strokeLinecap ?? "round",
+      strokeLinejoin: p.strokeLinejoin ?? "round",
+      fillRule: p.fillRule,
     };
     if (variants && part) {
       return (

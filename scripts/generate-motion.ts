@@ -29,7 +29,7 @@ for (const icon of getAllIcons()) {
       name: icon.name,
       category: icon.category,
       variant,
-      paths: data.paths.map((p) => ({ id: p.id, d: p.d })),
+      paths: data.paths,
     });
     bySource.set(spec.source!, (bySource.get(spec.source!) ?? 0) + 1);
     if (!dry) saveSpec(spec);

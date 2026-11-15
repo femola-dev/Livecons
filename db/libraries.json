@@ -1,7 +1,7 @@
 [
   {
     "id": "livecons",
-    "name": "Livecons",
+    "name": "Universal Icons",
     "description": "Production animated icon library with Lined & Filled motion styles",
     "categories": [
       "Brand",
@@ -22,6 +22,6 @@
       "Filled"
     ],
     "iconCount": 541,
-    "createdAt": "2026-11-09T22:52:03.670Z"
+    "createdAt": "2026-11-15T04:46:34.919Z"
   }
 ]

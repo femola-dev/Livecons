@@ -99,9 +99,43 @@ export function measurePath(id: string, d: string): PathGeometry {
       x = e[0];
       y = e[1];
     } else if (C === "A") {
-      // rx ry rot large sweep x y — endpoints are enough for bounds at icon scale.
-      i += 5;
-      lineTo(next() + ox, next() + oy);
+      // SVG endpoint-to-center conversion. Arcs need their extrema, not just their
+      // endpoints: a bell's arch or a circle can otherwise get a pivot at its base.
+      let rx = Math.abs(next()), ry = Math.abs(next());
+      const phi = next() * Math.PI / 180, large = next(), sweep = next();
+      const ex = next() + ox, ey = next() + oy;
+      if (!rx || !ry || (x === ex && y === ey)) { lineTo(ex, ey); continue; }
+      const cos = Math.cos(phi), sin = Math.sin(phi);
+      const xp = cos * (x - ex) / 2 + sin * (y - ey) / 2;
+      const yp = -sin * (x - ex) / 2 + cos * (y - ey) / 2;
+      const radiusScale = Math.sqrt(xp * xp / (rx * rx) + yp * yp / (ry * ry));
+      if (radiusScale > 1) { rx *= radiusScale; ry *= radiusScale; }
+      const numerator = rx * rx * ry * ry - rx * rx * yp * yp - ry * ry * xp * xp;
+      const denominator = rx * rx * yp * yp + ry * ry * xp * xp;
+      const k = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, numerator / denominator));
+      const cxp = k * rx * yp / ry, cyp = -k * ry * xp / rx;
+      const cx = cos * cxp - sin * cyp + (x + ex) / 2;
+      const cy = sin * cxp + cos * cyp + (y + ey) / 2;
+      const theta = Math.atan2((yp - cyp) / ry, (xp - cxp) / rx);
+      let delta = Math.atan2((-yp - cyp) / ry, (-xp - cxp) / rx) - theta;
+      if (sweep && delta < 0) delta += 2 * Math.PI;
+      if (!sweep && delta > 0) delta -= 2 * Math.PI;
+      const steps = Math.max(2, Math.ceil(Math.abs(delta) * 24 / Math.PI));
+      const fractions = Array.from({ length: steps }, (_, n) => (n + 1) / steps);
+      // Include exact X/Y extrema, even on rotated ellipses.
+      for (const angle of [Math.atan2(-ry * sin, rx * cos), Math.atan2(ry * cos, rx * sin)]) {
+        for (const candidate of [angle, angle + Math.PI]) {
+          let offset = ((candidate - theta) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+          if (delta < 0 && offset > 0) offset -= 2 * Math.PI;
+          const fraction = offset / delta;
+          if (fraction > 0 && fraction < 1) fractions.push(fraction);
+        }
+      }
+      for (const fraction of fractions.sort((a, b) => a - b)) {
+        const angle = theta + delta * fraction;
+        lineTo(cx + rx * cos * Math.cos(angle) - ry * sin * Math.sin(angle), cy + rx * sin * Math.cos(angle) + ry * cos * Math.sin(angle));
+      }
+      x = ex; y = ey;
     } else {
       i++; // unknown token; skip
     }

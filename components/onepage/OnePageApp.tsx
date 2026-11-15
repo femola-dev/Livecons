@@ -21,7 +21,7 @@ const VIEWS = [
   { value: "library" as const, label: "Library", icon: Icon.library, title: "Browse and customize (1)" },
   { value: "studio" as const, label: "Studio", icon: Icon.studio, title: "Tune one icon’s motion (2)" },
   { value: "review" as const, label: "Review", icon: Icon.review, title: "Approve motion across the pack (3)" },
-  { value: "import" as const, label: "Import", icon: Icon.importIcons, title: "Ingest and flagged icons (4)" },
+  { value: "import" as const, label: "Import", icon: Icon.importIcons, title: "Import SVG icon packs (4)" },
 ];
 
 /* ================================================================== Settings popover */
@@ -234,8 +234,7 @@ const paneReduced = { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opa
  * navigates and the selected icon, filters and unsaved motion edits follow you everywhere.
  *
  * Stability rules this shell enforces:
- * - Picking an icon never changes the layout. On desktop the inspector is a pinned dock that is
- *   already there (with an empty state); it opens and closes only when asked to.
+ * - Picking an icon opens the existing inspector dock on desktop or sheet on small screens.
  * - Docks change the centre's width on a spring that cannot overshoot, and the grid is told its
  *   final column count up front, so tiles re-flow once and glide rather than hopping per threshold.
  */
@@ -372,11 +371,11 @@ export function OnePageApp({ g }: { g: Gallery }) {
 
         {/* The root layout already provides <main>, so the centre surface is a labelled region. */}
         <section aria-label="Workspace" className="op-surface relative min-w-0 flex-1 overflow-hidden" aria-hidden={sheetOpen || undefined}>
+          <div hidden={view !== "import"} className="absolute inset-0"><ImportView s={s} g={g} /></div>
           <AnimatePresence mode="popLayout" initial={false} custom={s.direction}>
-            <motion.div key={gridView ? "grid" : view} custom={s.direction} variants={reduced ? paneReduced : pane} initial="enter" animate="center" exit="exit"
+            {view !== "import" && <motion.div key={gridView ? "grid" : view} custom={s.direction} variants={reduced ? paneReduced : pane} initial="enter" animate="center" exit="exit"
               transition={{ default: band, opacity: { duration: reduced ? 0 : 0.16 } }} className="absolute inset-0">
               {gridView ? <LibraryView g={g} s={s} searchRef={searchRef} cols={cols} />
-                : view === "import" ? <ImportView s={s} />
                 : icon ? <Stage g={g} s={s} icon={icon} />
                 : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
@@ -386,7 +385,7 @@ export function OnePageApp({ g }: { g: Gallery }) {
                       <Pressable tone="outline" onClick={() => { s.clearFilters(); s.setView("library"); }}><Icon.library size={14} />Go to Library</Pressable></>}
                   </div>
                 )}
-            </motion.div>
+            </motion.div>}
           </AnimatePresence>
         </section>
 

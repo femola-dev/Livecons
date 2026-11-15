@@ -55,7 +55,7 @@ function stateAt(part: MotionPart, t: number) {
 const icons = getAllIcons();
 let html = `<body style="margin:0;padding:12px;font:11px ui-monospace,monospace;color:#111;background:#fff">`;
 for (const q of args) {
-  const icon = icons.find(i => i.id === `livecons/${q}`);
+  const icon = icons.find(i => i.id === (q.split('/').length === 3 ? q : `livecons/${q}`));
   const data = icon?.variants[variant];
   const spec = icon && loadSpec(icon.id, variant);
   if (!icon || !data || !spec) { html += `<div>${q}: missing</div>`; continue; }
@@ -71,14 +71,14 @@ for (const q of args) {
       const draw = st ?? (root && RECIPES[root.recipe].pathLevel ? stateAt(root, t) : undefined);
       const stroke = path.stroke && path.stroke !== 'none';
       const dash = draw?.draws ? ` pathLength="1" stroke-dasharray="${Math.max(0, draw.pathLength)} 2" stroke-dashoffset="${-draw.pathOffset}"` : '';
-      const el = `<path d="${path.d}" fill="${path.fill && path.fill !== 'none' ? 'currentColor' : 'none'}" stroke="${stroke ? 'currentColor' : 'none'}" stroke-width="${path.strokeWidth ?? 1.5}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+      const el = `<path d="${path.d}" fill="${path.fill && path.fill !== 'none' ? path.fill : 'none'}" stroke="${stroke ? path.stroke : 'none'}" stroke-width="${path.strokeWidth ?? 1.5}" stroke-linecap="${path.strokeLinecap ?? 'round'}" stroke-linejoin="${path.strokeLinejoin ?? 'round'}" fill-rule="${path.fillRule ?? 'nonzero'}"${dash}/>`;
       return st ? `<g transform="${st.transform}" opacity="${st.opacity}">${el}</g>` : el;
     }).join('');
     const rs = root && stateAt(root, t);
     const inner = rs ? `<g transform="${rs.transform}" opacity="${rs.opacity}">${body}</g>` : body;
     cells.push(`<div style="position:relative;border:1px solid #eee"><svg viewBox="${data.viewBox}" width="64" height="64" style="overflow:visible;display:block">${inner}</svg><span style="position:absolute;left:2px;bottom:0;color:#c00;font-size:9px">${f * step}</span></div>`);
   }
-  html += `<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:140px">${q.split('/')[1]}<br><span style="color:#888">${spec.parts.map(p => p.recipe).join('+')}</span></div>${cells.join('')}</div>`;
+  html += `<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:140px">${icon.name}<br><span style="color:#888">${spec.parts.map(p => p.recipe).join('+')}</span></div>${cells.join('')}</div>`;
 }
 fs.writeFileSync(out, html + '</body>');
 console.log(`Wrote ${out}`);

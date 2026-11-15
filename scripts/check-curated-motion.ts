@@ -11,7 +11,7 @@ import { generateSpecComponent } from '../lib/codegen/spec';
 import { authorSpec, storyboards } from './curation/author';
 import type { IconStyle, MotionSpec } from '../lib/motion/types';
 
-const icons = getAllIcons();
+const icons = getAllIcons().filter((icon) => icon.library === "livecons");
 assert.equal(storyboards.size,icons.length,'Every icon has an explicit storyboard');
 let variants = 0, partCount = 0, curated = 0, originals = 0;
 const signatures = new Set<string>();

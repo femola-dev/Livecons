@@ -20,7 +20,7 @@ export interface AssignInput {
   name: string;
   category: string;
   variant: IconStyle;
-  paths: { id: string; d: string }[];
+  paths: { id: string; d: string; fill?: string; stroke?: string }[];
 }
 
 type Anchor = "center" | "top" | "bottom" | "left" | "right" | "bottom-left" | "top-left" | Point;
@@ -114,7 +114,8 @@ class Ctx {
   add(ids: string[] | "*", recipe: RecipeId, params: Record<string, ParamValue> = {}, opts: AddOptions = {}) {
     if (ids !== "*" && ids.length === 0) return this;
     // Drawing needs strokes; filled shapes get a pop instead.
-    if (recipe === "draw" && !this.lined) {
+    const targetPaths = ids === "*" ? this.input.paths : this.input.paths.filter((p) => ids.includes(p.id));
+    if (recipe === "draw" && (!this.lined || targetPaths.some((p) => p.stroke === "none" || (p.fill && p.fill !== "none")))) {
       recipe = "pop";
       params = {};
     }
@@ -661,7 +662,7 @@ const RULES: Rule[] = [
   },
   {
     id: "edit",
-    test: /pencil|\bpen\b|quill|edit|brush|eraser/,
+    test: /pencil|\bpen\b|quill|\bedit\b|brush|eraser/,
     apply: (c) => {
       if (/eraser/.test(c.name)) {
         c.add("*", "shake", { distance: 1.5 });

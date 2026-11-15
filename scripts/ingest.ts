@@ -10,7 +10,7 @@ import {
   IconVariantData,
   IngestionSummary,
 } from "../lib/types";
-import { saveLibraries, saveAllIcons, saveAllAnimations } from "../lib/db";
+import { getAllLibraries, getAllIcons, getAllAnimations, saveLibraries, saveAllIcons, saveAllAnimations } from "../lib/db";
 
 const WORKSPACE_ROOT = process.cwd();
 const PUBLIC_ICONS_DIR = path.join(WORKSPACE_ROOT, "public", "icons");
@@ -221,7 +221,7 @@ export function runIngestion(): IngestionSummary {
   // Create Library record
   const libraryRecord: Library = {
     id: "livecons",
-    name: "Livecons",
+    name: "Universal Icons",
     description: "Production animated icon library with Lined & Filled motion styles",
     categories: Array.from(categoriesSet).sort(),
     variants: ["Lined", "Filled"],
@@ -229,9 +229,9 @@ export function runIngestion(): IngestionSummary {
     createdAt: now,
   };
 
-  saveLibraries([libraryRecord]);
-  saveAllIcons(icons);
-  saveAllAnimations(animations);
+  saveLibraries([...getAllLibraries().filter((library) => library.id !== "livecons"), libraryRecord]);
+  saveAllIcons([...getAllIcons().filter((icon) => icon.library !== "livecons"), ...icons]);
+  saveAllAnimations({ ...Object.fromEntries(Object.entries(getAllAnimations()).filter(([id]) => !id.startsWith("livecons/"))), ...animations });
 
   // Write summary report
   const summaryPath = path.join(WORKSPACE_ROOT, "db", "last-ingestion-summary.json");

@@ -14,7 +14,7 @@ export type Prefs = { rail: boolean; inspector: boolean; compact: boolean; inspe
 
 export const INSPECTOR_MIN = 312;
 export const INSPECTOR_MAX = 460;
-const DEFAULT_PREFS: Prefs = { rail: true, inspector: true, compact: false, inspectorWidth: 348 };
+const DEFAULT_PREFS: Prefs = { rail: true, inspector: false, compact: false, inspectorWidth: 348 };
 const PREFS_KEY = "livecons.onepage.v1";
 const SAVED_KEY = "livecons.saved.v1"; // shared with the current workspace, so bookmarks carry over
 
@@ -35,8 +35,7 @@ export function useOnePage(g: Gallery) {
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
-  // Small screens only: the inspector is a sheet over the page. On desktop it is a pinned dock
-  // (prefs.inspector), so picking an icon never changes the layout.
+  // Small screens use a sheet; desktop uses the inspector dock (prefs.inspector).
   const [sheetOpen, setSheetOpen] = useState(false);
   // Bumped when the selection moves by keyboard or deep link, which is when the grid should follow it.
   const [stepNonce, setStepNonce] = useState(0);
@@ -64,7 +63,7 @@ export function useOnePage(g: Gallery) {
       if (p && typeof p === "object") {
         setPrefs({
           rail: p.rail !== false,
-          inspector: p.inspector !== false,
+          inspector: false, // Start closed on every visit, even if it was previously open.
           compact: p.compact === true,
           inspectorWidth: Math.min(INSPECTOR_MAX, Math.max(INSPECTOR_MIN, Number(p.inspectorWidth) || DEFAULT_PREFS.inspectorWidth)),
         });
@@ -189,14 +188,14 @@ export function useOnePage(g: Gallery) {
 
   const reviewCounts = useMemo(() => {
     const counts = { all: 0, auto: 0, reviewed: 0, custom: 0 };
-    for (const i of g.icons) {
+    for (const i of g.libraryIcons) {
       const spec = i.variants[g.variant] ? baseOf(i.id, g.variant) : null;
       if (!spec) continue;
       counts.all++;
       counts[spec.status]++;
     }
     return counts;
-  }, [g.icons, g.variant, baseOf]);
+  }, [g.libraryIcons, g.variant, baseOf]);
 
   const icon: IconMetadata | null = useMemo(() => list.find((i) => i.id === activeId) ?? null, [list, activeId]);
 
@@ -205,11 +204,13 @@ export function useOnePage(g: Gallery) {
     if (g.loading || !pendingIcon.current) return;
     const id = pendingIcon.current;
     pendingIcon.current = null;
-    if (g.icons.some((i) => i.id === id)) {
+    const target = g.icons.find((i) => i.id === id);
+    if (target) {
+      g.setLibrary(target.library);
       setActiveId(id);
       setStepNonce((n) => n + 1);
     }
-  }, [g.loading, g.icons]);
+  }, [g.loading, g.icons, g.setLibrary]);
 
   // Studio and Review always work on an icon; fall back to the first one in the list.
   useEffect(() => {
@@ -219,6 +220,7 @@ export function useOnePage(g: Gallery) {
 
   const select = useCallback((id: string) => {
     setActiveId(id);
+    setPrefs((p) => ({ ...p, inspector: true }));
     setSheetOpen(true);
   }, []);
 
@@ -248,6 +250,7 @@ export function useOnePage(g: Gallery) {
     (id: string, variant?: IconVariant) => {
       const target = g.icons.find((i) => i.id === id);
       if (!target) return;
+      if (target.library !== g.library) g.setLibrary(target.library);
       if (variant && target.variants[variant]) g.setVariant(variant);
       if (!list.some((i) => i.id === id)) {
         g.reset();
@@ -284,7 +287,7 @@ export function useOnePage(g: Gallery) {
     sheetOpen, setSheetOpen,
     status, setStatus, recipe, setRecipe, playbackRate, setPlaybackRate, reviewCounts,
     appearance, setAppearance,
-    list, clearFilters, filtersActive,
+    list, clearFilters, filtersActive, refreshLibrary: g.retry,
     baseOf, specOf, isModified, statusOf, editSpec, resetSpec, persist, openInStudio,
     toasts, toast,
   };

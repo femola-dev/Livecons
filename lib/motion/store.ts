@@ -1,4 +1,4 @@
-// Server-only: reads and writes MotionSpecs at db/motion/{variant}/{category}/{slug}.json.
+// Server-only. Livecons keeps its original paths; uploaded libraries are namespaced.
 
 import fs from "fs";
 import path from "path";
@@ -21,10 +21,15 @@ export function slugify(name: string): string {
 }
 
 function specFile(iconId: string, variant: IconStyle): string {
-  // iconId = "livecons/{category}/{name}"
-  const [, category, name] = iconId.split("/");
-  if (!category || !name) throw new Error(`Bad iconId: ${iconId}`);
-  const file = path.join(MOTION_DIR, variant, category, `${slugify(name)}.json`);
+  const [library, category, name, extra] = iconId.split("/");
+  if (!library || !category || !name || (library !== "livecons" && (!slugify(category) || !slugify(name))) || extra !== undefined ||
+      !/^[a-z0-9-]+$/.test(library) || !["Lined", "Filled"].includes(variant) ||
+      [category, name].some((part) => part === "." || part === ".." || /[\\\x00]/.test(part))) {
+    throw new Error(`Bad iconId: ${iconId}`);
+  }
+  const file = library === "livecons"
+    ? path.join(MOTION_DIR, variant, category, `${slugify(name)}.json`)
+    : path.join(MOTION_DIR, "libraries", library, variant, slugify(category), `${slugify(name)}.json`);
   if (!file.startsWith(MOTION_DIR + path.sep)) throw new Error(`Bad iconId: ${iconId}`);
   return file;
 }

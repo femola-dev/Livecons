@@ -75,8 +75,9 @@ export function generateSpecComponent(
     const attrs = [`d="${p.d}"`, `fill="${fill}"`, `stroke="${stroke}"`];
     if (stroke !== "none") {
       attrs.push(variant === "Filled" && p.strokeWidth !== undefined ? `strokeWidth={${p.strokeWidth}}` : `strokeWidth={strokeWidth}`);
-      attrs.push(`strokeLinecap="round"`, `strokeLinejoin="round"`);
+      attrs.push(`strokeLinecap="${p.strokeLinecap ?? "round"}"`, `strokeLinejoin="${p.strokeLinejoin ?? "round"}"`);
     }
+    if (p.fillRule) attrs.push(`fillRule="${p.fillRule}"`);
     const c = part && RECIPES[part.recipe].pathLevel ? compiled.get(part.id) : undefined;
     if (c && part) {
       return `${pad}<motion.path ${attrs.join(" ")} variants={reducedMotion ? REDUCED_MOTION_VARIANTS : ${c}} initial="normal" animate={controls} style={${originStyle(part)}} />`;

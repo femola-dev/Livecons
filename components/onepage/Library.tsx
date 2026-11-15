@@ -216,7 +216,7 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
   useEffect(() => {
     setLimit(PAGE);
     scrollRef.current?.scrollTo({ top: 0 });
-  }, [g.query, g.category, g.variant, g.trigger, s.savedOnly, s.status, s.recipe, review]);
+  }, [g.library, g.query, g.category, g.variant, g.trigger, s.savedOnly, s.status, s.recipe, review]);
 
   // Follow the selection only when it moved by keyboard or deep link. A click is already under the pointer.
   const activeIndex = s.list.findIndex((i) => i.id === s.activeId);
@@ -250,6 +250,16 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
       {/* Toolbar: one row in both views */}
       <div className="flex shrink-0 flex-col gap-2.5 border-b border-line px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex max-w-full shrink-0 items-center gap-2.5">
+            <span className="relative min-w-0">
+              <select aria-label="Icon pack" value={g.library} onChange={(e) => g.setLibrary(e.target.value)} disabled={g.loading || !g.libraries.length}
+                className="op-select !h-11 w-full max-w-[220px] appearance-none !rounded-xl !pl-3.5 !pr-9 font-medium disabled:opacity-60">
+                {g.libraries.length ? g.libraries.map((pack) => <option key={pack.id} value={pack.id}>{pack.name}</option>) : <option value="livecons">Universal Icons</option>}
+              </select>
+              <Icon.chevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted" />
+            </span>
+            <Segmented size="lg" label="Icon style" value={g.variant} onChange={g.setVariant} options={(["Lined", "Filled"] as const).map((style) => ({ value: style, label: style, disabled: g.libraries.find((pack) => pack.id === g.library)?.variants.includes(style) === false }))} />
+          </div>
           <label className="op-search relative flex h-11 min-w-[200px] flex-1 items-center rounded-xl border border-line-control bg-tile transition-[border-color,box-shadow,background-color] duration-200 focus-within:border-line-selected focus-within:bg-app focus-within:shadow-[0_0_0_4px_rgb(var(--lc-accent-rgb)/0.12)]">
             <Icon.search size={16} className="pointer-events-none absolute left-3.5 text-fg-muted" />
             <input ref={searchRef} type="search" aria-label="Search icons" placeholder={review ? "Search icons to review…" : "Search icons, categories, tags…"}
@@ -264,7 +274,6 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
               </Swap>
             </span>
           </label>
-          <Segmented size="lg" label="Icon style" value={g.variant} onChange={g.setVariant} options={[{ value: "Lined", label: "Lined" }, { value: "Filled", label: "Filled" }]} />
           {review ? (
             <>
               <Segmented size="lg" label="Playback speed" value={String(s.playbackRate)} onChange={(v) => s.setPlaybackRate(Number(v))}

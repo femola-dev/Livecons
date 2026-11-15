@@ -4,7 +4,7 @@ import { getAllIcons } from '../../lib/db';
 import { measurePath } from '../../lib/motion/geometry';
 const icons = getAllIcons();
 for (const q of process.argv.slice(2)) {
-  const icon = icons.find(i => i.id === `livecons/${q}`);
+  const icon = icons.find(i => i.id === (q.split('/').length === 3 ? q : `livecons/${q}`));
   if (!icon) { console.log('missing', q); continue; }
   for (const v of ['Lined', 'Filled'] as const) {
     const data = icon.variants[v];

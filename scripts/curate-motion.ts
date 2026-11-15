@@ -21,7 +21,7 @@ const refresh = process.argv.includes('--refresh');
 const STAMP = path.join(__dirname, 'curation', 'last-run.json');
 const lastRun: string | null = fs.existsSync(STAMP) ? JSON.parse(fs.readFileSync(STAMP, 'utf-8')).at : null;
 
-const icons = getAllIcons();
+const icons = getAllIcons().filter((icon) => icon.library === "livecons");
 const known = new Set(icons.map(icon=>icon.id));
 for (const id of storyboards.keys()) if (!known.has(id)) throw new Error(`Storyboard has no artwork: ${id}`);
 

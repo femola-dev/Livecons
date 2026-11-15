@@ -11,6 +11,7 @@ export interface RawExtractedPath {
   stroke?: string;
   strokeLinecap?: string;
   strokeLinejoin?: string;
+  fillRule?: "nonzero" | "evenodd";
 }
 
 export interface NormalizedSvgResult {

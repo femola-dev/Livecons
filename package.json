@@ -12,7 +12,8 @@
     "check:workspace": "node --import tsx scripts/check-workspace-export.ts",
     "motion:curate": "tsx scripts/curate-motion.ts",
     "motion:check": "tsx scripts/check-curated-motion.ts",
-    "motion:filmstrip": "tsx scripts/curation/filmstrip.ts"
+    "motion:filmstrip": "tsx scripts/curation/filmstrip.ts",
+    "check:import": "node --import tsx scripts/check-import.ts"
   },
   "dependencies": {
     "@central-icons-react/square-filled-radius-0-stroke-2": "^1.2.41",

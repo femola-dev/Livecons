@@ -223,7 +223,7 @@ export const ScrollArea = forwardRef<
 
 /* ------------------------------------------------------------------ small pieces */
 
-type GlyphPath = { id: string; d: string; fill?: string; stroke?: string; strokeWidth?: number };
+type GlyphPath = Pick<import("@/lib/types").SemanticPath, "id" | "d" | "fill" | "stroke" | "strokeWidth" | "strokeLinecap" | "strokeLinejoin" | "fillRule">;
 
 /** A library icon drawn as plain SVG, with no motion machinery. For long lists of thumbnails. */
 export function StaticGlyph({ paths, viewBox = "0 0 24 24", size }: { paths: GlyphPath[]; viewBox?: string; size: number }) {
@@ -231,7 +231,7 @@ export function StaticGlyph({ paths, viewBox = "0 0 24 24", size }: { paths: Gly
     <svg viewBox={viewBox} width={size} height={size} fill="none" aria-hidden>
       {paths.map((p) => (
         <path key={p.id} d={p.d} fill={p.fill || "none"} stroke={p.stroke || (p.fill && p.fill !== "none" ? "none" : "currentColor")}
-          strokeWidth={p.strokeWidth ?? (p.stroke ? 1.5 : undefined)} strokeLinecap="round" strokeLinejoin="round" />
+          strokeWidth={p.strokeWidth ?? (p.stroke ? 1.5 : undefined)} strokeLinecap={p.strokeLinecap ?? "round"} strokeLinejoin={p.strokeLinejoin ?? "round"} fillRule={p.fillRule} />
       ))}
     </svg>
   );

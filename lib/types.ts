@@ -20,6 +20,9 @@ export interface SemanticPath {
   strokeWidth?: number;
   fill?: string;
   stroke?: string;
+  strokeLinecap?: "butt" | "round" | "square";
+  strokeLinejoin?: "miter" | "round" | "bevel";
+  fillRule?: "nonzero" | "evenodd";
   role?: "body" | "accent" | "detail" | "line" | "badge";
   bbox?: {
     x: number;
@@ -102,6 +105,7 @@ export interface Library {
   variants: IconVariant[];
   iconCount: number;
   createdAt: string;
+  source?: "upload";
 }
 
 export interface IngestionSummary {
