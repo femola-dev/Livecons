@@ -1,4 +1,5 @@
 import { measurePath, unionBounds, type Bounds } from '../../lib/motion/geometry';
+import { pace, paceDelay } from '../../lib/motion/expressive';
 import { defaultParams } from '../../lib/motion/recipes';
 import type { IconMetadata } from '../../lib/types';
 import type { IconStyle, MotionPart, MotionSpec, ParamValue, Point, RecipeId } from '../../lib/motion/types';
@@ -26,8 +27,8 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
  * packs: gestures run ~0.9–1.3s, travel 20–35% of the icon, overshoot scale to ~1.15–1.3 and
  * tilt 12–30°. Storyboards keep their original, quieter numbers; this lifts them in one place
  * so the whole pack stays consistent. Every recipe also switches to its three-act keyframes.
+ * The tempo half of the lift (`pace`) lives in lib/motion/expressive, shared with pack import.
  */
-const pace = (duration: number) => r(clamp(duration * 1.9, 0.75, 1.3));
 function energize(recipe: RecipeId, p: Record<string, ParamValue>): Record<string, ParamValue> {
   const n = (k: string) => Number(p[k]);
   const out: Record<string, ParamValue> = { ...p };
@@ -92,7 +93,7 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
     // A whole-icon dim reads as nothing at icon size; a fused silhouette squashes and pops instead.
     if (recipe === 'fade' && ids === '*') { recipe = 'pop'; params = { amount: 0.07, squash: 0.05 }; }
     const energized = energize(recipe, { ...defaultParams(recipe), ...params });
-    parts.push({ id: `${verb}-${parts.length + 1}`, label: uniqueLabel, pathIds: ids, origin: pivot(ids, anchor), recipe, params: energized, transition: { type: 'easing', duration: pace(duration), ease: recipe === 'draw' ? OUT : EASE }, delay: r(Math.min(0.4, delay * 1.5)) });
+    parts.push({ id: `${verb}-${parts.length + 1}`, label: uniqueLabel, pathIds: ids, origin: pivot(ids, anchor), recipe, params: energized, transition: { type: 'easing', duration: pace(duration), ease: recipe === 'draw' ? OUT : EASE }, delay: paceDelay(delay) });
   };
   const expand = (): Group[] => groups.length > 1 ? groups : (primary === '*' ? allIds : primary).map(id => [id]);
   const ordered = (axis: 'x' | 'y' | 'area' = 'y', reverse = false) => expand().sort((a,b) => {

@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { getAllIcons, getAllLibraries } from "../db";
 import { labelPaths } from "../svg/labeler";
 import { autoSpec } from "../motion/assign";
+import { paceSpec } from "../motion/expressive";
 import { slugify } from "../motion/store";
 import type { IconMetadata, IconVariant, Library, SemanticPath } from "../types";
 import type { MotionSpec } from "../motion/types";
@@ -84,8 +85,9 @@ export function prepareImport(input: ImportRequest) {
       };
       icon.updatedAt = new Date().toISOString();
       icon.tags = Array.from(new Set([...(icon.tags ?? []), packName, category, ...name.toLowerCase().split(/\s+/)]));
-      // Shared name/geometry assignment creates a provisional per-icon gesture.
-      const motion = autoSpec({ id, name, category, variant, paths });
+      // The shared name/geometry assignment picks a per-icon gesture; it is then paced to the same
+      // expressive tempo as the curated Livecons pack, so imported icons do not move at half speed.
+      const motion = paceSpec(autoSpec({ id, name, category, variant, paths }));
       motion.intent = `Suggested motion for ${name}. Check path grouping and the final pose in Review before approving.`;
       motion.source = `import:${motion.source}`;
       specs.push(motion);
