@@ -42,6 +42,8 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
     window.addEventListener("op:replay", replay);
     return () => window.removeEventListener("op:replay", replay);
   }, []);
+  const copyTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
   useEffect(() => setCopied(false), [icon.id, variant, spec]);
 
   const code = useMemo(
@@ -54,7 +56,8 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
       await navigator.clipboard.writeText(code);
       setCopied(true);
       s.toast("Component copied");
-      window.setTimeout(() => setCopied(false), 1800);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
     } catch {
       s.toast("Clipboard unavailable", "warn");
     }
@@ -65,7 +68,14 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
   const at = s.list.findIndex((i) => i.id === icon.id);
   const stripReady = useRef(false);
   useEffect(() => {
-    strip.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced || !stripReady.current ? "auto" : "smooth" });
+    // Scroll the strip itself, not scrollIntoView, which would also nudge any clipped ancestor mid-transition.
+    const el = strip.current;
+    const current = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (el && current) {
+      const box = el.getBoundingClientRect();
+      const item = current.getBoundingClientRect();
+      el.scrollTo({ left: el.scrollLeft + (item.left - box.left) - (box.width - item.width) / 2, behavior: reduced || !stripReady.current ? "auto" : "smooth" });
+    }
     stripReady.current = true;
   }, [icon.id, reduced]);
   const otherStyle = variant === "Lined" ? "Filled" : "Lined";
@@ -85,7 +95,7 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
                 {icon.name}
               </motion.h1>
             </AnimatePresence>
-            <p className="truncate text-[11px] text-fg-muted" title={parityNote || undefined}>{icon.category}<span className="mx-1.5 text-fg-subtle">/</span>{data?.pathCount ?? 0} paths{parityNote && <span className="text-fg-subtle"> · {parityNote}</span>}</p>
+            <p className="truncate text-xs text-fg-muted" title={parityNote || undefined}>{icon.category}<span className="mx-1.5 text-fg-subtle">/</span>{data?.pathCount ?? 0} paths{parityNote && <span className="text-fg-subtle"> · {parityNote}</span>}</p>
           </div>
           {status && <span className="hidden sm:block"><StatusPill status={status} /></span>}
         </div>
@@ -95,7 +105,8 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
           <Segmented label="Stage view" value={tab} onChange={setTab} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code", icon: Icon.code }]} />
           <Pressable tone="primary" onClick={copy} disabled={!code}>
             <Swap id={copied ? "done" : "copy"}>{copied ? <Icon.check size={15} /> : <Icon.copy size={15} />}</Swap>
-            <span className="hidden sm:inline">{copied ? "Copied" : "Copy component"}</span>
+            {/* Both labels share one grid cell, so the button keeps its width and the header does not shift. */}
+            <span className="hidden sm:inline-grid"><span className={cn("col-start-1 row-start-1", copied && "invisible")}>Copy component</span><span className={cn("col-start-1 row-start-1 text-left", !copied && "invisible")}>Copied</span></span>
           </Pressable>
         </div>
       </div>
@@ -110,15 +121,15 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
               initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={band}>
               <Preview ref={preview} icon={icon} variant={variant} spec={spec} size={zoom} stroke={stroke} color={color} paused={g.paused}
                 highlight={hoverPart} showOrigin={hoverPart !== null} plain={plain} className="min-h-[300px] flex-1">
-                <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                  <Pressable iconOnly size="sm" tone="outline" aria-label="Previous icon (K)" onClick={() => s.step(-1)}><Icon.chevronLeft size={14} /></Pressable>
-                  <Pressable iconOnly size="sm" tone="outline" aria-label="Next icon (J)" onClick={() => s.step(1)}><Icon.chevronRight size={14} /></Pressable>
+                <div className="absolute left-2 top-2 flex items-center gap-1.5">
+                  <Pressable iconOnly size="sm" tone="outline" className="rounded-lg" aria-label="Previous icon (K)" onClick={() => s.step(-1)}><Icon.chevronLeft size={14} /></Pressable>
+                  <Pressable iconOnly size="sm" tone="outline" className="rounded-lg" aria-label="Next icon (J)" onClick={() => s.step(1)}><Icon.chevronRight size={14} /></Pressable>
                   <span className="ml-1 hidden font-mono text-[10px] tabular-nums text-fg-muted sm:inline">{at + 1} / {s.list.length}</span>
                 </div>
-                <div className="absolute right-3 top-3 flex items-center gap-1.5">
-                  <Pressable size="sm" tone="outline" onClick={() => preview.current?.replay()}><Icon.replay size={13} />Replay<Kbd>Space</Kbd></Pressable>
+                <div className="absolute right-2 top-2 flex items-center gap-1.5">
+                  <Pressable size="sm" tone="outline" className="rounded-lg" onClick={() => preview.current?.replay()}><Icon.replay size={13} />Replay<Kbd>Space</Kbd></Pressable>
                 </div>
-                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-end gap-1.5">
+                <div className="absolute inset-x-2 bottom-2 flex flex-wrap items-end gap-1.5">
                   {spec.parts.map((part) => (
                     <span key={part.id} tabIndex={0} onMouseEnter={() => setHoverPart(part.id)} onMouseLeave={() => setHoverPart(null)} onFocus={() => setHoverPart(part.id)} onBlur={() => setHoverPart(null)}
                       className={cn("cursor-default rounded-lg border bg-raised px-2 py-1 text-[11px] text-fg shadow-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",

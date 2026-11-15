@@ -59,6 +59,7 @@ export const RailHeading = ({ children, first }: { children: React.ReactNode; fi
 /** Left module: where you are in the library. In Review it also carries the approval filters. */
 export function Rail({ g, s }: { g: Gallery; s: OnePage }) {
   const review = s.view === "review";
+  const { settle } = useSprings();
   const activeKey = s.savedOnly ? "saved" : g.category === "All" ? "all" : g.category;
   const statuses: StatusFilter[] = ["all", "auto", "custom", "reviewed"];
   return (
@@ -74,7 +75,7 @@ export function Rail({ g, s }: { g: Gallery; s: OnePage }) {
         <AnimatePresence initial={false}>
           {review && (
             <motion.div key="status" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 380, damping: 36 }} className="overflow-hidden">
+              transition={settle} className="overflow-hidden">
               <RailHeading>Approval</RailHeading>
               {statuses.map((key) => (
                 <RailItem key={key} group="status" active={s.status === key} label={key === "all" ? "Every status" : statusMeta(key).label}
@@ -113,6 +114,9 @@ type TileProps = {
 const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, status, rate, index, cols, onSelect, onOpen, onSave, register }: TileProps) {
   const ref = useRef<LiveIconHandle>(null);
   const [hover, setHover] = useState(false);
+  // The face lifts for a pointer only. Keyboard focus plays the icon too, but the focus ring is on
+  // the static hit area, so a lifted face would sit 2px above its own ring.
+  const [lift, setLift] = useState(false);
   const [pressed, setPressed] = useState(false);
   const { tap, glide, band, reduced } = useSprings();
   const data = icon.variants[variant];
@@ -137,13 +141,13 @@ const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, 
       layoutDependency={cols}
       transition={{ layout: glide }}
       className="op-tile group relative min-w-0"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => { setHover(false); setPressed(false); }}
+      onMouseEnter={() => { setHover(true); setLift(true); }}
+      onMouseLeave={() => { setHover(false); setLift(false); setPressed(false); }}
       onFocus={() => setHover(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false); }}
     >
       <motion.div className="op-tile-face pointer-events-none absolute inset-0 flex flex-col" style={{ animationDelay: `${Math.min(index % PAGE, 14) * 8}ms` }}
-        initial={false} animate={{ y: hover && !pressed && !reduced ? -2 : 0, scale: pressed ? 0.96 : 1 }} transition={tap}>
+        initial={false} animate={{ y: lift && !pressed && !reduced ? -2 : 0, scale: pressed ? 0.96 : 1 }} transition={tap}>
         <motion.span layout={!reduced} layoutDependency={cols} transition={{ layout: glide }} style={{ borderRadius: 14 }}
           className={cn("absolute inset-0 border transition-colors duration-150", selected ? "border-transparent bg-accent-subtle" : "border-line bg-app group-hover:border-line-hover group-hover:shadow-xs")} />
         {selected && <motion.span layoutId="op-selection" transition={glide} style={{ borderRadius: 14 }} className="absolute inset-0 ring-2 ring-inset ring-accent" />}
@@ -157,7 +161,7 @@ const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, 
         onPointerDown={() => setPressed(true)} onPointerUp={() => setPressed(false)} onPointerCancel={() => setPressed(false)}
         className="absolute inset-0 rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" />
       <button type="button" aria-label={`${saved ? "Remove" : "Save"} ${icon.name}`} aria-pressed={saved} onClick={() => onSave(icon.id)}
-        className={cn("op-tile-save absolute right-0.5 top-0.5 z-10 flex h-9 w-9 items-center justify-center rounded-lg transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        className={cn("op-tile-save absolute right-0.5 top-0.5 z-10 flex h-9 w-9 items-center justify-center rounded-xl transition-opacity after:absolute after:-inset-0.5 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
           saved ? "text-fg-accent" : "text-fg-subtle opacity-0 hover:text-fg group-focus-within:opacity-100 group-hover:opacity-100")}>
         <motion.span key={String(saved)} className="relative inline-flex" initial={saved && !reduced ? { scale: 0.3, rotate: -18 } : false} animate={{ scale: 1, rotate: 0 }} transition={band}>
           <Icon.bookmark size={14} />
@@ -250,7 +254,7 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* Toolbar: one row in both views */}
-      <div className="flex shrink-0 flex-col gap-2.5 border-b border-line px-4 py-3">
+      <div className="flex shrink-0 flex-col gap-2.5 border-b border-line px-5 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex max-w-full shrink-0 items-center gap-2.5">
             <span className="relative min-w-0">
@@ -262,17 +266,17 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
             </span>
             <Segmented size="lg" label="Icon style" value={g.variant} onChange={g.setVariant} options={(["Lined", "Filled"] as const).map((style) => ({ value: style, label: style, disabled: g.libraries.find((pack) => pack.id === g.library)?.variants.includes(style) === false }))} />
           </div>
-          <label className="op-search relative flex h-11 min-w-[200px] flex-1 items-center rounded-xl border border-line-control bg-tile transition-[border-color,box-shadow,background-color] duration-200 focus-within:border-line-selected focus-within:bg-app focus-within:shadow-[0_0_0_4px_rgb(var(--lc-accent-rgb)/0.12)]">
+          <label className="relative flex h-11 min-w-[200px] flex-1 items-center rounded-xl border border-line-control bg-tile transition-[border-color,box-shadow,background-color] duration-200 focus-within:border-line-selected focus-within:bg-app focus-within:shadow-[0_0_0_4px_rgb(var(--lc-accent-rgb)/0.12)]">
             <Icon.search size={16} className="pointer-events-none absolute left-3.5 text-fg-muted" />
             <input ref={searchRef} type="search" aria-label="Search icons" placeholder={review ? "Search icons to review…" : "Search icons, categories, tags…"}
               value={g.query} onChange={(e) => g.setQuery(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Escape") { if (g.query) g.setQuery(""); else e.currentTarget.blur(); e.stopPropagation(); } }}
-              className="h-full w-full rounded-xl bg-transparent pl-10 pr-14 text-[13px] outline-none placeholder:text-fg-muted" />
-            <span className="absolute right-2 flex items-center">
+              className="h-full w-full bg-transparent pl-10 pr-14 text-[13px] outline-none placeholder:text-fg-muted" />
+            <span className="absolute right-[5px] flex items-center">
               <Swap id={g.query ? "clear" : "hint"}>
                 {g.query
-                  ? <Pressable iconOnly size="sm" aria-label="Clear search" onClick={() => { g.setQuery(""); searchRef.current?.focus(); }}><Icon.close size={15} /></Pressable>
-                  : <span className="pr-1"><Kbd>⌘K</Kbd></span>}
+                  ? <Pressable iconOnly size="sm" className="rounded-md" aria-label="Clear search" onClick={() => { g.setQuery(""); searchRef.current?.focus(); }}><Icon.close size={15} /></Pressable>
+                  : <span className="pr-[7px]"><Kbd>⌘K</Kbd></span>}
               </Swap>
             </span>
           </label>
@@ -339,7 +343,7 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
       {/* Grid */}
       <ScrollArea ref={scrollRef} className="min-h-0 flex-1" contentClassName="px-5 pb-6" aria-busy={g.loading}>
         {g.loading ? (
-          <div className="op-grid" style={gridStyle} aria-label="Loading icons">
+          <div className={cn("op-grid", s.prefs.compact && "op-grid-compact")} style={gridStyle} aria-label="Loading icons">
             {Array.from({ length: 28 }, (_, i) => <div key={i} className="op-tile-skeleton rounded-[14px]" style={{ animationDelay: `${i * 40}ms` }} />)}
           </div>
         ) : g.error ? (

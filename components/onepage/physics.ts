@@ -37,8 +37,8 @@ export function useSprings() {
 }
 
 /**
- * The iOS rubber-band curve: movement past a limit is resisted more the further you pull,
- * and can never exceed `dimension * constant`.
+ * The iOS rubber-band curve: movement past a limit is resisted more the further you pull.
+ * `constant` is the initial slope; the result tends to `dimension`, so callers clamp `distance`.
  */
 export function rubberband(distance: number, dimension: number, constant = 0.55): number {
   if (dimension <= 0) return 0;
@@ -52,6 +52,25 @@ export function rubberClamp(value: number, min: number, max: number, constant = 
   if (value < min) return min + rubberband(value - min, range, constant);
   if (value > max) return max + rubberband(value - max, range, constant);
   return value;
+}
+
+// Overscroll is a hint that you reached the end, not a second scroll: MAX_OVER × STIFFNESS is the
+// hard ceiling in px (120 × 0.1 = 12), and RETAIN sets how much a held or coasting wheel builds up.
+const MAX_OVER = 120;
+const RETAIN = 0.6;
+const STIFFNESS = 0.1;
+
+/** True when a scrollable element between the wheel target and `root` can still move in this direction. */
+function innerScrollerTakes(target: Element | null, root: HTMLElement, axis: "x" | "y", delta: number): boolean {
+  for (let node = target; node && node !== root; node = node.parentElement) {
+    const max = axis === "y" ? node.scrollHeight - node.clientHeight : node.scrollWidth - node.clientWidth;
+    if (max <= 1) continue;
+    const overflow = getComputedStyle(node)[axis === "y" ? "overflowY" : "overflowX"];
+    if (overflow !== "auto" && overflow !== "scroll") continue;
+    const pos = axis === "y" ? node.scrollTop : node.scrollLeft;
+    if (delta < 0 ? pos > 0 : pos < max - 1) return true;
+  }
+  return false;
 }
 
 /**
@@ -80,21 +99,22 @@ export function useRubberScroll(
 
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return; // pinch-zoom
-      // A vertical wheel also drives a horizontal strip.
-      const delta = axis === "y" ? e.deltaY : Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      // Only input along the scroller's own axis counts (Shift + wheel is how a vertical wheel scrolls a strip).
+      const delta = axis === "y" ? e.deltaY : e.deltaX !== 0 ? e.deltaX : e.shiftKey ? e.deltaY : 0;
       const pos = axis === "y" ? el.scrollTop : el.scrollLeft;
       const max = axis === "y" ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
       const pastStart = pos <= 0 && delta < 0;
       const pastEnd = pos >= max - 1 && delta > 0;
-      if (!pastStart && !pastEnd) {
+      // Nothing to scroll means nothing to stretch; nor does a wheel that an inner scroller is still consuming.
+      if (max <= 1 || (!pastStart && !pastEnd) || innerScrollerTakes(e.target as Element | null, el, axis, delta)) {
         if (over !== 0) release();
         return;
       }
       // Leaky accumulator: a fading momentum tail relaxes the stretch instead of pinning it.
-      over = Math.max(-320, Math.min(320, over * 0.86 + delta));
+      over = Math.max(-MAX_OVER, Math.min(MAX_OVER, over * RETAIN + delta));
       playing?.stop();
       const size = axis === "y" ? el.clientHeight : el.clientWidth;
-      offset.set(-rubberband(over, size, 0.2));
+      offset.set(-rubberband(over, size, STIFFNESS));
       clearTimeout(idle);
       idle = setTimeout(release, 70);
     };

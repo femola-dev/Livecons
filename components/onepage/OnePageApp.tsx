@@ -61,7 +61,7 @@ function SettingsMenu({ s }: { s: OnePage }) {
       <AnimatePresence>
         {open && (
           <motion.div initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: -10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: -6 }} transition={band}
-            style={{ transformOrigin: "top right" }} className="absolute right-0 top-12 z-[60] w-[272px] rounded-2xl border border-line bg-raised p-2.5 shadow-raised">
+            style={{ transformOrigin: "top right" }} className="absolute right-0 top-12 z-[60] w-[272px] rounded-[20px] border border-line bg-raised p-2.5 shadow-raised">
             <p className="px-2 pb-1.5 pt-1 text-[13px] font-semibold">Make room for your flow</p>
             <Switch label="Category rail" icon={Icon.railToggle} checked={s.prefs.rail} onChange={(rail) => s.setPrefs((p) => ({ ...p, rail }))} />
             <Switch label="Inspector" icon={Icon.inspectorToggle} checked={s.prefs.inspector} onChange={(inspector) => s.setPrefs((p) => ({ ...p, inspector }))} />
@@ -114,7 +114,7 @@ function InspectorDock({ open, live, s, children }: { open: boolean; live: boole
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag.current) return;
     drag.current.raw = drag.current.width - (e.clientX - drag.current.x);
-    setDragWidth(rubberClamp(drag.current.raw, INSPECTOR_MIN, INSPECTOR_MAX, 0.35));
+    setDragWidth(rubberClamp(drag.current.raw, INSPECTOR_MIN, INSPECTOR_MAX, 0.15));
   };
   const onPointerUp = () => {
     if (!drag.current) return;
@@ -145,7 +145,7 @@ function InspectorDock({ open, live, s, children }: { open: boolean; live: boole
             <div role="separator" aria-orientation="vertical" aria-label="Resize inspector" aria-valuemin={INSPECTOR_MIN} aria-valuemax={INSPECTOR_MAX} aria-valuenow={Math.round(width)} tabIndex={0}
               onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onKeyDown={onKeyDown}
               className="group absolute inset-y-0 left-0 z-20 flex w-3 cursor-col-resize touch-none items-center justify-center focus-visible:outline-none">
-              <span className={cn("h-10 w-1 rounded-full transition-all duration-200 group-hover:h-16 group-hover:bg-accent group-focus-visible:h-16 group-focus-visible:bg-accent", dragWidth !== null ? "h-16 bg-accent" : "bg-transparent")} />
+              <span className={cn("h-10 w-1 rounded-full transition-[height,background-color] duration-200 group-hover:h-16 group-hover:bg-accent group-focus-visible:h-16 group-focus-visible:bg-accent", dragWidth !== null ? "h-16 bg-accent" : "bg-transparent")} />
             </div>
             {children}
           </motion.aside>
@@ -180,13 +180,13 @@ function InspectorSheet({ open, onClose, children }: { open: boolean; onClose: (
       {open && (
         <>
           <motion.button key="backdrop" type="button" tabIndex={-1} aria-label="Close inspector" onClick={onClose}
-            className="fixed inset-0 z-40 bg-inverted/30 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.2 }} />
+            className="fixed inset-0 z-[72] bg-black/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.2 }} />
           <motion.aside key="sheet" ref={sheet} role="dialog" aria-modal aria-label="Inspector"
-            className="op-surface fixed inset-x-2 bottom-2 top-[11dvh] z-50 flex flex-col overflow-hidden lg:hidden"
+            className="op-surface fixed inset-x-2 bottom-2 top-[11dvh] z-[74] flex flex-col overflow-hidden lg:hidden"
             initial={reduced ? { opacity: 0 } : { y: "104%" }} animate={{ y: 0, opacity: 1 }} exit={reduced ? { opacity: 0 } : { y: "104%" }} transition={open ? band : settle}
             drag="y" dragControls={controls} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.05, bottom: 0.7 }}
             onDragEnd={(_, info) => { if (info.offset.y > 130 || info.velocity.y > 650) onClose(); }}>
-            <div onPointerDown={(e) => controls.start(e)} className="flex h-6 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing" aria-hidden>
+            <div onPointerDown={(e) => controls.start(e)} className="flex h-8 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing" aria-hidden>
               <span className="h-1 w-10 rounded-full bg-line-hover" />
             </div>
             <div className="min-h-0 flex-1">{children}</div>
@@ -347,7 +347,7 @@ export function OnePageApp({ g }: { g: Gallery }) {
           </motion.span>
           <span className="hidden text-base font-semibold tracking-tight sm:block">Livecons</span>
         </div>
-        <nav aria-label="Workspace views" className="op-surface !rounded-2xl p-1">
+        <nav aria-label="Workspace views" className="op-surface !rounded-xl p-[3px]">
           <Segmented label="Workspace view" size="lg" className="!bg-transparent !p-0" iconOnlyBelow="md" value={view} onChange={(v: View) => s.setView(v)} options={VIEWS} />
         </nav>
         <div className="flex items-center justify-end gap-1">

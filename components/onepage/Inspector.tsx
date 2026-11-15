@@ -22,6 +22,8 @@ import { Kbd, Label, Pressable, ScrollArea, Segmented, StatusPill, Swap } from "
 import { useSprings } from "./physics";
 import { OWNER_MODE, type OnePage } from "./useOnePage";
 
+/** Header icon buttons are 32px on desktop and grow to 40px where the inspector is a touch sheet. */
+const TOUCH = "max-lg:h-10 max-lg:w-10";
 const holds = (spec: MotionSpec | null) => Boolean(spec?.parts.some((p) => RECIPES[p.recipe].hold));
 const TRIGGER_HINT: Record<MotionSpec["trigger"], string> = {
   hover: "Hover to bring it to life", click: "Click to bring it to life", loop: "A little motion, on repeat", mount: "Plays when it appears",
@@ -65,8 +67,8 @@ export const Preview = forwardRef<PreviewHandle, {
     >
       <motion.button type="button" aria-label={`Replay ${icon.name} animation`} onClick={play}
         key={`${icon.id}/${variant}`} initial={reduced ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={band}
-        whileTap={{ scale: 0.94 }}
-        className="rounded-2xl p-6 text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" style={color === "currentColor" ? undefined : { color }}>
+        whileTap={{ scale: 0.96 }}
+        className="rounded-xl p-2 text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" style={color === "currentColor" ? undefined : { color }}>
         {data && <LiveIcon ref={live} paths={data.paths} viewBox={data.viewBox} spec={spec} size={size} strokeWidth={variant === "Lined" ? stroke : undefined}
           highlightPartId={highlight} showOrigin={showOrigin} playbackRate={rate} />}
       </motion.button>
@@ -154,21 +156,21 @@ export function CustomizeInspector({ g, s, icon, onClose }: { g: Gallery; s: One
       <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-line pl-4 pr-2">
         <span className="flex items-center gap-2 text-xs font-semibold"><Icon.settings size={14} className="text-fg-muted" />Customize</span>
         <div className="flex items-center">
-          <Pressable iconOnly size="sm" aria-label={`${isSaved ? "Remove" : "Save"} ${icon.name}`} aria-pressed={isSaved} onClick={() => s.toggleSaved(icon.id)} className={isSaved ? "text-fg-accent" : undefined}>
+          <Pressable iconOnly size="sm" aria-label={`${isSaved ? "Remove" : "Save"} ${icon.name}`} aria-pressed={isSaved} onClick={() => s.toggleSaved(icon.id)} className={cn(TOUCH, isSaved && "text-fg-accent")}>
             <Swap id={isSaved ? "saved" : "save"}><Icon.bookmark size={15} /></Swap>
           </Pressable>
-          <Pressable iconOnly size="sm" aria-label="Close inspector" className="op-close-inspector" onClick={onClose}><Icon.close size={15} /></Pressable>
+          <Pressable iconOnly size="sm" aria-label="Close inspector" className={cn("op-close-inspector", TOUCH)} onClick={onClose}><Icon.close size={15} /></Pressable>
         </div>
       </div>
 
       <ScrollArea className="min-h-0 flex-1">
         <div className="p-4 pb-3">
           <div className="mb-3 min-w-0">
-            <h2 className="truncate text-lg font-semibold tracking-tight">{icon.name}</h2>
+            <h2 className="truncate text-base font-semibold tracking-tight">{icon.name}</h2>
             <p className="mt-0.5 text-xs text-fg-muted">{icon.category}<span className="mx-1.5 text-fg-subtle">/</span>{variant}<span className="mx-1.5 text-fg-subtle">/</span>{icon.variants[variant]?.pathCount} paths</p>
           </div>
-          <Preview icon={icon} variant={variant} spec={spec} size={Math.min(size * 3, 150)} stroke={stroke} color={color} paused={g.paused} highlight={highlight} className="h-[172px]">
-            <span className="pointer-events-none absolute left-3 top-3 rounded-md border border-line bg-app px-2 py-1 font-mono text-[10px] text-fg-muted">{size} px · 3×</span>
+          <Preview icon={icon} variant={variant} spec={spec} size={Math.min(size * 3, 150)} stroke={stroke} color={color} paused={g.paused} highlight={highlight} className="h-[172px] rounded-xl">
+            <span className="pointer-events-none absolute left-2 top-2 rounded border border-line bg-app px-2 py-1 font-mono text-[10px] text-fg-muted">{size} px · {size * 3 > 150 ? "fit" : "3×"}</span>
           </Preview>
           <div className="mt-2.5 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-fg-muted"><span className="h-1 w-1 shrink-0 rounded-full bg-accent" /><span className="truncate">{spec ? TRIGGER_HINT[spec.trigger] : "Static icon"}</span></span>
@@ -335,11 +337,11 @@ export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage;
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-[52px] shrink-0 items-center justify-between gap-2 border-b border-line pl-4 pr-2">
+      <div className={cn("flex h-[52px] shrink-0 items-center justify-between gap-2 border-b border-line pl-4", onClose ? "pr-2" : "pr-4")}>
         <span className="flex min-w-0 items-center gap-2 text-xs font-semibold"><Icon.tune size={14} className="shrink-0 text-fg-muted" /><span className="truncate">{review ? "Review" : "Tune motion"}</span></span>
         <div className="flex items-center gap-1">
           {status && <StatusPill status={status} />}
-          {onClose && <Pressable iconOnly size="sm" aria-label="Close panel" className="op-close-inspector" onClick={onClose}><Icon.close size={15} /></Pressable>}
+          {onClose && <Pressable iconOnly size="sm" aria-label="Close panel" className={cn("op-close-inspector", TOUCH)} onClick={onClose}><Icon.close size={15} /></Pressable>}
         </div>
       </div>
       <ScrollArea className="min-h-0 flex-1" contentClassName="p-4">
@@ -348,7 +350,7 @@ export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage;
             <h2 className="truncate text-base font-semibold tracking-tight">{icon.name}</h2>
             <p className="mt-0.5 text-xs text-fg-muted">{icon.category}<span className="mx-1.5 text-fg-subtle">/</span>{variant}<span className="mx-1.5 text-fg-subtle">/</span>{spec?.source ?? "hand-tuned"}</p>
             {spec?.intent && <p className="mt-3 text-[13px] leading-relaxed text-fg-muted">{spec.intent}</p>}
-            <Preview ref={preview} icon={icon} variant={variant} spec={spec} size={104} stroke={1.5} color="currentColor" rate={s.playbackRate} className="mt-3 h-[168px]" />
+            <Preview ref={preview} icon={icon} variant={variant} spec={spec} size={104} stroke={1.5} color="currentColor" rate={s.playbackRate} className="mt-3 h-[172px] rounded-xl" />
             <div className="mt-3 flex gap-2">
               {OWNER_MODE && (
                 <Pressable tone="primary" className="flex-1" onClick={approve} disabled={!spec}>
@@ -361,7 +363,7 @@ export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage;
           </div>
         )}
         {spec ? (
-          <motion.div key={`${icon.id}/${variant}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={band} className="op-dial">
+          <motion.div key={`${icon.id}/${variant}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={band} >
             <PanelBridge key={panelId} panelId={panelId} spec={spec} title={`${icon.name} · ${variant}`} ownerMode={OWNER_MODE}
               onChange={(next) => s.editSpec(next)} onAction={onAction} />
             <DialRoot mode="inline" theme={theme} productionEnabled />

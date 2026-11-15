@@ -88,13 +88,14 @@ function Artwork({ paths, spec, size, play, handle }: { paths: RenderPath[] | un
 /** One file in the review grid. Same tile as the Library, so an import looks like the library it is about to join. */
 function FileTile({ file, name, paths, selected, index, onSelect }: { file: ImportPreviewFile; name: string; paths: RenderPath[] | undefined; selected: boolean; index: number; onSelect: () => void }) {
   const [hover, setHover] = useState(false);
+  const [lift, setLift] = useState(false);
   const [pressed, setPressed] = useState(false);
   const { tap, glide, reduced } = useSprings();
   return (
-    <div data-key={file.key} className="op-tile group relative min-w-0" onMouseEnter={() => setHover(true)} onMouseLeave={() => { setHover(false); setPressed(false); }}
+    <div data-key={file.key} className="op-tile group relative min-w-0" onMouseEnter={() => { setHover(true); setLift(true); }} onMouseLeave={() => { setHover(false); setLift(false); setPressed(false); }}
       onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
       <motion.div className="op-tile-face pointer-events-none absolute inset-0 flex flex-col" style={{ animationDelay: `${Math.min(index, 14) * 8}ms` }}
-        initial={false} animate={{ y: hover && !pressed && !reduced ? -2 : 0, scale: pressed ? 0.96 : 1 }} transition={tap}>
+        initial={false} animate={{ y: lift && !pressed && !reduced ? -2 : 0, scale: pressed ? 0.96 : 1 }} transition={tap}>
         <span className={cn("absolute inset-0 rounded-[14px] border transition-colors duration-150", selected ? "border-transparent bg-accent-subtle" : file.error ? "border-warning/50 bg-app" : "border-line bg-app group-hover:border-line-hover group-hover:shadow-xs")} />
         {selected && <motion.span layoutId="op-import-selection" transition={glide} style={{ borderRadius: 14 }} className="absolute inset-0 ring-2 ring-inset ring-accent" />}
         {(file.error || file.category === "Uncategorized") && <span title={file.error ? "Needs attention" : "No use case yet"} className={cn("absolute left-3 top-3 h-1.5 w-1.5 rounded-full", file.error ? "bg-warning" : "bg-fg-subtle")} />}
@@ -297,7 +298,7 @@ export function ImportCentre({ d, s, cols, railVisible, onOpenPack }: { d: Impor
       </ScrollArea>
 
       {/* Footer: a status line on the left, the step's one main action on the right */}
-      <div className="flex h-14 shrink-0 items-center justify-end gap-3 border-t border-line px-4">
+      <div className="flex h-14 shrink-0 items-center justify-end gap-3 border-t border-line px-5">
         <span className="mr-auto hidden min-w-0 truncate pl-1 text-[11px] text-fg-muted lg:block">
           {d.result ? "Imported icons are marked Auto until you review them." : "Nothing is saved until you press Import."}
         </span>
@@ -349,7 +350,7 @@ function FileInspector({ d, file, source }: { d: ImportDraft; file: ImportPrevie
       <div>
         <button type="button" aria-label={`Replay ${d.displayName(file)} motion`} disabled={!!file.error} onClick={() => handle.current?.replay()}
           onMouseEnter={() => handle.current?.startAnimation()} onMouseLeave={() => handle.current?.stopAnimation()}
-          className="canvas-dots flex h-[172px] w-full items-center justify-center rounded-2xl border border-line text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none">
+          className="canvas-dots flex h-[172px] w-full items-center justify-center rounded-xl border border-line text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none">
           {file.error ? <Icon.warning size={28} className="text-warning" /> : <Artwork paths={d.artwork[file.key]} spec={file.motion ?? null} size={84} handle={handle} />}
         </button>
         <p className="mt-2 truncate text-[11px] text-fg-subtle" title={file.filename}>{file.filename}</p>
@@ -397,14 +398,14 @@ export function ImportInspector({ d, onClose }: { d: ImportDraft; onClose?: () =
   const file = !d.result && d.step === 2 ? d.selected : null;
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-line pl-4 pr-2">
+      <div className={cn("flex h-[52px] shrink-0 items-center justify-between border-b border-line pl-4", file || onClose ? "pr-2" : "pr-4")}>
         <span className="flex min-w-0 items-center gap-2 text-xs font-semibold">
           {file ? <Icon.tune size={14} className="shrink-0 text-fg-muted" /> : <Icon.info size={14} className="shrink-0 text-fg-muted" />}
           <span className="truncate">{file ? "File details" : "This import"}</span>
         </span>
         <div className="flex items-center">
-          {file && <Pressable iconOnly size="sm" aria-label="Back to the import summary" onClick={() => d.setSelectedKey(null)}><Icon.back size={15} /></Pressable>}
-          {onClose && <Pressable iconOnly size="sm" aria-label="Close panel" className="op-close-inspector" onClick={onClose}><Icon.close size={15} /></Pressable>}
+          {file && <Pressable iconOnly size="sm" className="max-lg:h-10 max-lg:w-10" aria-label="Back to the import summary" onClick={() => d.setSelectedKey(null)}><Icon.back size={15} /></Pressable>}
+          {onClose && <Pressable iconOnly size="sm" aria-label="Close panel" className="op-close-inspector max-lg:h-10 max-lg:w-10" onClick={onClose}><Icon.close size={15} /></Pressable>}
         </div>
       </div>
       <ScrollArea className="min-h-0 flex-1" contentClassName="p-4">
@@ -412,7 +413,7 @@ export function ImportInspector({ d, onClose }: { d: ImportDraft; onClose?: () =
           <motion.div key={file ? file.key : "summary"} initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}>
             {file && d.selectedSource ? <FileInspector d={d} file={file} source={d.selectedSource} /> : (
               <div className="space-y-5">
-                <div className="rounded-[14px] border border-line px-3.5 py-2.5">
+                <div className="rounded-xl border border-line px-3.5 py-2.5">
                   <Row label="Pack">{d.packName.trim() || <span className="font-normal text-fg-subtle">Not named yet</span>}</Row>
                   <Row label="Goes into">{d.libraryId ? "Existing pack" : "A new pack"}</Row>
                   <Row label="Default style">{d.style}</Row>

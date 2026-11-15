@@ -22,10 +22,11 @@ const TONES = {
   ghost: "text-fg-muted hover:bg-track hover:text-fg",
   outline: "border border-line-control bg-app text-fg shadow-xs hover:border-line-hover hover:bg-tile",
   primary: "bg-accent text-fg-on-accent hover:bg-accent-hover",
-  soft: "bg-accent-subtle text-fg-accent hover:brightness-[0.97]",
+  soft: "bg-accent-subtle text-fg-accent hover:brightness-[0.97] dark:hover:brightness-125",
 };
-const SIZES = { sm: "h-8 px-2.5 text-xs", md: "h-10 px-3.5 text-[13px]", lg: "h-11 px-4 text-[13px]" };
-const ICON_SIZES = { sm: "h-8 w-8", md: "h-10 w-10", lg: "h-11 w-11" };
+// Controls 44px tall share the 12px radius of the search field; smaller ones use 10px.
+const SIZES = { sm: "h-8 px-2.5 text-xs", md: "h-10 px-3.5 text-[13px]", lg: "h-11 rounded-xl px-4 text-[13px]" };
+const ICON_SIZES = { sm: "h-8 w-8", md: "h-10 w-10", lg: "h-11 w-11 rounded-xl" };
 
 /**
  * A button that squashes under the pointer and springs back. Every control in the UI uses it.
@@ -42,11 +43,11 @@ export const Pressable = forwardRef<HTMLButtonElement, PressableProps>(function 
       ref={ref}
       type={type}
       title={title ?? (iconOnly ? (props["aria-label"] as string | undefined) : undefined)}
-      whileTap={props.disabled ? undefined : { scale: iconOnly ? 0.9 : 0.96 }}
+      whileTap={props.disabled ? undefined : { scale: 0.96 }}
       transition={tap}
       className={cn(
         "op-press relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-medium",
-        "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45",
+        "transition-[color,background-color,border-color,filter] duration-150 disabled:pointer-events-none disabled:opacity-45",
         ring,
         TONES[tone],
         tone !== "plain" && (iconOnly ? ICON_SIZES[size] : SIZES[size]),
@@ -70,10 +71,10 @@ export function Swap({ id, children }: { id: string; children: React.ReactNode }
         <motion.span
           key={id}
           className="inline-flex"
-          initial={reduced ? false : { opacity: 0, scale: 0.4, rotate: -30, filter: "blur(3px)" }}
-          animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.4, rotate: 30, filter: "blur(3px)" }}
-          transition={{ type: "spring", stiffness: 600, damping: 30 }}
+          initial={reduced ? false : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+          transition={{ type: "spring", duration: 0.3, bounce: 0 }}
         >
           {children}
         </motion.span>
@@ -130,6 +131,9 @@ export function Segmented<T extends string>({
 }) {
   const group = useId();
   const { glide, tap } = useSprings();
+  // Concentric with the track: track radius minus its 3px padding. With the padding, a pill is
+  // 44px tall at lg and 40px at md, the same as the fields and buttons it sits beside.
+  const thumbRadius = size === "lg" ? "rounded-[9px]" : "rounded-[7px]";
   const hideLabel = iconOnlyBelow === "sm" ? "hidden sm:inline" : iconOnlyBelow === "md" ? "hidden md:inline" : iconOnlyBelow === "lg" ? "hidden lg:inline" : "";
   const onKey = (e: React.KeyboardEvent) => {
     const enabled = options.filter((o) => !o.disabled);
@@ -147,7 +151,7 @@ export function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKey}
-      className={cn(variant === "pill" ? "inline-flex rounded-xl bg-track p-[3px]" : "flex border-b border-line", className)}
+      className={cn(variant === "pill" ? cn("inline-flex bg-track p-[3px]", size === "lg" ? "rounded-xl" : "rounded-[10px]") : "flex border-b border-line", className)}
     >
       {options.map((o) => {
         const active = o.value === value;
@@ -168,8 +172,8 @@ export function Segmented<T extends string>({
             className={cn(
               "op-press relative flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-colors duration-150 disabled:opacity-40",
               ring,
-              variant === "pill" ? "rounded-[9px]" : "-mb-px rounded-t-md",
-              size === "sm" ? "h-8 px-2.5 text-xs" : size === "lg" ? "h-10 px-3.5 text-[13px]" : "h-9 px-3 text-xs",
+              variant === "pill" ? thumbRadius : "-mb-px rounded-t-md",
+              size === "sm" ? "h-8 px-2.5 text-xs" : size === "lg" ? "h-[38px] px-3.5 text-[13px]" : variant === "pill" ? "h-[34px] px-3 text-xs" : "h-9 px-3 text-xs",
               active ? (variant === "pill" ? "text-fg" : "text-fg-accent") : "text-fg-muted hover:text-fg"
             )}
           >
@@ -179,7 +183,7 @@ export function Segmented<T extends string>({
                 transition={glide}
                 className={cn(
                   "absolute",
-                  variant === "pill" ? "inset-0 rounded-[9px] bg-app shadow-thumb" : "inset-x-2 -bottom-px h-0.5 rounded-full bg-accent"
+                  variant === "pill" ? cn("inset-0 bg-app shadow-thumb", thumbRadius) : "inset-x-2 -bottom-px h-0.5 rounded-full bg-accent"
                 )}
               />
             )}
@@ -244,7 +248,7 @@ export const Kbd = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const Label = ({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) => (
-  <div className="mb-2.5 flex items-center justify-between text-xs font-medium">
+  <div className="mb-2 flex items-center justify-between text-[13px] font-medium">
     <span>{children}</span>
     {aside && <span className="font-mono text-[10px] font-normal text-fg-muted">{aside}</span>}
   </div>
