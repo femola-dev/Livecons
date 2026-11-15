@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Status/Pin",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12.25,
+        "y": 21.25
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 3,
+        "grow": 0,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1.045,
+        "ease": [
+          0.34,
+          1.3,
+          0.64,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:location",
+  "updatedAt": "2026-11-15T22:01:55.173Z",
+  "intent": "Suggested motion for Pin. Check path grouping and the final pose in Review before approving."
+}

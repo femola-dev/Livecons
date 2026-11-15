@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { CATEGORY_ICON, Icon, type IconType } from "./icons";
 import { Kbd, Pressable, ScrollArea, Segmented, Swap, Ticker, statusMeta, type StatusKey } from "./micro";
 import { useSprings } from "./physics";
+import { UseCaseName } from "./UseCaseName";
 import { OWNER_MODE, type OnePage, type StatusFilter } from "./useOnePage";
 
 const PAGE = 72;
@@ -85,10 +86,10 @@ export function Rail({ g, s }: { g: Gallery; s: OnePage }) {
           )}
         </AnimatePresence>
 
-        <RailHeading>Categories</RailHeading>
-        <nav aria-label="Categories">
+        <RailHeading>Use cases</RailHeading>
+        <nav aria-label="Use cases">
           {g.categories.filter((c) => c.name !== "All").map(({ name, count }) => (
-            <RailItem key={name} group="nav" active={activeKey === name} icon={CATEGORY_ICON[name] ?? Icon.shapes} label={name} count={count}
+            <RailItem key={name} group="nav" active={activeKey === name} icon={Object.hasOwn(CATEGORY_ICON, name) ? CATEGORY_ICON[name] : Icon.shapes} label={name} count={count}
               onClick={() => { g.setCategory(name); s.setSavedOnly(false); }} />
           ))}
         </nav>
@@ -308,6 +309,8 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
           <Pressable iconOnly tone={s.savedOnly ? "soft" : "outline"} aria-label="Show saved icons" aria-pressed={s.savedOnly} onClick={() => s.setSavedOnly(!s.savedOnly)}><Icon.bookmark size={15} /></Pressable>
         </div>
       </div>
+
+      {g.category !== "All" && g.libraries.find((p) => p.id === g.library)?.source === "upload" && <div className="px-5 pt-3"><UseCaseName g={g} s={s} /></div>}
 
       {/* Heading: fixed height; Review's extra controls sit on the right of it */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 px-5">

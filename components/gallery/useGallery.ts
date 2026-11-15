@@ -67,7 +67,7 @@ export function useGallery({ filterByLibrary = false }: { filterByLibrary?: bool
   }, [libraries]);
 
   const categories = useMemo(() => {
-    const counts: Record<string, number> = {};
+    const counts: Record<string, number> = Object.create(null);
     for (const i of libraryIcons) if (i.variants[variant]) counts[i.category] = (counts[i.category] || 0) + 1;
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     return [

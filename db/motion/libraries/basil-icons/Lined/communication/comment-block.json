@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Communication/Comment block",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 3.25,
+        "y": 20.75
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.12,
+        "squash": 0.08,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:chat",
+  "updatedAt": "2026-11-15T19:41:52.763Z",
+  "intent": "Suggested motion for Comment block. Check path grouping and the final pose in Review before approving."
+}

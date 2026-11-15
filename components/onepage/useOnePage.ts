@@ -171,6 +171,17 @@ export function useOnePage(g: Gallery) {
     [toast]
   );
 
+  // Category renames migrate IDs without losing bookmarks or unsaved studio edits.
+  const remapIconIds = (ids: Record<string, string>) => {
+    setSaved((all) => all.map((id) => ids[id] ?? id));
+    setActiveId((id) => id ? ids[id] ?? id : null);
+    const remap = (all: Record<string, MotionSpec>) => Object.fromEntries(Object.values(all).map((spec) => {
+      const iconId = ids[spec.iconId] ?? spec.iconId;
+      return [keyOf(iconId, spec.variant), { ...spec, iconId }];
+    }));
+    setStored(remap); setEdits(remap);
+  };
+
   /* ---- the working list */
   const list = useMemo(() => {
     let items = savedOnly ? g.filtered.filter((i) => saved.includes(i.id)) : g.filtered;
@@ -288,7 +299,7 @@ export function useOnePage(g: Gallery) {
     status, setStatus, recipe, setRecipe, playbackRate, setPlaybackRate, reviewCounts,
     appearance, setAppearance,
     list, clearFilters, filtersActive, refreshLibrary: g.retry,
-    baseOf, specOf, isModified, statusOf, editSpec, resetSpec, persist, openInStudio,
+    baseOf, specOf, isModified, statusOf, editSpec, resetSpec, persist, openInStudio, remapIconIds,
     toasts, toast,
   };
 }

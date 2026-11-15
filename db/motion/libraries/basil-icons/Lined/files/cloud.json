@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Files/Cloud",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 11.75
+      },
+      "recipe": "float",
+      "params": {
+        "distance": 1.75,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1.3,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:cloud",
+  "updatedAt": "2026-11-15T22:01:55.143Z",
+  "intent": "Suggested motion for Cloud. Check path grouping and the final pose in Review before approving."
+}

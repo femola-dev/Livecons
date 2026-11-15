@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Interface/Stack",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 9
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 1.5,
+        "grow": 0,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 15.25
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 1.5,
+        "grow": 0,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.105
+    },
+    {
+      "id": "part-3",
+      "label": "Part 3",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 19
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 1.5,
+        "grow": 0,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.21
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:layers",
+  "updatedAt": "2026-11-15T22:01:55.161Z",
+  "intent": "Suggested motion for Stack. Check path grouping and the final pose in Review before approving."
+}

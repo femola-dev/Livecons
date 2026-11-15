@@ -23,5 +23,37 @@
     ],
     "iconCount": 541,
     "createdAt": "2026-11-15T04:46:34.919Z"
+  },
+  {
+    "id": "basil-icons",
+    "name": "Basil Icons",
+    "source": "upload",
+    "categories": [
+      "Brands",
+      "Communication",
+      "Devices",
+      "Files",
+      "General",
+      "Interface",
+      "Media",
+      "Navigation",
+      "Status"
+    ],
+    "variants": [
+      "Lined"
+    ],
+    "iconCount": 249,
+    "createdAt": "2026-11-15T19:41:52.766Z",
+    "categoryAliases": {
+      "brands": "Brands",
+      "communication": "Communication",
+      "devices": "Devices",
+      "files": "Files",
+      "general": "General",
+      "interface": "Interface",
+      "media": "Media",
+      "navigation": "Navigation",
+      "status": "Status"
+    }
   }
 ]

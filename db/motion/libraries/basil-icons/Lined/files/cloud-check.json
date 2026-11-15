@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Files/Cloud check",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 11.75,
+        "y": 12.75
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.14,
+        "squash": 0.08,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.75,
+        "ease": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:check",
+  "updatedAt": "2026-11-15T22:01:55.136Z",
+  "intent": "Suggested motion for Cloud check. Check path grouping and the final pose in Review before approving."
+}

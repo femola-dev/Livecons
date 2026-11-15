@@ -26,14 +26,14 @@ async function main() {
     fs.writeFileSync("db/animations-registry.json", '{"preserve":true}');
     const legacy = '{"iconId":"livecons/Interface/Bell","status":"custom","marker":"original"}';
     fs.writeFileSync("db/motion/Lined/Interface/bell.json", legacy);
-    const input: ImportRequest = { packName: "Orbit Icons", style: "Lined", useCase: "auto", files: [
+    const input: ImportRequest = { packName: "Orbit Icons", style: "Lined", files: [
       { key: "a", filename: "Interface/bell.svg", svg: lined },
       { key: "b", filename: "credit-card.svg", svg: filled, variant: "Filled" },
       { key: "c", filename: "glyph-001.svg", svg: filled },
     ] };
     const prepared = prepareImport(input);
     assert.equal(prepared.preview.files.filter((f) => f.error).length, 0, JSON.stringify(prepared.preview.files));
-    assert.deepEqual(prepared.preview.files.map((f) => f.category), ["Interface", "Finance", "Uncategorized"]);
+    assert.deepEqual(prepared.preview.files.map((f) => f.category), ["Interface", "Uncategorized", "Uncategorized"]);
     assert.equal(getAllIcons().length, 1, "Preview must not persist anything");
     assert.ok(prepared.specs.every((s) => s.status === "auto" && s.source?.startsWith("import:")));
     assert.ok(!prepared.specs[1].source?.includes("rule:edit"), "Credit cards must not match the edit rule");
@@ -62,18 +62,73 @@ async function main() {
     assert.equal(loadSpec(bell.id, "Lined")!.intent, "owner edit", "Same-name icons in packs stay independent");
     assert.equal(fs.readFileSync("db/motion/Lined/Interface/bell.json", "utf8"), legacy);
     const before = fs.readFileSync("db/icons-registry.json", "utf8");
-    assert.throws(() => commitImport(input), /already exists/);
-    assert.throws(() => commitImport(addStyle), /already exist/);
+    const librariesSnapshot = fs.readFileSync("db/libraries.json", "utf8");
+    assert.equal(commitImport(input).skippedCount, 3);
+    assert.equal(commitImport(addStyle).skippedCount, 1);
     assert.equal(fs.readFileSync("db/icons-registry.json", "utf8"), before);
     const duplicate = prepareImport({ ...input, packName: "Duplicates", files: [input.files[0], { ...input.files[0], key: "dup" }] });
-    assert.ok(duplicate.preview.files[1].error?.includes("already exist"));
+    assert.equal(duplicate.preview.files[1].skipped, true);
     const collision = prepareImport({ ...input, packName: "Collisions", files: [{ ...input.files[0], name: "bell!" }, { ...input.files[0], key: "dup", name: "bell?" }] });
     assert.ok(collision.preview.files[1].error?.includes("conflicts"));
     const paired = prepareImport({ ...input, packName: "Paired", files: [input.files[0], { ...input.files[0], key: "fill", variant: "Filled" }] });
     assert.equal(paired.preview.iconCount, 1);
     assert.equal(paired.preview.files.filter((f) => f.error).length, 0);
-    const fallback = prepareImport({ ...input, packName: "Fallback", useCase: "Health", files: [input.files[2]] });
-    assert.equal(fallback.preview.files[0].category, "Health");
+    const fallback = prepareImport({ ...input, packName: "Folders", files: [{ ...input.files[2], filename: "Basic Icons/Lined/Customer Support/glyph-001.svg" }] });
+    assert.equal(fallback.preview.files[0].category, "Customer Support", "Use cases inherit custom folder names and ignore style wrappers");
+    assert.equal(prepareImport({ ...input, files: [{ ...input.files[0], filename: "Lined/credit-card.svg" }] }).preview.files[0].category, "Uncategorized", "Loose files do not get guessed categories");
+    assert.ok(prepareImport({ ...input, files: [{ ...input.files[0], category: "../bad" }] }).preview.files[0].error);
+    assert.ok(prepareImport({ ...input, files: [{ ...input.files[0], category: "All" }] }).preview.files[0].error);
+    assert.throws(() => prepareImport({ ...input, packName: "Livecons" }), /built-in/);
+    const { renameUseCase } = await import("../lib/import/categories");
+    const merge = commitImport({ ...input, packName: "ORBIT ICONS", files: [input.files[0], { ...input.files[0], key: "new", filename: "Communication/message.svg" }] });
+    assert.equal(merge.existingPack, true);
+    assert.equal(merge.library.id, "orbit-icons");
+    assert.equal(merge.library.iconCount, 4);
+    assert.equal(merge.skippedCount, 1);
+    assert.equal(merge.variantCount, 1);
+    assert.equal(getAllLibraries().filter((l) => l.id === "orbit-icons").length, 1);
+    const rename = renameUseCase({ libraryId: "orbit-icons", category: "Interface", name: "Essentials" });
+    assert.equal(rename.idMap[bell.id], "orbit-icons/Essentials/bell");
+    assert.equal(loadSpec("orbit-icons/Essentials/bell", "Lined")!.intent, "owner edit");
+    assert.equal(loadSpec("orbit-icons/Essentials/bell", "Lined")!.status, "custom");
+    assert.ok(loadSpec("orbit-icons/Essentials/bell", "Filled"));
+    assert.equal(loadSpec(bell.id, "Lined"), null);
+    assert.ok(fs.existsSync(path.join(sandbox, "public", getAllIcons().find((i) => i.id === "orbit-icons/Essentials/bell")!.variants.Lined!.svgPath)));
+    assert.throws(() => renameUseCase({ libraryId: "orbit-icons", category: "Essentials", name: "Communication" }), /already uses/);
+    assert.equal(prepareImport(input).preview.files[0].category, "Essentials", "Reimports respect renamed use cases");
+    assert.equal(prepareImport(input).preview.files[0].skipped, true);
+    renameUseCase({ libraryId: "orbit-icons", category: "Essentials", name: "Interface" });
+    // A rename must roll back motion moves as well as registry changes.
+    const registryBeforeRename = fs.readFileSync("db/icons-registry.json", "utf8");
+    const motionBeforeRename = fs.readFileSync("db/motion/libraries/orbit-icons/Lined/interface/bell.json", "utf8");
+    const renameWrite = fs.writeFileSync;
+    let renameFailed = false;
+    fs.writeFileSync = ((file: fs.PathOrFileDescriptor, ...args: unknown[]) => {
+      if (!renameFailed && String(file).includes("libraries.json.")) { renameFailed = true; throw new Error("rename disk fixture"); }
+      return (renameWrite as (...params: unknown[]) => void)(file, ...args);
+    }) as typeof fs.writeFileSync;
+    try { assert.throws(() => renameUseCase({ libraryId: "orbit-icons", category: "Interface", name: "Rollback use case" }), /rename disk fixture/); }
+    finally { fs.writeFileSync = renameWrite; }
+    assert.equal(fs.readFileSync("db/icons-registry.json", "utf8"), registryBeforeRename);
+    assert.equal(fs.readFileSync("db/motion/libraries/orbit-icons/Lined/interface/bell.json", "utf8"), motionBeforeRename);
+    assert.equal(loadSpec("orbit-icons/Rollback use case/bell", "Lined"), null);
+    const preNamed = { ...second, packName: "Custom Categories", files: [{ ...input.files[0], category: "Essentials" }] };
+    commitImport(preNamed);
+    assert.equal(prepareImport({ ...preNamed, files: [input.files[0]] }).preview.files[0].category, "Essentials", "Pre-import folder renames survive reimport");
+    // Return the fixture to its original registry snapshots for export and rollback checks.
+    fs.writeFileSync("db/icons-registry.json", before);
+    fs.writeFileSync("db/libraries.json", librariesSnapshot);
+
+    const arbitrary = prepareImport({ ...input, packName: "Arbitrary Names", files: [
+      { ...input.files[0], filename: "constructor/glyph.svg" },
+      { ...input.files[0], key: "proto", filename: "toString/glyph.svg" },
+    ] });
+    assert.ok(arbitrary.preview.files.every((f) => !f.error), "Custom use cases can use JavaScript property names");
+    commitImport({ ...input, packName: "Property Names", files: [{ ...input.files[0], filename: "constructor/glyph.svg" }] });
+    assert.equal(prepareImport({ ...input, packName: "Property Names", files: [{ ...input.files[0], filename: "constructor/glyph.svg" }] }).preview.files[0].skipped, true);
+    // Restore only the registries for the existing export/rollback fixture.
+    fs.writeFileSync("db/icons-registry.json", before);
+    fs.writeFileSync("db/libraries.json", librariesSnapshot);
     const filledAsLined = prepareImport({ ...input, packName: "Paint", files: [{ key: "check", filename: "check.svg", svg: filled }] });
     assert.ok(filledAsLined.specs[0].parts.every((part) => part.recipe !== "draw"), "Solid paths never receive stroke drawing, including in a Lined pack");
     for (const svg of ['<svg><script>alert(1)</script></svg>', '<svg onload="run()"><path d="M0 0h5"/></svg>', '<svg><use href="https://example.com/icon"/></svg>', '<svg><path d="M0 0h5" fill="url(#x)"/></svg>', '<svg><text>Hello</text></svg>', '<svg><path/></svg>', '<svg><path d="M0 0"/></svg>', '<svg><path d="M0 0L2 2"></svg>']) {
@@ -109,7 +164,23 @@ async function main() {
     assert.equal(fs.readFileSync("db/icons-registry.json", "utf8"), before);
     assert.equal(fs.readFileSync("db/libraries.json", "utf8"), librariesBefore);
     assert.equal(fs.readFileSync("db/animations-registry.json", "utf8"), '{"preserve":true}');
-    console.log("PASS: import preview, use-case classification, validation, duplicate and slug collisions, mixed styles, library isolation, saved-motion round trips, preserved owner edits, export parity, and write rollback.");
+    const { droppedFiles } = await import("../lib/import/files");
+    const fileEntry = (name: string) => ({ name, isFile: true, isDirectory: false, file: (ok: (file: File) => void) => ok({ name, webkitRelativePath: "" } as File) });
+    const directory = (name: string, children: unknown[]) => ({ name, isFile: false, isDirectory: true, createReader: () => {
+      let offset = 0;
+      return { readEntries: (ok: (entries: unknown[]) => void) => { const batch = children.slice(offset, offset + 100); offset += 100; ok(batch); } };
+    } });
+    const transfer = (entries: unknown[]) => ({ items: entries.map((entry) => ({ webkitGetAsEntry: () => entry })) }) as unknown as DataTransfer;
+    const multipleFolders = await droppedFiles(transfer([
+      directory("Communication", [fileEntry("message.svg"), fileEntry("readme.txt")]),
+      directory("Navigation", Array.from({ length: 101 }, (_, i) => fileEntry(`arrow-${i}.svg`))),
+      directory("Pack", [directory("Customer Support", [fileEntry("headset.svg")])]),
+    ]));
+    assert.equal(multipleFolders.length, 103, "Every directory batch is read and non-SVG files are ignored");
+    assert.equal(multipleFolders[0].filename, "Communication/message.svg");
+    assert.equal(multipleFolders.at(-1)!.filename, "Pack/Customer Support/headset.svg");
+    await assert.rejects(() => droppedFiles(transfer([directory("Large", Array.from({ length: 501 }, (_, i) => fileEntry(`${i}.svg`)))])), /500/);
+    console.log("PASS: import preview, folder inheritance, same-name pack merges, idempotent reimports, use-case renaming, validation, duplicate and slug collisions, mixed styles, library isolation, saved-motion round trips, preserved owner edits, export parity, and write rollback.");
   } finally {
     process.chdir(originalCwd);
     fs.rmSync(sandbox, { recursive: true, force: true });

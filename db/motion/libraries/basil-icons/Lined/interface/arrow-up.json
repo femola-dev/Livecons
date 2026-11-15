@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Interface/Arrow up",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Arrow",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 11.75
+      },
+      "recipe": "nudge",
+      "params": {
+        "direction": "up",
+        "distance": 3,
+        "overshoot": 0.3,
+        "mode": "bounce",
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:arrow",
+  "updatedAt": "2026-11-15T22:01:55.157Z",
+  "intent": "Suggested motion for Arrow up. Check path grouping and the final pose in Review before approving."
+}

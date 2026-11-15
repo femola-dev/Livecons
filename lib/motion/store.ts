@@ -2,23 +2,12 @@
 
 import fs from "fs";
 import path from "path";
+import { slugify } from "../slugify";
+export { slugify } from "../slugify";
 import type { IconMotion, IconStyle, MotionSpec } from "./types";
 
 const MOTION_DIR = path.join(process.cwd(), "db", "motion");
 
-/**
- * "Checkmark (Circle)" → "checkmark-circle", "House + Key" → "house-key",
- * "Volume - 1" → "volume-minus-1" (signs before a number are spelled out so ± pairs don't collide).
- */
-export function slugify(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/\+\s*(?=\d)/g, " plus ")
-    .replace(/(^|\s|\()-\s*(?=\d)/g, "$1 minus ")
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 function specFile(iconId: string, variant: IconStyle): string {
   const [library, category, name, extra] = iconId.split("/");

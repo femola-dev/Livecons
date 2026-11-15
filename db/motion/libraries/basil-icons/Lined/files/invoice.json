@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Files/Invoice",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 21.75
+      },
+      "recipe": "tilt",
+      "params": {
+        "amount": -10,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:music",
+  "updatedAt": "2026-11-15T22:01:55.143Z",
+  "intent": "Suggested motion for Invoice. Check path grouping and the final pose in Review before approving."
+}

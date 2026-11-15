@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Devices/Battery low",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 5.75,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.2,
+        "flashes": 2,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:battery",
+  "updatedAt": "2026-11-15T22:01:55.132Z",
+  "intent": "Suggested motion for Battery low. Check path grouping and the final pose in Review before approving."
+}

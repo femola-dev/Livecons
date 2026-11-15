@@ -2,15 +2,17 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { RenderPath } from "@/components/LiveIcon";
-import { nameFromFile } from "@/lib/import/classify";
+import { classifyIcon, nameFromFile } from "@/lib/import/classify";
 import { IMPORT_LIMITS, type ImportFile, type ImportPreview, type ImportPreviewFile, type ImportRequest, type ImportResult } from "@/lib/import/types";
+import { slugify } from "@/lib/slugify";
+import { droppedFiles, pickedFiles, type PickedSvg } from "@/lib/import/files";
 import type { IconVariant, Library } from "@/lib/types";
 
 export type ImportStep = 0 | 1 | 2;
-export type ReviewFilter = "all" | "issues" | "uncategorized";
+export type ReviewFilter = "all" | "issues" | "uncategorized" | "skipped";
 export const IMPORT_STEPS = [
   { title: "Pack details", hint: "Name the pack and say what style its icons are." },
-  { title: "Add SVGs", hint: "Drop the files in, or choose a folder to keep its category hints." },
+  { title: "Add folders", hint: "Each folder becomes a use case. Add several together or one at a time." },
   { title: "Review & import", hint: "Check each icon’s name, use case and suggested motion." },
 ] as const;
 
@@ -37,9 +39,7 @@ function pathsFromSvg(svg: string): RenderPath[] {
 export function useImportDraft({ onImported }: { onImported: (result: ImportResult) => void }) {
   const [step, setStep] = useState<ImportStep>(0);
   const [packName, setPackNameState] = useState("");
-  const [libraryId, setLibraryId] = useState("");
   const [style, setStyleState] = useState<IconVariant>("Lined");
-  const [useCase, setUseCaseState] = useState<ImportRequest["useCase"]>("auto");
   const [files, setFiles] = useState<ImportFile[]>([]);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -63,6 +63,12 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
     return () => { alive = false; };
   }, [loadAttempt]);
 
+  useEffect(() => {
+    const refresh = () => { setLoadAttempt((n) => n + 1); setDirty(true); };
+    window.addEventListener("livecons:packs-changed", refresh);
+    return () => window.removeEventListener("livecons:packs-changed", refresh);
+  }, []);
+
   // Leaving the page would lose files that have not been imported yet.
   useEffect(() => {
     if (!files.length || result) return;
@@ -71,14 +77,14 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
     return () => window.removeEventListener("beforeunload", warn);
   }, [files.length, result]);
 
-  const request = useCallback((): ImportRequest => ({ packName, libraryId: libraryId || undefined, style, useCase, files }), [packName, libraryId, style, useCase, files]);
+  const matchingPack = libraries.find((pack) => pack.source === "upload" && slugify(pack.name) === slugify(packName));
+  const libraryId = matchingPack?.id ?? "";
+  const request = useCallback((): ImportRequest => ({ packName, libraryId: libraryId || undefined, style, files }), [packName, libraryId, style, files]);
 
   const setPackName = (value: string) => { setPackNameState(value); setDirty(true); };
   const setStyle = (value: IconVariant) => { setStyleState(value); setDirty(true); };
-  const setUseCase = (value: ImportRequest["useCase"]) => { setUseCaseState(value); setDirty(true); };
   /** "" starts a new pack; an uploaded pack's id adds to it and takes its name. */
   const setDestination = (id: string) => {
-    setLibraryId(id);
     setPackNameState(libraries.find((l) => l.id === id)?.name ?? "");
     setDirty(true);
   };
@@ -87,21 +93,18 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
   const removeFile = (key: string) => { setFiles((all) => all.filter((f) => f.key !== key)); setDirty(true); setSelectedKey((k) => (k === key ? null : k)); };
   const clearFiles = () => { setFiles([]); setDirty(true); setSelectedKey(null); };
 
-  async function addFiles(incoming: File[]) {
-    if (!incoming.length || busy) return;
+  async function addFiles(selection: File[] | PickedSvg[]) {
+    if (!selection.length || busy) return;
+    const incoming = "file" in selection[0] ? selection as PickedSvg[] : pickedFiles(selection as File[]);
     setError("");
-    if (incoming.some((f) => !/\.svg$/i.test(f.name))) { setError("Choose SVG files or a folder containing only SVG files. ZIP files aren’t supported."); return; }
+    if (incoming.some(({ file }) => !/\.svg$/i.test(file.name))) { setError("Choose SVG files or a folder containing only SVG files. ZIP files aren’t supported."); return; }
     if (files.length + incoming.length > IMPORT_LIMITS.files) { setError("Import up to 500 SVG files at a time."); return; }
-    if (incoming.some((f) => f.size > IMPORT_LIMITS.fileBytes)) { setError("Each SVG must be 256 KB or smaller."); return; }
-    if (files.reduce((n, f) => n + new Blob([f.svg]).size, 0) + incoming.reduce((n, f) => n + f.size, 0) > IMPORT_LIMITS.totalBytes) { setError("Import up to 10 MB of SVG files at a time."); return; }
+    if (incoming.some(({ file }) => file.size > IMPORT_LIMITS.fileBytes)) { setError("Each SVG must be 256 KB or smaller."); return; }
+    if (files.reduce((n, f) => n + new Blob([f.svg]).size, 0) + incoming.reduce((n, { file }) => n + file.size, 0) > IMPORT_LIMITS.totalBytes) { setError("Import up to 10 MB of SVG files at a time."); return; }
     setBusy("reading");
     try {
-      const additions = await Promise.all(incoming.map(async (file) => {
-        const filename = file.webkitRelativePath || file.name;
-        // A Lined / Outline / Filled / Solid folder decides the style of the files inside it.
-        const folderStyle = filename.split("/").slice(0, -1).reverse().find((p) => /^(lined|outline|filled|solid)$/i.test(p));
-        const variant: IconVariant = folderStyle ? (/^(filled|solid)$/i.test(folderStyle) ? "Filled" : "Lined") : style;
-        return { key: crypto.randomUUID(), filename, svg: await file.text(), variant };
+      const additions = await Promise.all(incoming.map(async ({ file, filename }) => {
+        return { key: crypto.randomUUID(), filename, svg: await file.text() };
       }));
       setFiles((all) => [...all, ...additions]);
       setDirty(true);
@@ -112,6 +115,17 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
     }
   }
 
+  async function addDrop(transfer: DataTransfer) {
+    if (busy) return;
+    setBusy("reading"); setError("");
+    try {
+      const selection = await droppedFiles(transfer);
+      if (!selection.length) setError("Those folders contain no SVG files.");
+      else await addFiles(selection);
+    } catch (err) { setError(err instanceof Error ? err.message : "Couldn’t read those folders. Try choosing them instead."); }
+    finally { setBusy(null); }
+  }
+
   async function post(action: "preview" | "import") {
     const res = await fetch("/api/ingest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...request(), action }) });
     const data = await res.json();
@@ -119,7 +133,7 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
     return data;
   }
 
-  /** Validates the files on the server and gets each icon's suggested category and motion. Saves nothing. */
+  /** Validates files and previews inherited use cases and provisional motion. Saves nothing. */
   async function analyze() {
     setBusy("preview"); setError("");
     try {
@@ -148,7 +162,7 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
   }
 
   const reset = () => {
-    setResult(null); setFiles([]); setPreview(null); setPackNameState(""); setLibraryId(""); setUseCaseState("auto");
+    setResult(null); setFiles([]); setPreview(null); setPackNameState("");
     setDirty(false); setFilter("all"); setSelectedKey(null); setStep(0); setError("");
   };
 
@@ -162,19 +176,28 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
   }, [reviewed]);
   const issues = reviewed.filter((f) => f.error).length;
   const uncategorized = reviewed.filter((f) => !f.error && f.category === "Uncategorized").length;
-  const rows = reviewed.filter((f) => filter === "all" || (filter === "issues" ? f.error : !f.error && f.category === "Uncategorized"));
+  const skipped = reviewed.filter((f) => f.skipped).length;
+  const rows = reviewed.filter((f) => filter === "all" || (filter === "issues" ? f.error : filter === "skipped" ? f.skipped : !f.error && f.category === "Uncategorized"));
+  const groups = [...new Set(files.map((f) => classifyIcon(f.filename).category))].map((folder) => {
+    const members = files.filter((f) => classifyIcon(f.filename).category === folder);
+    const inherited = (matchingPack?.categoryAliases && Object.hasOwn(matchingPack.categoryAliases, slugify(folder)) ? matchingPack.categoryAliases[slugify(folder)] : undefined) ?? matchingPack?.categories.find((c) => slugify(c) === slugify(folder)) ?? folder;
+    const mixed = new Set(members.map((f) => f.category ?? inherited)).size > 1;
+    return { folder, name: members[0]?.category ?? inherited, mixed, count: members.length, keys: members.map((f) => f.key), sample: nameFromFile(members[0].filename) };
+  });
+  const renameGroup = (keys: string[], category: string) => { setFiles((all) => all.map((f) => keys.includes(f.key) ? { ...f, category } : f)); setDirty(true); setError(""); };
+  const removeGroup = (keys: string[]) => { setFiles((all) => all.filter((f) => !keys.includes(f.key))); setSelectedKey((key) => key && keys.includes(key) ? null : key); setDirty(true); };
   const selected = reviewed.find((f) => f.key === selectedKey) ?? null;
   const selectedSource = selected ? files.find((f) => f.key === selected.key) ?? null : null;
   const displayName = (file: ImportPreviewFile) => files.find((f) => f.key === file.key)?.name ?? file.name ?? nameFromFile(file.filename);
 
-  const nameReady = packName.trim().length > 0;
+  const nameReady = packName.trim().length > 0 && !!slugify(packName) && !/[\x00-\x1f/\\]/.test(packName);
   const canReach = (target: ImportStep) => !result && !busy && (target === 0 || (target === 1 && nameReady) || (target === 2 && nameReady && preview !== null && files.length > 0));
 
   return {
     step, goTo, canReach,
-    packName, setPackName, libraryId, setDestination, style, setStyle, useCase, setUseCase, nameReady,
-    files, addFiles, editFile, removeFile, clearFiles,
-    preview, reviewed, rows, artwork, issues, uncategorized, ready: reviewed.length - issues, displayName,
+    packName, destinationName: matchingPack?.name ?? packName.trim(), setPackName, libraryId, setDestination, style, setStyle, nameReady, matchingPack,
+    files, addFiles, addDrop, groups, renameGroup, removeGroup, editFile, removeFile, clearFiles,
+    preview, reviewed, rows, artwork, issues, uncategorized, skipped, ready: reviewed.length - issues - skipped, displayName,
     filter, setFilter, selectedKey, setSelectedKey, selected, selectedSource,
     analyze, importPack, reset, result,
     libraries, uploadedPacks: libraries.filter((l) => l.source === "upload"),

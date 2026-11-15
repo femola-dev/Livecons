@@ -863,7 +863,7 @@ export function autoSpec(input: AssignInput): MotionSpec {
     c = new Ctx(input); // discard partial work from a rule that declined
   }
   if (!source) {
-    (CATEGORY_FALLBACK[input.category] ?? CATEGORY_FALLBACK.Interface)(c);
+    (Object.hasOwn(CATEGORY_FALLBACK, input.category) ? CATEGORY_FALLBACK[input.category] : CATEGORY_FALLBACK.Interface)(c);
     source = `fallback:${input.category}`;
   }
   return {

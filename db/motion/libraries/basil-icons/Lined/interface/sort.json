@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Interface/Sort",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.12,
+        "squash": 0.08,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:fallback:Interface",
+  "updatedAt": "2026-11-15T22:01:55.160Z",
+  "intent": "Suggested motion for Sort. Check path grouping and the final pose in Review before approving."
+}

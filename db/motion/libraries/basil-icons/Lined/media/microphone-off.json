@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Media/Microphone off",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12.5,
+        "y": 23.25
+      },
+      "recipe": "tilt",
+      "params": {
+        "amount": -10,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:music",
+  "updatedAt": "2026-11-15T22:01:55.164Z",
+  "intent": "Suggested motion for Microphone off. Check path grouping and the final pose in Review before approving."
+}

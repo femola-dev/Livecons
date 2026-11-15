@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Status/Heart off",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 14
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.14,
+        "beats": 2,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1.3,
+        "ease": [
+          0.4,
+          0,
+          0.6,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:heart",
+  "updatedAt": "2026-11-15T22:01:55.176Z",
+  "intent": "Suggested motion for Heart off. Check path grouping and the final pose in Review before approving."
+}

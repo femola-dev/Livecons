@@ -106,6 +106,8 @@ export interface Library {
   iconCount: number;
   createdAt: string;
   source?: "upload";
+  /** Original folder slugs retained when an uploaded use case is renamed. */
+  categoryAliases?: Record<string, string>;
 }
 
 export interface IngestionSummary {

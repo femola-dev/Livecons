@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Interface/Cancel",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "spin",
+      "params": {
+        "degrees": 90,
+        "expressive": true
+      },
+      "transition": {
+        "type": "spring",
+        "visualDuration": 0.45,
+        "bounce": 0.3
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:close",
+  "updatedAt": "2026-11-15T22:01:55.152Z",
+  "intent": "Suggested motion for Cancel. Check path grouping and the final pose in Review before approving."
+}

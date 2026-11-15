@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Files/Book",
+  "variant": "Lined",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12.5
+      },
+      "recipe": "lift",
+      "params": {
+        "distance": 2,
+        "grow": 0.02,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:folder",
+  "updatedAt": "2026-11-15T22:01:55.139Z",
+  "intent": "Suggested motion for Book. Check path grouping and the final pose in Review before approving."
+}

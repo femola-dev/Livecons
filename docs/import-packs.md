@@ -1,26 +1,30 @@
-# Page 15: SVG pack import
+# Folder-based icon pack import
 
-The new flow lives directly in **One-page studio (15/15) → Import** at `/?ui=one-page&view=import`.
-It replaces the old ingestion statistics and Re-run import action. It is built from the studio's own modules (`components/onepage/Import.tsx`, state in `useImportDraft.ts`): the rail shows the three steps and the destination pack, the centre surface holds the current step, and the inspector shows a running summary or the selected file's details. `/ingest` redirects here. The existing navigation, layout, library selector, inspector defaults, and saved motion edits are retained.
+Open **One-page studio → Import** at `/?ui=one-page&view=import`. `/ingest` redirects here.
 
-1. Name a pack (or add to an existing uploaded pack), choose Lined or Filled, and optionally set a default use case.
-2. Choose SVG files or a folder, or drop files. Style folders are detected automatically. Limits: 500 files, 256 KB per file, 10 MB total.
-3. Review and edit names, styles, and suggested use-case categories. Suggestions come from category folders and filenames; unmatched artwork uses the default use case or remains Uncategorized.
-4. Resolve or remove invalid SVGs and duplicates; update the preview after edits; then import.
-5. Explore the pack or review its animations in Page 15’s existing Library and Review tabs. There is no page navigation. Import drafts survive switching tabs.
+1. Enter the icon pack name and select Lined or Filled. A matching uploaded pack is detected automatically, including case and spacing differences that resolve to the same slug. A status card makes the destination clear. Built-in packs remain protected.
+2. Drop multiple use-case folders together, choose a folder, or add folders through repeated selections. A parent folder containing category subfolders also works. The nearest folder name becomes each icon’s use case, preserving custom names such as Customer Support. Lined, Outline, Filled and Solid wrappers are ignored for categorization; the selected style applies to the batch. Loose SVGs remain Uncategorized without filename guessing.
+3. Review the folder groups and edit a use-case name for all icons in a folder. Each group shows the final `Pack / Use case / Icon` structure and whether it joins an existing use case. Individual names, use cases and styles remain editable through the file inspector. Update the preview after edits.
+4. Review counts distinguish files ready to add, files already imported, and issues. Reimported icon/style combinations are skipped, retaining original artwork and saved motion; different styles are added to the same icon. Storage-slug conflicts between different icon names and invalid SVGs must be resolved or removed. Nothing is saved until the final action.
+5. Open the pack in Library or Review without navigating away. Select a use case in Library, then choose **Rename use case**. Its icons and saved motion migrate together. Bookmarks and unsaved studio edits in the current session follow the new IDs. Original folder names remain aliases so later imports join the renamed use case.
 
-Every icon/style gets a provisional, editable MotionSpec through the existing name/geometry assignment, expressive recipes, timing, compiler, LiveIcon renderer, and React export system. The assigned gesture is then paced with `paceSpec` (`lib/motion/expressive.ts`), the same tempo lift the hand-authored Livecons storyboards use, so an imported icon runs for about 0.75–1.3 s like the rest of the library instead of the assignment's 0.45–0.7 s working tempo. Looping motion keeps its own rhythm. No skill interpreter or second animation engine is added. Suggestions stay Auto until reviewed. Geometry accounts for SVG arc extrema, and filled artwork never gets stroke drawing.
+Limits: 500 SVGs, 256 KB per file, 10 MB total. The chooser offers one folder at a time because native multi-directory selection varies by browser; multi-folder drag-and-drop and repeated folder selections are supported. Directory reading drains every browser batch and ignores non-SVG files. Deep/oversized trees produce a clear error.
 
-Plain SVG paths and basic shapes, rounded rectangles, inherited presentation attributes, inline presentation styles, flattenable transforms, solid colors, stroke caps/joins, and fill rules are supported. Unsupported text, masks, gradients, external references, active content, transparency, and presentation features produce file errors. Artwork is fitted to a 24-unit canvas without distorting its aspect ratio.
+Every new icon/style gets a provisional editable MotionSpec through the shared name/geometry assignment, expressive recipes, pacing, compiler, LiveIcon renderer and React export system. Suggestions stay Auto until reviewed. Existing custom and reviewed motion is preserved. No new motion engine is introduced.
 
-Uploads merge into the registries and use separate SVG/motion namespaces. Existing styles, owner edits, Universal Icons naming, and original motion file paths remain compatible. Duplicate styles and slug collisions are blocked. Failed writes restore the original files. The source ingestion script retains uploaded libraries. Importing and saving are available on the local development server.
+Plain SVG paths and basic shapes, rounded rectangles, inherited presentation attributes, inline presentation styles, flattenable transforms, solid colors, stroke caps/joins and fill rules are supported. Text, masks, gradients, external references, active content, transparency and unsupported presentation features produce file errors. Artwork is fitted to a 24-unit canvas without distortion.
 
-Verification:
+Uploads merge into the registries and use separate SVG/motion namespaces. Import and rename prepare all changes before writing; a failed write restores original contents, including moved motion files. SVG URLs remain stable when a use case is renamed. Import and rename are enabled on the local development server.
 
-- `npm run check:import`: isolated preview/import, categorization, validation, collisions, mixed styles, namespace isolation, motion round trips, owner-edit preservation, arc pivots, filled-path drawing guard, React/SVG export, and write rollback.
-- `npm run check:workspace`: shared export regressions pass.
-- `node --import tsx scripts/check-curated-motion.ts`: 541 original icons, 1,029 styles, 1,726 parts, and 10 protected originals pass.
-- TypeScript, `git diff --check`, and production build pass.
-- Browser on port 3020, Page 15: name/style setup, SVG file chooser, invalid artwork, category correction, preview, actual temporary three-icon import, draft persistence across tabs, in-page Library/Review handoffs with the imported pack selected, Auto status, and 0.1× replay. Temporary pack removed afterward; original registries retained.
+## Verification
 
-Interface inspection uses the existing Tailwind tokens and Page 15 Central icons / Pressable controls. Typography, selected style surfaces, loading/error states, icon previews, and success actions were inspected in the desktop browser. A separate modal and a second import engine were rejected because the flow belongs in the existing Import tab and shared motion system. Unverified: interactive mobile layout, a complete 500-file upload, and arbitrary uploaded artwork. Auto motion deliberately requires review.
+- `node --import tsx scripts/check-import.ts`: folder inheritance, custom names, style wrappers, multi-folder traversal and >100-entry batches, limits, same-name pack merging, idempotent reimports, additional styles, category rename/aliases, owner motion preservation, namespace isolation, SVG validation, slug collisions, export parity, and import/rename write rollback.
+- `node --import tsx scripts/check-workspace-export.ts`: shared export checks.
+- `node --import tsx scripts/check-curated-motion.ts`: original curated motion and protected examples.
+- `./node_modules/.bin/tsc --noEmit --incremental false` and a separate production build.
+
+Interface uses existing Tailwind tokens, Page 15 Central icons and Pressable controls. No new styling or animation engine. Native multi-folder drag-and-drop is additionally covered by directory-entry regression fixtures; native OS folder selection behavior depends on the browser.
+
+Browser verification on port 3020: automatic matching of an existing pack, repeated folder selections, nested custom use cases, bulk rename before import, per-icon inspector, a complete temporary two-icon import, Library rename to Conversations, reimport through its original Communication folder, and a later Customer Support import that added one icon while skipping the existing one. The temporary pack was removed afterward; all 566 original icon entries and both library records were compared with their pre-test snapshots and are unchanged. A three-folder preview was also checked and cleared without importing.
+
+Not interactively verified: native multi-folder drag-and-drop, a full 500-file upload, and phone-size layouts. Multi-folder traversal, batch draining, and limits are covered by isolated regression fixtures. Native multiple-directory selection returned only the first folder in the test browser, so the chooser explicitly offers one folder and the flow supports repeated additions.
