@@ -19,8 +19,8 @@ const RECIPE_OPTIONS = Object.values(RECIPES).filter((r) => r.id !== "none");
 
 /* ================================================================== Rail */
 
-function RailItem({ active, group, icon: ItemIcon, label, count, onClick, dot }: {
-  active: boolean; group: string; icon?: IconType; label: string; count?: number | string; onClick: () => void; dot?: string;
+export function RailItem({ active, group, icon: ItemIcon, label, count, onClick, dot, disabled, title }: {
+  active: boolean; group: string; icon?: IconType; label: string; count?: number | string; onClick: () => void; dot?: string; disabled?: boolean; title?: string;
 }) {
   const { glide, tap } = useSprings();
   return (
@@ -28,11 +28,13 @@ function RailItem({ active, group, icon: ItemIcon, label, count, onClick, dot }:
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      whileTap={{ scale: 0.97 }}
+      disabled={disabled}
+      title={title}
+      whileTap={disabled ? undefined : { scale: 0.97 }}
       transition={tap}
       className={cn(
         "group relative flex min-h-10 w-full items-center gap-2.5 rounded-[10px] px-3 text-left text-xs transition-colors duration-150",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-45",
         active ? "font-medium text-fg-accent" : "text-fg-muted hover:text-fg"
       )}
     >
@@ -50,7 +52,7 @@ function RailItem({ active, group, icon: ItemIcon, label, count, onClick, dot }:
   );
 }
 
-const RailHeading = ({ children, first }: { children: React.ReactNode; first?: boolean }) => (
+export const RailHeading = ({ children, first }: { children: React.ReactNode; first?: boolean }) => (
   <div className={cn("mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-fg-subtle", !first && "pt-5")}>{children}</div>
 );
 

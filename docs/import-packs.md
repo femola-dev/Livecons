@@ -1,7 +1,7 @@
 # Page 15: SVG pack import
 
 The new flow lives directly in **One-page studio (15/15) → Import** at `/?ui=one-page&view=import`.
-It replaces the old ingestion statistics and Re-run import action. The existing navigation, layout, library selector, inspector defaults, and saved motion edits are retained.
+It replaces the old ingestion statistics and Re-run import action. It is built from the studio's own modules (`components/onepage/Import.tsx`, state in `useImportDraft.ts`): the rail shows the three steps and the destination pack, the centre surface holds the current step, and the inspector shows a running summary or the selected file's details. `/ingest` redirects here. The existing navigation, layout, library selector, inspector defaults, and saved motion edits are retained.
 
 1. Name a pack (or add to an existing uploaded pack), choose Lined or Filled, and optionally set a default use case.
 2. Choose SVG files or a folder, or drop files. Style folders are detected automatically. Limits: 500 files, 256 KB per file, 10 MB total.

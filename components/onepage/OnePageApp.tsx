@@ -6,12 +6,13 @@ import type { Gallery } from "@/components/gallery/useGallery";
 import { useTheme } from "@/components/ui/Theme";
 import { cn } from "@/lib/cn";
 import { Icon, type IconType } from "./icons";
-import { ImportView } from "./ImportView";
+import { ImportCentre, ImportInspector, ImportRail, useImportHandoff } from "./Import";
 import { CustomizeInspector, EmptyInspector, TuneInspector } from "./Inspector";
 import { LibraryView, Rail } from "./Library";
 import { Kbd, Pressable, Segmented, Swap, Toasts } from "./micro";
 import { rubberClamp, useSprings } from "./physics";
 import { Stage } from "./Stage";
+import { useImportDraft } from "./useImportDraft";
 import { INSPECTOR_MAX, INSPECTOR_MIN, VIEW_ORDER, useOnePage, type OnePage, type View } from "./useOnePage";
 
 const GAP = 12;
@@ -249,10 +250,15 @@ export function OnePageApp({ g }: { g: Gallery }) {
   const { band, reduced } = useSprings();
   const { view, icon } = s;
 
+  // The import draft lives here, so Import's rail, centre and inspector share it and it survives a view switch.
+  const draft = useImportDraft({ onImported: (result) => { s.refreshLibrary(); s.toast(`${result.library.name} imported`); } });
+  const openPack = useImportHandoff(g, s);
+
   const gridView = view === "library" || view === "review";
-  const railOpen = desktop && s.prefs.rail && view !== "import";
-  const dockOpen = desktop && view !== "import" && (view === "library" ? s.prefs.inspector : true);
-  const sheetOpen = !desktop && Boolean(icon) && view !== "import" && s.sheetOpen;
+  // Every view uses the same three surfaces, so switching views swaps modules without moving the layout.
+  const railOpen = desktop && s.prefs.rail;
+  const dockOpen = desktop && (view === "library" ? s.prefs.inspector : true);
+  const sheetOpen = !desktop && s.sheetOpen && (view === "import" ? Boolean(draft.selected) && draft.step === 2 && !draft.result : Boolean(icon));
 
   // Columns for the width the centre surface is heading to (see LibraryView).
   const cols = useMemo(() => {
@@ -321,9 +327,10 @@ export function OnePageApp({ g }: { g: Gallery }) {
 
   const inspector = (onClose?: () => void) => (
     <AnimatePresence mode="popLayout" initial={false}>
-      <motion.div key={view === "library" ? "customize" : "tune"} className="h-full"
+      <motion.div key={view === "import" ? "import" : view === "library" ? "customize" : "tune"} className="h-full"
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}>
-        {!icon ? <EmptyInspector loading={g.loading} tune={view !== "library"} />
+        {view === "import" ? <ImportInspector d={draft} onClose={onClose} />
+          : !icon ? <EmptyInspector loading={g.loading} tune={view !== "library"} />
           : view === "library" ? <CustomizeInspector g={g} s={s} icon={icon} onClose={onClose ?? closeInspector} />
           : <TuneInspector g={g} s={s} icon={icon} onClose={onClose} />}
       </motion.div>
@@ -363,7 +370,11 @@ export function OnePageApp({ g }: { g: Gallery }) {
               <motion.aside key="rail" aria-label="Library" className="op-surface absolute inset-y-0 left-0 overflow-hidden" style={{ width: RAIL_WIDTH }}
                 initial={reduced ? { opacity: 0 } : { x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={reduced ? { opacity: 0 } : { x: -28, opacity: 0 }}
                 transition={{ default: band, opacity: { duration: reduced ? 0 : 0.18 } }}>
-                <Rail g={g} s={s} />
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div key={view === "import" ? "import" : "library"} className="h-full" initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}>
+                    {view === "import" ? <ImportRail d={draft} /> : <Rail g={g} s={s} />}
+                  </motion.div>
+                </AnimatePresence>
               </motion.aside>
             )}
           </AnimatePresence>
@@ -371,11 +382,11 @@ export function OnePageApp({ g }: { g: Gallery }) {
 
         {/* The root layout already provides <main>, so the centre surface is a labelled region. */}
         <section aria-label="Workspace" className="op-surface relative min-w-0 flex-1 overflow-hidden" aria-hidden={sheetOpen || undefined}>
-          <div hidden={view !== "import"} className="absolute inset-0"><ImportView s={s} g={g} /></div>
           <AnimatePresence mode="popLayout" initial={false} custom={s.direction}>
-            {view !== "import" && <motion.div key={gridView ? "grid" : view} custom={s.direction} variants={reduced ? paneReduced : pane} initial="enter" animate="center" exit="exit"
+            <motion.div key={gridView ? "grid" : view} custom={s.direction} variants={reduced ? paneReduced : pane} initial="enter" animate="center" exit="exit"
               transition={{ default: band, opacity: { duration: reduced ? 0 : 0.16 } }} className="absolute inset-0">
               {gridView ? <LibraryView g={g} s={s} searchRef={searchRef} cols={cols} />
+                : view === "import" ? <ImportCentre d={draft} s={s} cols={cols} railVisible={railOpen} onOpenPack={openPack} />
                 : icon ? <Stage g={g} s={s} icon={icon} />
                 : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
@@ -385,7 +396,7 @@ export function OnePageApp({ g }: { g: Gallery }) {
                       <Pressable tone="outline" onClick={() => { s.clearFilters(); s.setView("library"); }}><Icon.library size={14} />Go to Library</Pressable></>}
                   </div>
                 )}
-            </motion.div>}
+            </motion.div>
           </AnimatePresence>
         </section>
 
