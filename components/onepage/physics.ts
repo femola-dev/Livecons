@@ -6,15 +6,19 @@ import { useEffect, type RefObject } from "react";
 /**
  * One-page studio motion language. Everything that moves uses one of these springs, so the
  * layout reads as one elastic material rather than a set of unrelated tweens.
+ *
+ * The rule that keeps it stable: overshoot only ever goes on transforms. Anything that changes
+ * real layout (a width, a height) uses `settle`, which cannot overshoot, so a panel never pushes
+ * its neighbours past their resting place and back again.
  */
 export const SPRING = {
-  /** Rubber band: overshoots a little, settles in about one and a half swings. Layout and release. */
+  /** Rubber band: one small overshoot, then rest. Transforms only (slide-ins, pops, release). */
   band: { type: "spring", stiffness: 420, damping: 27, mass: 0.9 },
-  /** Travelling indicators (thumbs, underlines, the selection ring). */
+  /** Travelling indicators and tiles finding a new place (thumbs, underlines, the selection ring). */
   glide: { type: "spring", stiffness: 520, damping: 38, mass: 0.8 },
-  /** Press and hover feedback. */
-  tap: { type: "spring", stiffness: 700, damping: 30, mass: 0.6 },
-  /** Closing and collapsing: no overshoot, so nothing bounces past zero. */
+  /** Press and hover feedback: quick, with no wobble on release. */
+  tap: { type: "spring", stiffness: 600, damping: 36, mass: 0.6 },
+  /** Real layout (widths, heights): critically damped, so it arrives without passing its target. */
   settle: { type: "spring", stiffness: 380, damping: 40 },
 } as const satisfies Record<string, Transition>;
 

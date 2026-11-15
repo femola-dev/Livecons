@@ -10,11 +10,11 @@ import type { StatusKey, Toast } from "./micro";
 export type View = "library" | "studio" | "review" | "import";
 export const VIEW_ORDER: View[] = ["library", "studio", "review", "import"];
 export type StatusFilter = "all" | MotionSpec["status"];
-export type Prefs = { rail: boolean; compact: boolean; inspectorWidth: number };
+export type Prefs = { rail: boolean; inspector: boolean; compact: boolean; inspectorWidth: number };
 
 export const INSPECTOR_MIN = 312;
 export const INSPECTOR_MAX = 460;
-const DEFAULT_PREFS: Prefs = { rail: true, compact: false, inspectorWidth: 348 };
+const DEFAULT_PREFS: Prefs = { rail: true, inspector: true, compact: false, inspectorWidth: 348 };
 const PREFS_KEY = "livecons.onepage.v1";
 const SAVED_KEY = "livecons.saved.v1"; // shared with the current workspace, so bookmarks carry over
 
@@ -35,7 +35,11 @@ export function useOnePage(g: Gallery) {
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [inspectorOpen, setInspectorOpen] = useState(false);
+  // Small screens only: the inspector is a sheet over the page. On desktop it is a pinned dock
+  // (prefs.inspector), so picking an icon never changes the layout.
+  const [sheetOpen, setSheetOpen] = useState(false);
+  // Bumped when the selection moves by keyboard or deep link, which is when the grid should follow it.
+  const [stepNonce, setStepNonce] = useState(0);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [recipe, setRecipe] = useState("all");
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -60,6 +64,7 @@ export function useOnePage(g: Gallery) {
       if (p && typeof p === "object") {
         setPrefs({
           rail: p.rail !== false,
+          inspector: p.inspector !== false,
           compact: p.compact === true,
           inspectorWidth: Math.min(INSPECTOR_MAX, Math.max(INSPECTOR_MIN, Number(p.inspectorWidth) || DEFAULT_PREFS.inspectorWidth)),
         });
@@ -202,7 +207,7 @@ export function useOnePage(g: Gallery) {
     pendingIcon.current = null;
     if (g.icons.some((i) => i.id === id)) {
       setActiveId(id);
-      setInspectorOpen(true);
+      setStepNonce((n) => n + 1);
     }
   }, [g.loading, g.icons]);
 
@@ -214,7 +219,7 @@ export function useOnePage(g: Gallery) {
 
   const select = useCallback((id: string) => {
     setActiveId(id);
-    setInspectorOpen(true);
+    setSheetOpen(true);
   }, []);
 
   const step = useCallback(
@@ -223,9 +228,9 @@ export function useOnePage(g: Gallery) {
       const at = list.findIndex((i) => i.id === activeId);
       const next = list[(at + dir + list.length) % list.length];
       setActiveId(next.id);
-      if (view === "library") setInspectorOpen(true);
+      setStepNonce((n) => n + 1);
     },
-    [list, activeId, view]
+    [list, activeId]
   );
 
   const setView = useCallback(
@@ -271,11 +276,12 @@ export function useOnePage(g: Gallery) {
   const filtersActive = Boolean(g.query || g.trigger !== "all" || g.category !== "All" || savedOnly || (view === "review" && (status !== "all" || recipe !== "all")));
 
   return {
+    ready,
     view, setView, direction,
     prefs, setPrefs,
     saved, toggleSaved, savedOnly, setSavedOnly,
-    activeId, icon, select, step, setActiveId,
-    inspectorOpen, setInspectorOpen,
+    activeId, icon, select, step, stepNonce, setActiveId,
+    sheetOpen, setSheetOpen,
     status, setStatus, recipe, setRecipe, playbackRate, setPlaybackRate, reviewCounts,
     appearance, setAppearance,
     list, clearFilters, filtersActive,

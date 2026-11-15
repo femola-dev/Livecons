@@ -155,7 +155,7 @@ export function CustomizeInspector({ g, s, icon, onClose }: { g: Gallery; s: One
         <span className="flex items-center gap-2 text-xs font-semibold"><Icon.settings size={14} className="text-fg-muted" />Customize</span>
         <div className="flex items-center">
           <Pressable iconOnly size="sm" aria-label={`${isSaved ? "Remove" : "Save"} ${icon.name}`} aria-pressed={isSaved} onClick={() => s.toggleSaved(icon.id)} className={isSaved ? "text-fg-accent" : undefined}>
-            <Swap id={isSaved ? "saved" : "save"}>{isSaved ? <Icon.bookmarkFilled size={15} /> : <Icon.bookmark size={15} />}</Swap>
+            <Swap id={isSaved ? "saved" : "save"}><Icon.bookmark size={15} /></Swap>
           </Pressable>
           <Pressable iconOnly size="sm" aria-label="Close inspector" className="op-close-inspector" onClick={onClose}><Icon.close size={15} /></Pressable>
         </div>
@@ -195,12 +195,11 @@ export function CustomizeInspector({ g, s, icon, onClose }: { g: Gallery; s: One
                     {COLORS.map((item) => {
                       const active = color === item.value;
                       return (
-                        <motion.button key={item.value} type="button" role="radio" aria-label={item.label} aria-checked={active} title={item.label} onClick={() => s.setAppearance({ color: item.value })}
-                          whileHover={{ scale: 1.12 }} whileTap={{ scale: 0.86 }} transition={band}
-                          className="relative flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <button key={item.value} type="button" role="radio" aria-label={item.label} aria-checked={active} title={item.label} onClick={() => s.setAppearance({ color: item.value })}
+                          className="group relative flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                           {active && <motion.span layoutId="op-swatch" transition={band} className="absolute inset-0.5 rounded-full border-2 border-accent" />}
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line" style={{ background: item.swatch }} />
-                        </motion.button>
+                          <span className="op-swatch h-6 w-6 rounded-full border border-line" style={{ background: item.swatch }} />
+                        </button>
                       );
                     })}
                   </div>
@@ -261,6 +260,26 @@ export function CustomizeInspector({ g, s, icon, onClose }: { g: Gallery; s: One
 
       <div className="shrink-0 border-t border-line p-3.5">
         <CopyBar icon={icon} variant={variant} code={code} format={format} s={s} />
+      </div>
+    </div>
+  );
+}
+
+/** What the pinned inspector shows before anything is selected, so the dock never has to appear on a click. */
+export function EmptyInspector({ loading, tune }: { loading: boolean; tune: boolean }) {
+  const { reduced } = useSprings();
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex h-[52px] shrink-0 items-center border-b border-line px-4">
+        <span className="flex items-center gap-2 text-xs font-semibold">{tune ? <Icon.tune size={14} className="text-fg-muted" /> : <Icon.settings size={14} className="text-fg-muted" />}{tune ? "Tune motion" : "Customize"}</span>
+      </div>
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 pb-10 text-center">
+        <motion.span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-subtle text-fg-accent"
+          animate={reduced ? undefined : { y: [0, -5, 0] }} transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}>
+          <Icon.cursor size={22} />
+        </motion.span>
+        <p className="text-sm font-semibold">{loading ? "Getting the library ready…" : "Pick an icon"}</p>
+        {!loading && <p className="max-w-[240px] text-[13px] leading-relaxed text-fg-muted">{tune ? "Its motion controls open here." : "Its size, colour, motion and code open here, ready to copy."}</p>}
       </div>
     </div>
   );

@@ -27,7 +27,11 @@ const TONES = {
 const SIZES = { sm: "h-8 px-2.5 text-xs", md: "h-10 px-3.5 text-[13px]", lg: "h-11 px-4 text-[13px]" };
 const ICON_SIZES = { sm: "h-8 w-8", md: "h-10 w-10", lg: "h-11 w-11" };
 
-/** A button that squashes under the pointer and springs back. Every control in the UI uses it. */
+/**
+ * A button that squashes under the pointer and springs back. Every control in the UI uses it.
+ * `op-press` widens the hit area while it is held, so a press on the very edge still lands
+ * even though the button has shrunk away from the pointer.
+ */
 export const Pressable = forwardRef<HTMLButtonElement, PressableProps>(function Pressable(
   { tone = "ghost", size = "md", iconOnly, className, type = "button", title, children, ...props },
   ref
@@ -38,10 +42,10 @@ export const Pressable = forwardRef<HTMLButtonElement, PressableProps>(function 
       ref={ref}
       type={type}
       title={title ?? (iconOnly ? (props["aria-label"] as string | undefined) : undefined)}
-      whileTap={props.disabled ? undefined : { scale: 0.93 }}
+      whileTap={props.disabled ? undefined : { scale: iconOnly ? 0.9 : 0.96 }}
       transition={tap}
       className={cn(
-        "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-medium",
+        "op-press relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-medium",
         "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45",
         ring,
         TONES[tone],
@@ -159,10 +163,10 @@ export function Segmented<T extends string>({
             disabled={o.disabled}
             title={o.title}
             onClick={() => onChange(o.value)}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.96 }}
             transition={tap}
             className={cn(
-              "relative flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-colors duration-150 disabled:opacity-40",
+              "op-press relative flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-colors duration-150 disabled:opacity-40",
               ring,
               variant === "pill" ? "rounded-[9px]" : "-mb-px rounded-t-md",
               size === "sm" ? "h-8 px-2.5 text-xs" : size === "lg" ? "h-10 px-3.5 text-[13px]" : "h-9 px-3 text-xs",
@@ -218,6 +222,20 @@ export const ScrollArea = forwardRef<
 });
 
 /* ------------------------------------------------------------------ small pieces */
+
+type GlyphPath = { id: string; d: string; fill?: string; stroke?: string; strokeWidth?: number };
+
+/** A library icon drawn as plain SVG, with no motion machinery. For long lists of thumbnails. */
+export function StaticGlyph({ paths, viewBox = "0 0 24 24", size }: { paths: GlyphPath[]; viewBox?: string; size: number }) {
+  return (
+    <svg viewBox={viewBox} width={size} height={size} fill="none" aria-hidden>
+      {paths.map((p) => (
+        <path key={p.id} d={p.d} fill={p.fill || "none"} stroke={p.stroke || (p.fill && p.fill !== "none" ? "none" : "currentColor")}
+          strokeWidth={p.strokeWidth ?? (p.stroke ? 1.5 : undefined)} strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+    </svg>
+  );
+}
 
 export const Kbd = ({ children }: { children: React.ReactNode }) => (
   <kbd className="inline-flex h-[19px] min-w-[19px] items-center justify-center rounded-[5px] border border-line-control bg-app px-1 font-mono text-[10px] text-fg-muted">

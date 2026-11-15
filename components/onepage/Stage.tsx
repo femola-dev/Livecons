@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { LiveIcon } from "@/components/LiveIcon";
 import { COLORS } from "@/components/gallery/modules";
 import type { Gallery } from "@/components/gallery/useGallery";
 import { Slider } from "@/components/ui/Controls";
@@ -12,11 +11,9 @@ import type { IconMetadata } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Icon } from "./icons";
 import { Preview, type PreviewHandle } from "./Inspector";
-import { Kbd, Pressable, ScrollArea, Segmented, StatusPill, Swap } from "./micro";
+import { Kbd, Pressable, ScrollArea, Segmented, StaticGlyph, StatusPill, Swap } from "./micro";
 import { useSprings } from "./physics";
 import type { OnePage } from "./useOnePage";
-
-const STRIP_REACH = 20;
 
 /**
  * Centre module in Studio: the old /icon/… page, opened in place. A large stage for the selected
@@ -31,7 +28,7 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
   const [syntax, setSyntax] = useState<"motion" | "framer-motion">("motion");
   const [hoverPart, setHoverPart] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const { band, glide, tap, reduced } = useSprings();
+  const { band, glide, reduced } = useSprings();
   const variant = g.variant;
   const { stroke, color, size } = s.appearance;
   const spec = s.specOf(icon.id, variant);
@@ -63,13 +60,17 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
     }
   };
 
-  // Filmstrip: a window of neighbours around the selected icon.
+  // Filmstrip: the whole working list, drawn as plain SVG. Nothing is added or removed as you step,
+  // so the strip only ever scrolls; it never shifts under the selection.
   const at = s.list.findIndex((i) => i.id === icon.id);
-  const from = Math.max(0, at - STRIP_REACH);
-  const neighbours = s.list.slice(from, at + STRIP_REACH + 1);
+  const stripReady = useRef(false);
   useEffect(() => {
-    strip.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    strip.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced || !stripReady.current ? "auto" : "smooth" });
+    stripReady.current = true;
   }, [icon.id, reduced]);
+  const otherStyle = variant === "Lined" ? "Filled" : "Lined";
+  const otherCount = variant === "Lined" ? filled : lined;
+  const parityNote = icon.variants.Lined && icon.variants.Filled && lined !== filled ? `${otherStyle} has ${otherCount}, so each style is tuned separately` : "";
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -84,7 +85,7 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
                 {icon.name}
               </motion.h1>
             </AnimatePresence>
-            <p className="text-[11px] text-fg-muted">{icon.category}<span className="mx-1.5 text-fg-subtle">/</span>{data?.pathCount ?? 0} paths</p>
+            <p className="truncate text-[11px] text-fg-muted" title={parityNote || undefined}>{icon.category}<span className="mx-1.5 text-fg-subtle">/</span>{data?.pathCount ?? 0} paths{parityNote && <span className="text-fg-subtle"> · {parityNote}</span>}</p>
           </div>
           {status && <span className="hidden sm:block"><StatusPill status={status} /></span>}
         </div>
@@ -119,11 +120,11 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
                 </div>
                 <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-end gap-1.5">
                   {spec.parts.map((part) => (
-                    <motion.span key={part.id} tabIndex={0} onMouseEnter={() => setHoverPart(part.id)} onMouseLeave={() => setHoverPart(null)} onFocus={() => setHoverPart(part.id)} onBlur={() => setHoverPart(null)}
-                      whileHover={reduced ? undefined : { y: -2 }} transition={tap}
-                      className="cursor-default rounded-lg border border-line-control bg-raised px-2 py-1 text-[11px] text-fg shadow-xs transition-colors duration-150 hover:border-line-selected focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <span key={part.id} tabIndex={0} onMouseEnter={() => setHoverPart(part.id)} onMouseLeave={() => setHoverPart(null)} onFocus={() => setHoverPart(part.id)} onBlur={() => setHoverPart(null)}
+                      className={cn("cursor-default rounded-lg border bg-raised px-2 py-1 text-[11px] text-fg shadow-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                        hoverPart === part.id ? "border-line-selected" : "border-line-control")}>
                       {part.label} <span className="text-fg-subtle">{RECIPES[part.recipe].label}</span>
-                    </motion.span>
+                    </span>
                   ))}
                   <span className="ml-auto text-[11px] text-fg-muted">
                     {spec.trigger === "hover" ? "Hover to play" : spec.trigger === "click" ? "Click to play" : `Plays on ${spec.trigger}`} · hover a part to see its pivot
@@ -132,15 +133,14 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
               </Preview>
               <div className="grid shrink-0 gap-x-6 gap-y-3 rounded-2xl border border-line px-4 py-3.5 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_auto_auto] xl:items-center">
                 <Slider label="Stage zoom" value={zoom} min={64} max={280} step={4} onChange={setZoom} format={(v) => `${v} px`} />
-                {variant === "Lined" ? <Slider label="Stroke" value={stroke} min={0.75} max={3} step={0.25} onChange={(v) => s.setAppearance({ stroke: v })} format={(v) => `${v} px`} /> : <div className="hidden xl:block" />}
+                {variant === "Lined" ? <Slider label="Stroke" value={stroke} min={0.75} max={3} step={0.25} onChange={(v) => s.setAppearance({ stroke: v })} format={(v) => `${v} px`} /> : <div aria-hidden className="hidden sm:block" />}
                 <div className="flex items-center gap-1" role="radiogroup" aria-label="Preview color">
                   {COLORS.map((item) => (
-                    <motion.button key={item.value} type="button" role="radio" aria-checked={color === item.value} aria-label={item.label} title={item.label} onClick={() => s.setAppearance({ color: item.value })}
-                      whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }} transition={band}
-                      className="relative flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <button key={item.value} type="button" role="radio" aria-checked={color === item.value} aria-label={item.label} title={item.label} onClick={() => s.setAppearance({ color: item.value })}
+                      className="group relative flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                       {color === item.value && <motion.span layoutId="op-stage-swatch" transition={band} className="absolute inset-0 rounded-full border-2 border-accent" />}
-                      <span className="h-5 w-5 rounded-full border border-line" style={{ background: item.swatch }} />
-                    </motion.button>
+                      <span className="op-swatch h-5 w-5 rounded-full border border-line" style={{ background: item.swatch }} />
+                    </button>
                   ))}
                 </div>
                 <Segmented size="sm" label="Canvas background" value={plain ? "plain" : "dots"} onChange={(v) => setPlain(v === "plain")} options={[{ value: "dots", label: "Dots" }, { value: "plain", label: "Plain" }]} />
@@ -159,25 +159,18 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
         </AnimatePresence>
       </div>
 
-      {lined !== filled && icon.variants.Lined && icon.variants.Filled && (
-        <p className="flex shrink-0 items-center gap-2 border-t border-line px-5 py-2 text-[11px] text-fg-muted">
-          <Icon.info size={13} className="shrink-0 text-info" />Lined has <span className="font-mono">{lined}</span> paths and Filled has <span className="font-mono">{filled}</span>, so motion is tuned separately per style.
-        </p>
-      )}
-
       {/* Filmstrip */}
       <ScrollArea ref={strip} axis="x" className="op-no-scrollbar shrink-0 border-t border-line" contentClassName="flex w-max gap-1.5 px-4 py-3" aria-label="Neighbouring icons">
-        {neighbours.map((item) => {
+        {s.list.map((item) => {
           const active = item.id === icon.id;
           const itemData = item.variants[variant];
           return (
-            <motion.button key={item.id} type="button" aria-label={item.name} aria-current={active ? "true" : undefined} title={item.name} onClick={() => s.setActiveId(item.id)}
-              whileHover={reduced ? undefined : { y: -3 }} whileTap={{ scale: 0.9 }} transition={tap}
-              className={cn("relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+            <button key={item.id} type="button" aria-label={item.name} aria-current={active ? "true" : undefined} title={item.name} onClick={() => s.setActiveId(item.id)}
+              className={cn("op-strip-item group relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 active ? "border-transparent bg-accent-subtle text-fg-accent" : "border-line text-fg-muted hover:border-line-hover hover:text-fg")}>
-              {active && <motion.span layoutId="op-strip" transition={glide} className="absolute inset-0 rounded-xl ring-2 ring-inset ring-accent" />}
-              {itemData && <LiveIcon paths={itemData.paths} viewBox={itemData.viewBox} spec={null} size={22} />}
-            </motion.button>
+              {active && <motion.span layoutId="op-strip" transition={glide} style={{ borderRadius: 12 }} className="absolute inset-0 ring-2 ring-inset ring-accent" />}
+              <span className="op-strip-glyph relative inline-flex">{itemData && <StaticGlyph paths={itemData.paths} viewBox={itemData.viewBox} size={22} />}</span>
+            </button>
           );
         })}
       </ScrollArea>

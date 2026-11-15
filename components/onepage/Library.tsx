@@ -98,14 +98,20 @@ export function Rail({ g, s }: { g: Gallery; s: OnePage }) {
 
 type TileProps = {
   icon: IconMetadata; variant: IconVariant; spec: MotionSpec | null; selected: boolean; saved: boolean; paused: boolean;
-  status: StatusKey | null; rate: number; index: number;
+  status: StatusKey | null; rate: number; index: number; cols: number | null;
   onSelect: (id: string) => void; onOpen: (id: string) => void; onSave: (id: string) => void;
   register: (id: string, handle: LiveIconHandle | null) => void;
 };
 
-const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, status, rate, index, onSelect, onOpen, onSave, register }: TileProps) {
+/**
+ * One icon in the grid. The outer box is the hit area and never moves under the pointer: hover
+ * lift and press squash happen on the face inside it, so the pointer cannot fall off a tile it is
+ * resting on. The outer box only moves when the column count changes, and then it glides (FLIP).
+ */
+const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, status, rate, index, cols, onSelect, onOpen, onSave, register }: TileProps) {
   const ref = useRef<LiveIconHandle>(null);
   const [hover, setHover] = useState(false);
+  const [pressed, setPressed] = useState(false);
   const { tap, glide, band, reduced } = useSprings();
   const data = icon.variants[variant];
   const loops = spec?.trigger === "loop";
@@ -125,34 +131,37 @@ const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, 
   return (
     <motion.div
       data-id={icon.id}
-      className="op-tile group relative flex min-w-0 flex-col rounded-[14px]"
-      style={{ animationDelay: `${Math.min(index % PAGE, 30) * 9}ms` }}
-      whileHover={reduced ? undefined : { y: -2 }}
-      whileTap={{ scale: 0.95 }}
-      transition={tap}
+      layout={reduced ? false : "position"}
+      layoutDependency={cols}
+      transition={{ layout: glide }}
+      className="op-tile group relative min-w-0"
       onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      onMouseLeave={() => { setHover(false); setPressed(false); }}
       onFocus={() => setHover(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false); }}
     >
-      <span className={cn("absolute inset-0 rounded-[14px] border transition-colors duration-150", selected ? "border-transparent bg-accent-subtle" : "border-line bg-app group-hover:border-line-hover group-hover:shadow-xs")} />
-      {selected && <motion.span layoutId="op-selection" transition={glide} className="absolute inset-0 rounded-[14px] ring-2 ring-inset ring-accent" />}
-      <button type="button" aria-label={`Select ${icon.name}`} aria-pressed={selected} onClick={() => onSelect(icon.id)} onDoubleClick={() => onOpen(icon.id)}
+      <motion.div className="op-tile-face pointer-events-none absolute inset-0 flex flex-col" style={{ animationDelay: `${Math.min(index % PAGE, 14) * 8}ms` }}
+        initial={false} animate={{ y: hover && !pressed && !reduced ? -2 : 0, scale: pressed ? 0.96 : 1 }} transition={tap}>
+        <motion.span layout={!reduced} layoutDependency={cols} transition={{ layout: glide }} style={{ borderRadius: 14 }}
+          className={cn("absolute inset-0 border transition-colors duration-150", selected ? "border-transparent bg-accent-subtle" : "border-line bg-app group-hover:border-line-hover group-hover:shadow-xs")} />
+        {selected && <motion.span layoutId="op-selection" transition={glide} style={{ borderRadius: 14 }} className="absolute inset-0 ring-2 ring-inset ring-accent" />}
+        {status && <span title={statusMeta(status).label} className={cn("absolute left-3 top-3 h-1.5 w-1.5 rounded-full", statusMeta(status).dot)} />}
+        <div className={cn("relative flex flex-1 items-center justify-center pt-3", selected ? "text-fg-accent" : "text-fg")}>
+          {data ? <LiveIcon ref={ref} paths={data.paths} viewBox={data.viewBox} spec={spec} size={30} playbackRate={rate} /> : <span className="text-xs text-fg-subtle">—</span>}
+        </div>
+        <span className={cn("relative truncate px-2.5 pb-2.5 text-center text-[11px]", selected ? "font-medium text-fg-accent" : "text-fg-muted")}>{icon.name}</span>
+      </motion.div>
+      <button type="button" aria-label={`Select ${icon.name}`} aria-pressed={selected} title={icon.name} onClick={() => onSelect(icon.id)} onDoubleClick={() => onOpen(icon.id)}
+        onPointerDown={() => setPressed(true)} onPointerUp={() => setPressed(false)} onPointerCancel={() => setPressed(false)}
         className="absolute inset-0 rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" />
-      {status && <span title={statusMeta(status).label} className={cn("pointer-events-none absolute left-3 top-3 h-1.5 w-1.5 rounded-full", statusMeta(status).dot)} />}
-      <motion.button type="button" aria-label={`${saved ? "Remove" : "Save"} ${icon.name}`} aria-pressed={saved} onClick={() => onSave(icon.id)}
-        whileTap={{ scale: 0.8 }} transition={tap}
+      <button type="button" aria-label={`${saved ? "Remove" : "Save"} ${icon.name}`} aria-pressed={saved} onClick={() => onSave(icon.id)}
         className={cn("op-tile-save absolute right-0.5 top-0.5 z-10 flex h-9 w-9 items-center justify-center rounded-lg transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-          saved ? "text-fg-accent" : "text-fg-muted opacity-0 hover:text-fg group-focus-within:opacity-100 group-hover:opacity-100")}>
+          saved ? "text-fg-accent" : "text-fg-subtle opacity-0 hover:text-fg group-focus-within:opacity-100 group-hover:opacity-100")}>
         <motion.span key={String(saved)} className="relative inline-flex" initial={saved && !reduced ? { scale: 0.3, rotate: -18 } : false} animate={{ scale: 1, rotate: 0 }} transition={band}>
-          {saved ? <Icon.bookmarkFilled size={14} /> : <Icon.bookmark size={14} />}
+          <Icon.bookmark size={14} />
           {saved && !reduced && <motion.span aria-hidden className="absolute inset-[-6px] rounded-full border border-accent" initial={{ scale: 0.4, opacity: 0.7 }} animate={{ scale: 1.5, opacity: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} />}
         </motion.span>
-      </motion.button>
-      <div className={cn("pointer-events-none relative flex flex-1 items-center justify-center pt-3", selected ? "text-fg-accent" : "text-fg")}>
-        {data ? <LiveIcon ref={ref} paths={data.paths} viewBox={data.viewBox} spec={spec} size={30} playbackRate={rate} /> : <span className="text-xs text-fg-subtle">—</span>}
-      </div>
-      <span className={cn("pointer-events-none relative truncate px-2.5 pb-2.5 text-center text-[11px]", selected ? "font-medium text-fg-accent" : "text-fg-muted")} title={icon.name}>{icon.name}</span>
+      </button>
     </motion.div>
   );
 });
@@ -182,14 +191,19 @@ function Empty({ icon: EmptyIcon, title, children, action }: { icon: IconType; t
 /**
  * Centre module for Library and Review: the same grid, so switching between browsing and approving
  * keeps the scroll position and selection. Review adds status dots, playback speed and "Play all".
+ *
+ * `cols` is the column count for the width this surface is heading to (worked out by the shell).
+ * Setting it explicitly means a panel sliding open changes the columns once, not at every
+ * threshold the animated width happens to cross; the tiles then glide to their new places.
+ * The toolbar and heading keep the same height in both views, so the grid never jumps vertically.
  */
-export function LibraryView({ g, s, searchRef }: { g: Gallery; s: OnePage; searchRef: React.RefObject<HTMLInputElement> }) {
+export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage; searchRef: React.RefObject<HTMLInputElement>; cols: number | null }) {
   const review = s.view === "review";
   const scrollRef = useRef<HTMLDivElement>(null);
   const handles = useRef(new Map<string, LiveIconHandle>());
   const waveTimers = useRef<number[]>([]);
   const [limit, setLimit] = useState(PAGE);
-  const { band, reduced } = useSprings();
+  const { band, settle, reduced } = useSprings();
 
   const register = useCallback((id: string, handle: LiveIconHandle | null) => {
     if (handle) handles.current.set(id, handle);
@@ -204,14 +218,14 @@ export function LibraryView({ g, s, searchRef }: { g: Gallery; s: OnePage; searc
     scrollRef.current?.scrollTo({ top: 0 });
   }, [g.query, g.category, g.variant, g.trigger, s.savedOnly, s.status, s.recipe, review]);
 
-  // Keep the selected tile rendered and in view (J/K can step past the first page).
+  // Follow the selection only when it moved by keyboard or deep link. A click is already under the pointer.
   const activeIndex = s.list.findIndex((i) => i.id === s.activeId);
   useEffect(() => {
-    if (activeIndex < 0) return;
+    if (s.stepNonce === 0 || activeIndex < 0) return;
     if (activeIndex >= limit) { setLimit(Math.ceil((activeIndex + 1) / PAGE) * PAGE); return; }
     scrollRef.current?.querySelector(`[data-id="${CSS.escape(s.list[activeIndex].id)}"]`)?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex, limit]);
+  }, [s.stepNonce, limit]);
 
   useEffect(() => () => waveTimers.current.forEach((t) => window.clearTimeout(t)), []);
   const playAll = () => {
@@ -229,10 +243,11 @@ export function LibraryView({ g, s, searchRef }: { g: Gallery; s: OnePage; searc
 
   const title = s.savedOnly ? "Saved" : g.category === "All" ? (review ? "Motion review" : "All icons") : g.category;
   const approved = s.reviewCounts.all ? s.reviewCounts.reviewed / s.reviewCounts.all : 0;
+  const gridStyle = cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined;
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {/* Toolbar */}
+      {/* Toolbar: one row in both views */}
       <div className="flex shrink-0 flex-col gap-2.5 border-b border-line px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <label className="op-search relative flex h-11 min-w-[200px] flex-1 items-center rounded-xl border border-line-control bg-tile transition-[border-color,box-shadow,background-color] duration-200 focus-within:border-line-selected focus-within:bg-app focus-within:shadow-[0_0_0_4px_rgb(var(--lc-accent-rgb)/0.12)]">
@@ -275,46 +290,45 @@ export function LibraryView({ g, s, searchRef }: { g: Gallery; s: OnePage; searc
               <option value="all">Every status</option><option value="auto">Auto</option><option value="custom">Custom</option><option value="reviewed">Reviewed</option>
             </select>
           )}
-          <Pressable iconOnly tone={s.savedOnly ? "soft" : "outline"} aria-label="Show saved icons" aria-pressed={s.savedOnly} onClick={() => s.setSavedOnly(!s.savedOnly)}>
-            {s.savedOnly ? <Icon.bookmarkFilled size={15} /> : <Icon.bookmark size={15} />}
-          </Pressable>
+          <Pressable iconOnly tone={s.savedOnly ? "soft" : "outline"} aria-label="Show saved icons" aria-pressed={s.savedOnly} onClick={() => s.setSavedOnly(!s.savedOnly)}><Icon.bookmark size={15} /></Pressable>
         </div>
-        {review && (
-          <div className="flex flex-wrap items-center gap-2">
-            <select aria-label="Motion recipe" value={s.recipe} onChange={(e) => s.setRecipe(e.target.value)} className="op-select">
-              <option value="all">Any motion</option>
-              {RECIPE_OPTIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
-            </select>
-            <div className="flex min-w-[160px] flex-1 items-center gap-3 text-[11px] text-fg-muted">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-track" role="progressbar" aria-label="Approved" aria-valuemin={0} aria-valuemax={s.reviewCounts.all} aria-valuenow={s.reviewCounts.reviewed}>
-                <motion.div className="h-full rounded-full bg-success" initial={false} animate={{ width: `${approved * 100}%` }} transition={band} />
-              </div>
-              <span className="whitespace-nowrap font-mono tabular-nums"><Ticker value={s.reviewCounts.reviewed} /> / {s.reviewCounts.all.toLocaleString()} approved</span>
-            </div>
-            {!OWNER_MODE && <span className="text-[11px] text-fg-subtle">Read-only outside local dev</span>}
-          </div>
-        )}
       </div>
 
-      {/* Heading */}
+      {/* Heading: fixed height; Review's extra controls sit on the right of it */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 px-5">
         <div className="flex min-w-0 items-baseline gap-2">
           <h1 className="truncate text-[13px] font-semibold">{title}</h1>
           <span className="font-mono text-[11px] text-fg-muted">{g.loading ? "Loading…" : <Ticker value={s.list.length} />}</span>
         </div>
-        <AnimatePresence initial={false}>
-          {s.filtersActive && (
-            <motion.div key="reset" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={band}>
-              <Pressable size="sm" tone="ghost" className="text-fg-accent hover:text-fg-accent" onClick={s.clearFilters}><Icon.reset size={12} />Reset filters</Pressable>
-            </motion.div>
+        <div className="flex min-w-0 items-center gap-3">
+          {review && (
+            <>
+              <div className="hidden items-center gap-2.5 text-[11px] text-fg-muted md:flex">
+                <div className="h-1.5 w-28 overflow-hidden rounded-full bg-track" role="progressbar" aria-label="Approved" aria-valuemin={0} aria-valuemax={s.reviewCounts.all} aria-valuenow={s.reviewCounts.reviewed}>
+                  <motion.div className="h-full rounded-full bg-success" initial={false} animate={{ width: `${approved * 100}%` }} transition={settle} />
+                </div>
+                <span className="whitespace-nowrap font-mono tabular-nums"><Ticker value={s.reviewCounts.reviewed} /> / {s.reviewCounts.all.toLocaleString()} approved</span>
+              </div>
+              <select aria-label="Motion recipe" value={s.recipe} onChange={(e) => s.setRecipe(e.target.value)} className="op-select !h-8">
+                <option value="all">Any motion</option>
+                {RECIPE_OPTIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+              </select>
+            </>
           )}
-        </AnimatePresence>
+          <AnimatePresence initial={false}>
+            {s.filtersActive && (
+              <motion.div key="reset" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={band}>
+                <Pressable size="sm" tone="ghost" className="text-fg-accent hover:text-fg-accent" onClick={s.clearFilters}><Icon.reset size={12} />Reset filters</Pressable>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       {/* Grid */}
       <ScrollArea ref={scrollRef} className="min-h-0 flex-1" contentClassName="px-5 pb-6" aria-busy={g.loading}>
         {g.loading ? (
-          <div className="op-grid" aria-label="Loading icons">
+          <div className="op-grid" style={gridStyle} aria-label="Loading icons">
             {Array.from({ length: 28 }, (_, i) => <div key={i} className="op-tile-skeleton rounded-[14px]" style={{ animationDelay: `${i * 40}ms` }} />)}
           </div>
         ) : g.error ? (
@@ -326,11 +340,11 @@ export function LibraryView({ g, s, searchRef }: { g: Gallery; s: OnePage; searc
           </Empty>
         ) : (
           <>
-            <div className={cn("op-grid", s.prefs.compact && "op-grid-compact")}>
+            <div className={cn("op-grid", s.prefs.compact && "op-grid-compact")} style={gridStyle}>
               {s.list.slice(0, limit).map((item, index) => (
                 <Tile key={item.id} icon={item} variant={g.variant} spec={s.specOf(item.id, g.variant)} selected={item.id === s.activeId}
                   saved={s.saved.includes(item.id)} paused={g.paused} status={review ? s.statusOf(item.id, g.variant) : null} rate={review ? s.playbackRate : 1}
-                  index={index} onSelect={s.select} onOpen={open} onSave={s.toggleSaved} register={register} />
+                  index={index} cols={cols} onSelect={s.select} onOpen={open} onSave={s.toggleSaved} register={register} />
               ))}
             </div>
             {s.list.length > limit && (
@@ -346,7 +360,9 @@ export function LibraryView({ g, s, searchRef }: { g: Gallery; s: OnePage; searc
       <div className="flex h-10 shrink-0 items-center justify-between gap-3 border-t border-line px-5 text-[11px] text-fg-muted">
         <span>{g.loading ? "Getting things ready" : `${Math.min(limit, s.list.length)} of ${s.list.length.toLocaleString()} shown`}</span>
         <span className="hidden items-center gap-1.5 sm:flex">
-          {review ? <><Kbd>R</Kbd> approve<span className="mx-1.5 text-fg-subtle">·</span><Kbd>Space</Kbd> replay</> : <>Hover to preview<span className="mx-1.5 text-fg-subtle">·</span>Double-click for Studio</>}
+          {review
+            ? OWNER_MODE ? <><Kbd>R</Kbd> approve<span className="mx-1.5 text-fg-subtle">·</span><Kbd>Space</Kbd> replay</> : <>Read-only outside local dev<span className="mx-1.5 text-fg-subtle">·</span><Kbd>Space</Kbd> replay</>
+            : <>Hover to preview<span className="mx-1.5 text-fg-subtle">·</span>Double-click for Studio</>}
         </span>
       </div>
     </div>
