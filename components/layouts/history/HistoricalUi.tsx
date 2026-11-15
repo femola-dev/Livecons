@@ -17,7 +17,7 @@ import { BoardLayout, CanvasLayout, CustomizeLayout, GuidedLayout, WorkspaceLayo
 // 142873d — first icon workspace
 import { SiteHeader as WorkspaceV1Header } from "./v5-workspace/SiteHeader";
 import { IconWorkspace as WorkspaceV1 } from "./v5-workspace/IconWorkspace";
-// proposal — one-page studio (brings its own top bar)
+// c6ae936 — one-page studio, the default (brings its own top bar)
 import { OnePageApp } from "@/components/onepage/OnePageApp";
 
 const FIVE_LAYOUTS = {
@@ -52,7 +52,7 @@ function ModularLayouts({ id, g }: { id: keyof typeof MODULAR_LAYOUTS; g: Galler
   return <View g={g} searchRef={searchRef} />;
 }
 
-/** Renders one recorded or proposed home-page UI (header included) by registry id. */
+/** Renders one home-page UI that brings its own header, by registry id. */
 export function HistoricalUi({ id, g }: { id: string; g: Gallery }) {
   if (id === "one-page") {
     return (

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronUp, History } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { CURRENT_UI, UI_VERSIONS } from "./registry";
+import { DEFAULT_UI, UI_VERSIONS } from "./registry";
 import { useUiHistory } from "./UiHistoryProvider";
 
 const formatDate = (iso: string) =>
@@ -106,11 +106,8 @@ export function UiHistoryChip() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className={cn("truncate text-[13px] font-medium", selected && "text-fg-accent")}>{v.name}</span>
-                        {v.id === CURRENT_UI && (
-                          <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-medium text-fg-on-accent">Current</span>
-                        )}
-                        {v.proposed && (
-                          <span className="rounded-full border border-line-selected px-1.5 py-px text-[10px] font-medium text-fg-accent">Proposed</span>
+                        {v.id === DEFAULT_UI && (
+                          <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-medium text-fg-on-accent">Default</span>
                         )}
                       </span>
                       <span className="mt-0.5 block font-mono text-[11px] text-fg-muted">

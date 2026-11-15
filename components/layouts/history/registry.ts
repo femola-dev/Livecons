@@ -1,7 +1,8 @@
 /**
- * Every home-page UI Livecons has shipped, oldest first, followed by any proposed one.
- * Each historical entry is a frozen port of that commit's page + components, living under
- * components/layouts/history/<folder>. "current" renders the live components/workspace UI.
+ * Every home-page UI Livecons has shipped, oldest first; the last entry is the default.
+ * Entries up to 142873d are frozen ports of that commit's page + components, living under
+ * components/layouts/history/<folder>. "floating-workspace" renders the live components/workspace
+ * UI, and "one-page" renders components/onepage.
  */
 export type UiVersion = {
   id: string;
@@ -13,8 +14,6 @@ export type UiVersion = {
   description: string;
   /** Several UIs shipped together in one commit share a group label. */
   group?: string;
-  /** A suggested UI that has not shipped as the default. */
-  proposed?: boolean;
 };
 
 export const UI_VERSIONS: UiVersion[] = [
@@ -133,24 +132,27 @@ export const UI_VERSIONS: UiVersion[] = [
     description: "“Small icons. Big personality.” intro, category rail, tile grid and an always-on Appearance / Motion / Code inspector.",
   },
   {
-    id: "current",
+    id: "floating-workspace",
     name: "Floating workspace",
     date: "2026-11-13",
     commit: "c410874",
     commitTitle: "Layout Update",
-    description: "Current default: header merged into the canvas, rounded floating surfaces, inspector slides in when you pick an icon.",
+    description: "Header merged into the canvas, rounded floating surfaces, inspector slides in when you pick an icon.",
   },
   {
     id: "one-page",
     name: "One-page studio",
     date: "2026-11-14",
-    commit: "proposal",
-    commitTitle: "Propose a one-page studio with rubber-band layout physics",
-    proposed: true,
-    description: "Suggested next step: Library, Studio, Review and Import as modules of one workspace on the same floating surfaces, with rubber-band layout physics and micro-interactions.",
+    commit: "c6ae936",
+    commitTitle: "Propose UI 15: a one-page studio with rubber-band layout physics",
+    description: "Library, Studio, Review and Import as views of one workspace on the same floating surfaces, with rubber-band layout physics, micro-interactions and Central icons.",
   },
 ];
 
-export const CURRENT_UI = "current";
+/** What a plain visit to "/" shows. */
+export const DEFAULT_UI = "one-page";
+
+/** The one UI that sits under the shared SiteHeader; every other entry brings its own header. */
+export const SITE_HEADER_UI = "floating-workspace";
 
 export const isUiVersion = (id: unknown): id is string => UI_VERSIONS.some((v) => v.id === id);

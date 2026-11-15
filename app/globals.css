@@ -364,7 +364,7 @@ p, span, li {
 @media (hover: none) { .wv1-tile-save { opacity: 1; } }
 
 /* ───────────────────────────────────────────────────────────────────────────────
- * One-page studio (components/onepage) — proposed UI 15. Everything is prefixed op-.
+ * One-page studio (components/onepage) — UI 15, the default. Everything is prefixed op-.
  * ─────────────────────────────────────────────────────────────────────────────── */
 @layer components {
   .op-app { display: flex; height: 100dvh; min-height: 0; flex-direction: column; overflow: hidden; background: var(--lc-workspace-canvas); }
