@@ -77,7 +77,7 @@ export function useLayout() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]")) return;
+      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable]")) return;
       if (!/^[0-9]$/.test(e.key)) return;
       const n = e.key === "0" ? 10 : Number(e.key);
       if (n <= LAYOUTS.length) {

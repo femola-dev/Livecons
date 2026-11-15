@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useId } from "react";
+import React from "react";
+import { Slider as DialSlider } from "dialkit";
+import { useTheme } from "./Theme";
 import { cn } from "@/lib/cn";
 
 const focusRing =
@@ -182,45 +184,16 @@ export function Toggle({
 
 /* ------------------------------------------------------------ Slider */
 
-/** Blank_2.7 › Slider · Show Label / Value. Native range input, accent-filled. */
-export function Slider({
-  label,
-  value,
-  min,
-  max,
-  step = 1,
-  onChange,
-  format = (v) => String(v),
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step?: number;
-  onChange: (v: number) => void;
-  format?: (v: number) => string;
+/** DialKit's real slider, themed by Livecons; existing px/s formatters retain their units. */
+export function Slider({ label, value, min, max, step = 1, onChange, format }: {
+  label: string; value: number; min: number; max: number; step?: number;
+  onChange: (value: number) => void; format?: (value: number) => string;
 }) {
-  const id = useId();
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between text-[13px]">
-        <label htmlFor={id} className="font-medium text-fg">
-          {label}
-        </label>
-        <span className="rounded-md border border-line-control bg-field px-2 py-0.5 font-mono text-xs tabular-nums text-fg">
-          {format(value)}
-        </span>
-      </div>
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className={cn("h-1.5 w-full cursor-pointer accent-accent", focusRing)}
-      />
-    </div>
-  );
+  const { theme } = useTheme();
+  const unit = format?.(value).replace(/^-?[\d.,]+/, "").trim();
+  return <div className="dialkit-root lc-slider min-w-0" data-theme={theme}
+    style={{ "--lc-slider-unit": JSON.stringify(unit ? " " + unit : "") } as React.CSSProperties}
+    onKeyDown={(event) => { if (!event.metaKey && !event.ctrlKey && event.key !== "Escape") event.stopPropagation(); }}>
+    <DialSlider label={label} value={value} min={min} max={max} step={step} unit={unit} onChange={onChange} />
+  </div>;
 }

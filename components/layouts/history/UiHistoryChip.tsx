@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, ChevronUp, History } from "lucide-react";
+import { Icon } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import { DEFAULT_UI, UI_VERSIONS } from "./registry";
 import { useUiHistory } from "./UiHistoryProvider";
@@ -26,7 +26,7 @@ export function UiHistoryChip() {
       if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
       if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
       // Leave ⌘↑/⌘↓ alone in text fields, where they move the caret.
-      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]")) return;
+      if ((e.target as HTMLElement | null)?.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable]")) return;
       e.preventDefault();
       const next = UI_VERSIONS[index + (e.key === "ArrowDown" ? 1 : -1)];
       if (next) setVersion(next.id);
@@ -69,7 +69,7 @@ export function UiHistoryChip() {
       {open && (
         <div
           id={listId}
-          className="absolute bottom-full left-0 mb-2 w-[min(360px,calc(100vw-32px))] overflow-hidden rounded-2xl border border-line bg-raised shadow-raised"
+          className="absolute bottom-full left-0 mb-2 w-[min(360px,calc(100vw-32px))] lc-menu-surface overflow-hidden"
         >
           <div className="flex items-baseline justify-between border-b border-line px-4 py-3">
             <span className="text-[13px] font-semibold">UI history</span>
@@ -115,7 +115,7 @@ export function UiHistoryChip() {
                       </span>
                       <span className="mt-1 block text-[12px] leading-snug text-fg-muted">{v.description}</span>
                     </span>
-                    {selected && <Check className="mt-0.5 h-4 w-4 shrink-0 text-fg-accent" />}
+                    {selected && <Icon.check className="mt-0.5 h-4 w-4 shrink-0 text-fg-accent" />}
                   </button>
                 </li>
               );
@@ -137,12 +137,12 @@ export function UiHistoryChip() {
           "hover:bg-tile focus-visible:outline-none focus-visible:ring-2"
         )}
       >
-        <History className="h-4 w-4 text-fg-accent" />
+        <Icon.history className="h-4 w-4 text-fg-accent" />
         <span className="max-w-[44vw] truncate">{active.name}</span>
         <span className="font-mono text-[11px] text-fg-muted">
           {index + 1}/{UI_VERSIONS.length}
         </span>
-        <ChevronUp className={cn("h-3.5 w-3.5 text-fg-muted transition-transform duration-150", !open && "rotate-180")} />
+        <Icon.chevronDown className={cn("h-3.5 w-3.5 text-fg-muted transition-transform duration-150", open && "rotate-180")} />
       </button>
     </div>
   );

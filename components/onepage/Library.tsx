@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Dropdown";
+
 import { AnimatePresence, motion } from "motion/react";
 import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
@@ -259,11 +261,11 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex max-w-full shrink-0 items-center gap-2.5">
             <span className="relative min-w-0">
-              <select aria-label="Icon pack" value={g.library} onChange={(e) => g.setLibrary(e.target.value)} disabled={g.loading || !g.libraries.length}
-                className="op-select !h-11 w-full max-w-[220px] appearance-none !rounded-xl !pl-3.5 !pr-9 font-medium disabled:opacity-60">
-                {g.libraries.length ? g.libraries.map((pack) => <option key={pack.id} value={pack.id}>{pack.name}</option>) : <option value="livecons">Universal Icons</option>}
-              </select>
-              <Icon.chevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted" />
+              <Select aria-label="Icon pack" value={g.library} onValueChange={(value) => g.setLibrary(value)} disabled={g.loading || !g.libraries.length}
+                className="op-select !h-11 w-full max-w-[220px] appearance-none !rounded-xl !pl-3.5 !pr-3 font-medium disabled:opacity-60">
+                {g.libraries.length ? g.libraries.map((pack) => <option key={pack.id} value={pack.id} data-icon="library" data-count={pack.iconCount} data-description={pack.source === "upload" ? "Imported icon pack" : "Built-in library"}>{pack.name}</option>) : <option value="livecons">Universal Icons</option>}
+              </Select>
+
             </span>
             <Segmented size="lg" label="Icon style" value={g.variant} onChange={g.setVariant} options={(["Lined", "Filled"] as const).map((style) => ({ value: style, label: style, disabled: g.libraries.find((pack) => pack.id === g.library)?.variants.includes(style) === false }))} />
           </div>
@@ -298,13 +300,13 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
         </div>
         {/* Filters that live in the rail on wide screens */}
         <div className={cn("flex flex-wrap items-center gap-2", s.prefs.rail && "lg:hidden")}>
-          <select aria-label="Category" value={g.category} onChange={(e) => { g.setCategory(e.target.value); s.setSavedOnly(false); }} className="op-select min-w-0 flex-1">
-            {g.categories.map(({ name, count }) => <option key={name} value={name}>{name === "All" ? "All categories" : name} · {count}</option>)}
-          </select>
+          <Select aria-label="Category" value={g.category} onValueChange={(value) => { g.setCategory(value); s.setSavedOnly(false); }} className="op-select min-w-0 flex-1">
+            {g.categories.map(({ name, count }) => <option key={name} value={name} data-icon={`category:${name}`} data-count={count}>{name === "All" ? "All use cases" : name}</option>)}
+          </Select>
           {review && (
-            <select aria-label="Approval status" value={s.status} onChange={(e) => s.setStatus(e.target.value as StatusFilter)} className="op-select">
-              <option value="all">Every status</option><option value="auto">Auto</option><option value="custom">Custom</option><option value="reviewed">Reviewed</option>
-            </select>
+            <Select aria-label="Approval status" value={s.status} onValueChange={(value) => s.setStatus(value as StatusFilter)} className="op-select">
+              <option value="all" data-icon="shapes">Every status</option><option value="auto" data-icon="motion">Auto</option><option value="custom" data-icon="tune">Custom</option><option value="reviewed" data-icon="approve">Reviewed</option>
+            </Select>
           )}
           <Pressable iconOnly tone={s.savedOnly ? "soft" : "outline"} aria-label="Show saved icons" aria-pressed={s.savedOnly} onClick={() => s.setSavedOnly(!s.savedOnly)}><Icon.bookmark size={15} /></Pressable>
         </div>
@@ -327,10 +329,10 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
                 </div>
                 <span className="whitespace-nowrap font-mono tabular-nums"><Ticker value={s.reviewCounts.reviewed} /> / {s.reviewCounts.all.toLocaleString()} approved</span>
               </div>
-              <select aria-label="Motion recipe" value={s.recipe} onChange={(e) => s.setRecipe(e.target.value)} className="op-select !h-8">
+              <Select aria-label="Motion recipe" value={s.recipe} onValueChange={(value) => s.setRecipe(value)} className="op-select !h-8">
                 <option value="all">Any motion</option>
                 {RECIPE_OPTIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
-              </select>
+              </Select>
             </>
           )}
           <AnimatePresence initial={false}>

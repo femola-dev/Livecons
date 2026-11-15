@@ -331,7 +331,7 @@ export function useStepKeys(g: Gallery, { arrows = true }: { arrows?: boolean } 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const typing = (e.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]");
+      const typing = (e.target as HTMLElement | null)?.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable]");
       if (typing) return;
       if (e.key === "j" || (arrows && (e.key === "ArrowDown" || e.key === "ArrowRight"))) {
         e.preventDefault();

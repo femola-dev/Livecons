@@ -1,5 +1,8 @@
 "use client";
 
+import { Select } from "@/components/ui/Dropdown";
+import { Icon as BrandIcon } from "@/components/ui/brand-icons";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -115,7 +118,7 @@ export function IconWorkspace({ g }: { g: Gallery }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
-      const typing = target.closest("input, textarea, select, [contenteditable]");
+      const typing = target.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable]");
       if (((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") || (event.key === "/" && !typing)) {
         event.preventDefault();
         if (!mobileInspector) searchRef.current?.focus();
@@ -227,9 +230,9 @@ export function IconWorkspace({ g }: { g: Gallery }) {
               </div>
               <details ref={settingsRef} className="workspace-settings relative">
                 <summary aria-label="Workspace setup" className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-[10px] border border-line-control text-fg-muted hover:bg-tile focus-visible:outline-none focus-visible:ring-2"><Settings2 size={17} /></summary>
-                <div className="absolute right-0 top-14 z-30 w-64 rounded-xl border border-line bg-raised p-3 shadow-raised">
+                <div className="absolute right-0 top-14 z-30 lc-menu-surface w-64 p-3">
                   <p className="px-2 pb-2 pt-1 text-sm font-semibold">Make room for your flow</p>
-                  {([{ key: "categories", label: "Category sidebar", Icon: PanelLeft }, { key: "compact", label: "Compact grid", Icon: Grid2X2 }] as const).map(({ key, label, Icon }) => <label key={key} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-[13px] hover:bg-tile"><Icon size={15} className="text-fg-muted" /><span className="flex-1">{label}</span><input type="checkbox" checked={prefs[key]} onChange={(event) => setPrefs((p) => ({ ...p, [key]: event.target.checked }))} className="h-4 w-4 accent-accent" /></label>)}
+                  {([{ key: "categories", label: "Category sidebar", Icon: BrandIcon.railToggle }, { key: "compact", label: "Compact grid", Icon: BrandIcon.gridCompact }] as const).map(({ key, label, Icon }) => <label key={key} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-[13px] hover:bg-tile"><Icon size={15} className="text-fg-muted" /><span className="flex-1">{label}</span><input type="checkbox" checked={prefs[key]} onChange={(event) => setPrefs((p) => ({ ...p, [key]: event.target.checked }))} className="h-4 w-4 accent-accent" /></label>)}
                   <p className="px-2 pt-2 text-xs leading-relaxed text-fg-muted">Your setup is remembered on this device.</p>
                 </div>
               </details>
@@ -238,13 +241,13 @@ export function IconWorkspace({ g }: { g: Gallery }) {
               <div className="flex rounded-lg bg-track p-0.5" role="group" aria-label="Icon style">{(["Lined", "Filled"] as const).map((style) => <button key={style} type="button" aria-pressed={g.variant === style} onClick={() => g.setVariant(style)} className={cn("flex h-10 items-center gap-2 rounded-md px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-2", g.variant === style ? "bg-app text-fg shadow-thumb" : "text-fg-muted hover:text-fg")}><Shapes size={13} fill={style === "Filled" ? "currentColor" : "none"} />{style}</button>)}</div>
               <div className="flex items-center gap-2">
                 <label className="sr-only" htmlFor="trigger-filter">Filter by motion trigger</label>
-                <select id="trigger-filter" value={g.trigger} onChange={(event) => g.setTrigger(event.target.value as TriggerFilter)} className="h-10 max-w-[130px] rounded-lg border border-line bg-app px-2 text-xs text-fg-muted focus-visible:outline-none focus-visible:ring-2"><option value="all">Any motion</option><option value="hover">On hover</option><option value="click">On click</option><option value="loop">Looping</option></select>
+                <Select aria-label="Motion trigger" id="trigger-filter" value={g.trigger} onValueChange={(value) => g.setTrigger(value as TriggerFilter)} className="h-10 max-w-[130px] rounded-lg border border-line bg-app px-2 text-xs text-fg-muted focus-visible:outline-none focus-visible:ring-2"><option value="all">Any motion</option><option value="hover">On hover</option><option value="click">On click</option><option value="loop">Looping</option></Select>
                 <Button variant="ghost" iconOnly aria-label={g.paused ? "Resume previews" : "Pause previews"} aria-pressed={g.paused} onClick={() => g.setPaused(!g.paused)}>{g.paused ? <Play size={15} /> : <Pause size={15} />}</Button>
                 {icon && !showInspector && <Button variant="secondary" className="hidden lg:inline-flex" iconOnly aria-label="Show inspector" aria-controls="icon-inspector" aria-expanded={false} onClick={() => openModule(module)}><PanelRight size={16} /></Button>}
               </div>
             </div>
               <div className={cn("flex items-center gap-2", prefs.categories && "lg:hidden")}>
-              <label className="sr-only" htmlFor="category-filter">Category</label><select id="category-filter" value={g.category} onChange={(event) => { g.setCategory(event.target.value); setSavedOnly(false); }} className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-app px-3 text-xs">{g.categories.map(({ name, count }) => <option key={name} value={name}>{name === "All" ? "All categories" : name} · {count}</option>)}</select>
+              <label className="sr-only" htmlFor="category-filter">Category</label><Select aria-label="Category" id="category-filter" value={g.category} onValueChange={(value) => { g.setCategory(value); setSavedOnly(false); }} className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-app px-3 text-xs">{g.categories.map(({ name, count }) => <option key={name} value={name}>{name === "All" ? "All categories" : name} · {count}</option>)}</Select>
               <Button variant={savedOnly ? "primary" : "secondary"} iconOnly aria-label="Show saved icons" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}><Bookmark size={15} /></Button>
               <Button variant="secondary" iconOnly aria-label="Open inspector" aria-controls="icon-inspector" aria-expanded={showInspector} disabled={!icon} onClick={() => openModule(module)}><PanelRight size={15} /></Button>
             </div>
@@ -294,13 +297,13 @@ export function IconWorkspace({ g }: { g: Gallery }) {
                   <button type="button" className="flex min-h-10 items-center gap-2 text-xs text-fg-muted hover:text-fg" onClick={() => { setSize(24); setStroke(1.5); setColor("currentColor"); }}><RotateCcw size={12} />Reset appearance</button>
                 </>}
                 {module === "motion" && (spec ? <>
-                  <div><label className="module-label" htmlFor="motion-trigger">Play animation</label><select id="motion-trigger" value={spec.trigger} onChange={(event) => updateSpec({ trigger: event.target.value as MotionSpec["trigger"] })} className="module-select"><option value="hover">On hover</option><option value="click">On click</option><option value="loop">On loop</option><option value="mount">On mount</option></select></div>
+                  <div><label className="module-label" htmlFor="motion-trigger">Play animation</label><Select aria-label="Play animation" id="motion-trigger" value={spec.trigger} onValueChange={(value) => updateSpec({ trigger: value as MotionSpec["trigger"] })} className="module-select"><option value="hover">On hover</option><option value="click">On click</option><option value="loop">On loop</option><option value="mount">On mount</option></Select></div>
                   <Slider label="Duration" value={currentDuration} min={0.1} max={2} step={0.1} format={(value) => `${value.toFixed(1)} s`} onChange={(value) => updateSpec({ parts: spec.parts.map((part) => ({ ...part, transition: part.transition.type === "easing" ? { ...part.transition, duration: value } : { type: "spring", visualDuration: value, bounce: 0 } })) })} />
-                  <div><div className="module-label"><span>Moving parts</span><span className="text-[10px] font-normal text-fg-muted">{spec.parts.length} parts</span></div><div className="space-y-2">{spec.parts.map((part) => <div key={part.id} className="flex items-center gap-2 rounded-lg border border-line bg-tile px-3 py-1" onMouseEnter={() => setHighlight(part.id)} onMouseLeave={() => setHighlight(null)}><span className="min-w-0 flex-1 truncate text-xs" title={part.label}>{part.label}</span><select aria-label={`${part.label} animation`} value={part.recipe} onChange={(event) => updatePart(part.id, event.target.value as RecipeId)} className="h-10 max-w-[130px] rounded bg-transparent text-xs text-fg-accent">{Object.values(RECIPES).filter((recipe) => g.variant === "Lined" || !recipe.pathLevel).map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.label}</option>)}</select></div>)}</div></div>
+                  <div><div className="module-label"><span>Moving parts</span><span className="text-[10px] font-normal text-fg-muted">{spec.parts.length} parts</span></div><div className="space-y-2">{spec.parts.map((part) => <div key={part.id} className="flex items-center gap-2 rounded-lg border border-line bg-tile px-3 py-1" onMouseEnter={() => setHighlight(part.id)} onMouseLeave={() => setHighlight(null)}><span className="min-w-0 flex-1 truncate text-xs" title={part.label}>{part.label}</span><Select aria-label={`${part.label} animation`} value={part.recipe} onValueChange={(value) => updatePart(part.id, value as RecipeId)} className="h-10 max-w-[130px] rounded bg-transparent text-xs text-fg-accent">{Object.values(RECIPES).filter((recipe) => g.variant === "Lined" || !recipe.pathLevel).map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.label}</option>)}</Select></div>)}</div></div>
                   <div className="flex items-center justify-between"><span className="text-[10px] text-fg-muted">Changes apply to this session.</span><button type="button" className="min-h-10 text-xs text-fg-accent" onClick={() => setEdits((all) => { const next = { ...all }; delete next[editKey]; return next; })}>Reset motion</button></div>
                 </> : <p className="text-xs leading-relaxed text-fg-muted">This icon doesn’t have motion yet. You can still customize it and export a static SVG.</p>)}
                 {module === "code" && <>
-                  <div><label className="module-label" htmlFor="export-format">Export format</label><select id="export-format" value={format} onChange={(event) => setFormat(event.target.value as "react" | "svg")} className="module-select"><option value="react">React component · Animated</option><option value="svg">SVG · Static</option></select></div>
+                  <div><label className="module-label" htmlFor="export-format">Export format</label><Select aria-label="Export format" id="export-format" value={format} onValueChange={(value) => setFormat(value as "react" | "svg")} className="module-select"><option value="react">React component · Animated</option><option value="svg">SVG · Static</option></Select></div>
                   <p className="text-xs leading-relaxed text-fg-muted">{format === "react" ? "Ready for React with motion/react. Your appearance and motion settings are included." : "A lightweight SVG with your size, color, and stroke settings. Animation is available with React."}</p>
                   <pre tabIndex={0} aria-label="Generated icon code" className="max-h-60 overflow-auto rounded-lg border border-line bg-tile p-3 font-mono text-[10px] leading-relaxed text-fg-muted focus-visible:outline-none focus-visible:ring-2"><code>{code || "No animation for this style. Choose SVG to export this icon."}</code></pre>
                   <div className="flex items-center gap-2 text-[10px] text-fg-muted"><Check size={12} className="text-fg-accent" />{size}px · {g.variant} · {format === "react" ? spec?.trigger ?? "static" : "static"}</div>

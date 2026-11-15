@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon as BrandIcon } from "@/components/ui/brand-icons";
+
 /*
  * Explorations 6–10: one screen, modular panels. Every layout is assembled from the same
  * surfaces and function modules in ./modules, wired to the same Gallery state, so switching
@@ -506,7 +508,7 @@ export function GuidedLayout({ g, searchRef }: LayoutProps) {
     if (done) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest("input, textarea, select, [contenteditable]")) return;
+      if (target?.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable]")) return;
       // A focused button already handles Enter as a click.
       if (e.key === "Enter" && target?.closest("button, a")) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -794,10 +796,10 @@ export function BoardLayout({ g, searchRef }: LayoutProps) {
           <Button variant="secondary" onClick={() => setManage((m) => !m)} aria-expanded={manage}>
             <Boxes className="h-4 w-4" />
             Manage modules
-            <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", manage && "rotate-180")} />
+            <BrandIcon.chevronDown className={cn("h-3.5 w-3.5 transition-transform", manage && "rotate-180")} />
           </Button>
           {manage && (
-            <div className="absolute right-0 top-12 z-30 w-60 rounded-panel border border-line-control bg-raised p-1.5 shadow-raised">
+            <div className="absolute right-0 top-12 z-30 lc-menu-surface w-60 p-1.5">
               {MODULES.map((m) => {
                 const checked = has(m.id);
                 return (
@@ -810,7 +812,7 @@ export function BoardLayout({ g, searchRef }: LayoutProps) {
                     className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-fg hover:bg-track"
                   >
                     <span className={cn("flex h-4 w-4 items-center justify-center rounded border", checked ? "border-accent bg-accent text-fg-on-accent" : "border-line-control")}>
-                      {checked && <Check className="h-3 w-3" />}
+                      {checked && <BrandIcon.check className="h-3 w-3" />}
                     </span>
                     {m.label}
                   </button>

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
+import { Combobox } from "@/components/ui/Dropdown";
 import { LiveIcon, type LiveIconHandle, type RenderPath } from "@/components/LiveIcon";
 import type { Gallery } from "@/components/gallery/useGallery";
 import { type ImportFile, type ImportPreviewFile, type ImportResult } from "@/lib/import/types";
@@ -230,8 +231,8 @@ export function ImportCentre({ d, s, cols, railVisible, onOpenPack }: { d: Impor
               <form id="op-import-details" className="mx-auto max-w-[560px] space-y-6 py-2" onSubmit={(event) => { event.preventDefault(); if (d.nameReady && d.enabled) d.goTo(1); }}>
                 <div>
                   <Label aside={d.libraryId ? "Adding to an existing pack" : "Required"}>Icon pack name</Label>
-                  <input id="pack-name" aria-label="Icon pack name" required maxLength={80} value={d.packName} onChange={(e) => d.setPackName(e.target.value)} className={field} placeholder="e.g. Basic Icons" list="import-pack-names" autoComplete="off" />
-                  <datalist id="import-pack-names">{d.uploadedPacks.map((pack) => <option key={pack.id} value={pack.name} />)}</datalist>
+                  <Combobox id="pack-name" aria-label="Icon pack name" required maxLength={80} value={d.packName} onValueChange={d.setPackName} className={field} placeholder="e.g. Basic Icons" autoComplete="off"
+                    options={d.uploadedPacks.map((pack) => ({ value: pack.name, label: pack.name, icon: Icon.library, count: pack.iconCount, description: `${pack.categories.length} use ${pack.categories.length === 1 ? "case" : "cases"} · Add to this pack` }))} />
                   <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-app p-3 text-xs leading-relaxed" role="status">
                     {d.matchingPack ? <Icon.check size={16} className="shrink-0 text-fg-accent" /> : <Icon.library size={16} className="shrink-0 text-fg-muted" />}
                     <span>{d.matchingPack ? <><strong className="font-medium text-fg">Adding to {d.matchingPack.name}</strong><span className="mt-0.5 block text-fg-muted">{d.matchingPack.iconCount} icons · {d.matchingPack.categories.length} use {d.matchingPack.categories.length === 1 ? "case" : "cases"}. New folders join this pack; existing icons are skipped.</span></> : <><strong className="font-medium text-fg">{d.destinationName ? "A new pack in your library" : "Start a pack or continue one"}</strong><span className="mt-0.5 block text-fg-muted">Use the same pack name next time to add more use cases.</span></>}</span>

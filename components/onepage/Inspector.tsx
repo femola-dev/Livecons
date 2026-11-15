@@ -1,5 +1,7 @@
 "use client";
 
+import { Select } from "@/components/ui/Dropdown";
+
 import "dialkit/styles.css";
 import { DialRoot } from "dialkit";
 import { AnimatePresence, motion } from "motion/react";
@@ -225,10 +227,10 @@ export function CustomizeInspector({ g, s, icon, onClose }: { g: Gallery; s: One
                       <div key={part.id} className="flex items-center gap-2 rounded-[10px] border border-line bg-tile py-0.5 pl-3 pr-1 transition-colors duration-150 hover:border-line-selected"
                         onMouseEnter={() => setHighlight(part.id)} onMouseLeave={() => setHighlight(null)}>
                         <span className="min-w-0 flex-1 truncate text-xs" title={part.label}>{part.label}</span>
-                        <select aria-label={`${part.label} animation`} value={part.recipe} onChange={(e) => setRecipe(part.id, e.target.value as RecipeId)}
-                          className="h-9 max-w-[124px] rounded-md bg-transparent text-xs text-fg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <Select aria-label={`${part.label} animation`} value={part.recipe} onValueChange={(value) => setRecipe(part.id, value as RecipeId)}
+                          className="h-10 w-[140px] max-w-[55%] rounded-lg bg-transparent text-xs text-fg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                           {Object.values(RECIPES).filter((r) => variant === "Lined" || !r.pathLevel).map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
-                        </select>
+                        </Select>
                       </div>
                     ))}
                   </div>
@@ -314,7 +316,7 @@ export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
-      if (el?.closest("input, textarea, select, button, [contenteditable], [class*='dialkit']")) return;
+      if (el?.closest("input, textarea, select, [role=combobox], [role=listbox], button, [contenteditable], [class*='dialkit']")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === " ") { e.preventDefault(); window.dispatchEvent(new CustomEvent("op:replay")); preview.current?.replay(); }
       else if (e.key.toLowerCase() === "r" && review) approve();

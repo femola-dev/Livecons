@@ -104,19 +104,7 @@ export const SearchField = React.forwardRef<
   );
 });
 
-/** Native select styled as a Blank_2.7 Input. */
-export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return (
-    <select
-      className={cn(
-        "h-8 rounded-lg border border-line-control bg-field px-2.5 text-[13px] text-fg shadow-xs",
-        "hover:border-line-hover focus:border-line-selected focus:outline-none focus:ring-4 focus:ring-accent/15",
-        className
-      )}
-      {...props}
-    />
-  );
-}
+export { Select } from "./Dropdown";
 
 /* ------------------------------------------------------------ Notice */
 

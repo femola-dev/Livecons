@@ -1,8 +1,10 @@
 "use client";
 
+import { Icon as BrandIcon } from "@/components/ui/brand-icons";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ThemeToggle } from "@/components/ui/Theme";
 
@@ -51,7 +53,7 @@ export function SiteHeader() {
         </nav>}
 
         <div className="flex items-center gap-2 justify-self-end">
-          {workspace && <details className="wv1-workspace-settings relative mr-2"><summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-xs text-fg-muted hover:bg-tile focus-visible:outline-none focus-visible:ring-2">Manage<ChevronDown size={12} /></summary><nav aria-label="Library management" className="absolute right-0 top-12 z-50 w-48 rounded-xl border border-line bg-raised p-2 shadow-raised"><Link href="/review" className="flex h-11 items-center justify-between rounded-lg px-3 text-xs hover:bg-tile">Review library<ArrowUpRight size={13} /></Link><Link href="/ingest" className="flex h-11 items-center justify-between rounded-lg px-3 text-xs hover:bg-tile">Import icons<ArrowUpRight size={13} /></Link></nav></details>}
+          {workspace && <details className="wv1-workspace-settings relative mr-2"><summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-xs text-fg-muted hover:bg-tile focus-visible:outline-none focus-visible:ring-2">Manage<BrandIcon.chevronDown size={14} /></summary><nav aria-label="Library management" className="absolute right-0 top-12 z-50 lc-menu-surface w-48 p-2"><Link href="/review" className="flex h-11 items-center justify-between rounded-lg px-3 text-xs hover:bg-tile">Review library<BrandIcon.forward size={14} className="-rotate-45" /></Link><Link href="/ingest" className="flex h-11 items-center justify-between rounded-lg px-3 text-xs hover:bg-tile">Import icons<BrandIcon.forward size={14} className="-rotate-45" /></Link></nav></details>}
           <ThemeToggle />
         </div>
       </div>

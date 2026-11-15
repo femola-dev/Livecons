@@ -244,7 +244,6 @@ p, span, li {
   .module-select:focus-visible { outline: 2px solid var(--lc-border-selected); outline-offset: 2px; }
   .workspace-settings > summary::-webkit-details-marker { display: none; }
   .workspace-settings[open] > summary { border-color: var(--lc-border-selected); color: var(--lc-text-accent); background: var(--lc-accent-subtle); }
-  .workspace-inspector input[type="range"] { height: 20px; }
   .icon-workspace input[type="search"]::-webkit-search-cancel-button { display: none; }
   .workspace-inspector svg { flex-shrink: 0; }
 }
@@ -340,7 +339,6 @@ p, span, li {
   .wv1-module-select:focus-visible { outline: 2px solid var(--lc-border-selected); outline-offset: 2px; }
   .wv1-workspace-settings > summary::-webkit-details-marker { display: none; }
   .wv1-workspace-settings[open] > summary { border-color: var(--lc-border-selected); color: var(--lc-text-accent); background: var(--lc-accent-subtle); }
-  .wv1-workspace-inspector input[type="range"] { height: 20px; }
   .wv1-icon-workspace input[type="search"]::-webkit-search-cancel-button { display: none; }
   .wv1-workspace-inspector svg { flex-shrink: 0; }
 }
@@ -388,7 +386,6 @@ p, span, li {
   .op-select:hover { border-color: var(--lc-border-hover); }
   .op-select:focus-visible { outline: 2px solid var(--lc-border-selected); outline-offset: 0; }
   .op-app input[type="search"]::-webkit-search-cancel-button { display: none; }
-  .op-app input[type="range"] { height: 20px; }
   .op-no-scrollbar { scrollbar-width: none; }
   .op-no-scrollbar::-webkit-scrollbar { display: none; }
 }
@@ -400,3 +397,99 @@ p, span, li {
   .op-grid-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (hover: none) { .op-tile-save { opacity: 1; } }
+
+/* Shared Livecons menus. Brand tokens are inherited in both themes, including portals. */
+@layer components {
+  .lc-menu-surface {
+    border: 1px solid var(--lc-border-divider);
+    border-radius: 14px;
+    background: var(--lc-bg-raised);
+    color: var(--lc-text-primary);
+    box-shadow: var(--lc-shadow-inspector);
+    font-family: var(--font-sans), sans-serif;
+  }
+}
+
+/* DialKit owns the controls and gestures; Livecons owns their theme. The extra specificity
+   keeps this mapping stable when a route loads DialKit's stylesheet after globals.css. */
+html .dialkit-root[data-theme] {
+  --dial-surface: var(--lc-bg-tile);
+  --dial-surface-hover: var(--lc-bg-tile-hover);
+  --dial-surface-active: rgb(var(--lc-accent-rgb) / 0.10);
+  --dial-surface-subtle: var(--lc-track);
+  --dial-text-root: var(--lc-text-primary);
+  --dial-text-section: var(--lc-text-secondary);
+  --dial-text-label: var(--lc-text-secondary);
+  --dial-text-focus: var(--lc-text-primary);
+  --dial-text-primary: var(--lc-text-primary);
+  --dial-text-secondary: var(--lc-text-secondary);
+  --dial-text-tertiary: var(--lc-text-tertiary);
+  --dial-border: var(--lc-border-control);
+  --dial-border-hover: var(--lc-border-hover);
+  --dial-focus-ring: rgb(var(--lc-accent-rgb));
+  --dial-glass-bg: var(--lc-bg-app);
+  --dial-dropdown-bg: var(--lc-bg-raised);
+  --dial-shadow-dropdown: var(--lc-shadow-inspector);
+  --dial-radius: 10px;
+  --dial-row-height: 40px;
+  font-family: var(--font-sans), sans-serif;
+}
+
+html .dialkit-slider { box-shadow: inset 0 0 0 1px var(--lc-border-control); }
+html .dialkit-slider:hover { box-shadow: inset 0 0 0 1px var(--lc-border-hover); }
+html .dialkit-slider:focus-visible { outline: 2px solid rgb(var(--lc-accent-rgb)); outline-offset: 2px; }
+html .dialkit-slider-fill { background: rgb(var(--lc-accent-rgb) / 0.09); }
+html .dialkit-slider-active .dialkit-slider-fill { background: rgb(var(--lc-accent-rgb) / 0.17); }
+html .dialkit-slider-handle { background: rgb(var(--lc-accent-rgb)); }
+html .dialkit-slider-label { color: var(--lc-text-primary); }
+html .dialkit-slider-value, html .dialkit-slider-input { font-family: var(--font-mono), monospace; font-variant-numeric: tabular-nums; }
+html .dialkit-slider-input { border-color: rgb(var(--lc-accent-rgb)); }
+.lc-slider .dialkit-slider-value::after { content: var(--lc-slider-unit, ""); color: var(--lc-text-tertiary); }
+
+/* Third-party menus share the same surface and Central glyph assets as app selects. */
+html :is(.dialkit-select-dropdown, .dialkit-preset-dropdown, .dialkit-shortcuts-dropdown) {
+  padding: 6px;
+  border: 1px solid var(--lc-border-divider);
+  border-radius: 14px;
+  background: var(--lc-bg-raised);
+  color: var(--lc-text-primary);
+  font-family: var(--font-sans), sans-serif;
+  box-shadow: var(--lc-shadow-inspector);
+}
+html .dialkit-select-trigger {
+  border: 1px solid var(--lc-border-control);
+  background: var(--lc-bg-tile);
+  color: var(--lc-text-primary);
+}
+html .dialkit-select-trigger:hover { border-color: var(--lc-border-hover); background: var(--lc-bg-tile-hover); }
+html .dialkit-select-trigger[data-open="true"] { border-color: var(--lc-border-selected); background: var(--lc-accent-subtle); }
+html :is(.dialkit-select-trigger, .dialkit-select-option, .dialkit-preset-name):focus-visible { outline: 2px solid rgb(var(--lc-accent-rgb)); outline-offset: -2px; }
+html .dialkit-select-chevron {
+  padding: 0;
+  color: var(--lc-text-secondary);
+  background: currentColor;
+  mask: url("/brand/chevron-down.svg") center / contain no-repeat;
+  -webkit-mask: url("/brand/chevron-down.svg") center / contain no-repeat;
+}
+html .dialkit-select-chevron > * { display: none; }
+html .dialkit-select-option {
+  position: relative;
+  min-height: 40px;
+  padding: 10px 36px 10px 12px;
+  border-radius: 9px;
+  color: var(--lc-text-secondary);
+}
+html .dialkit-select-option:hover, html .dialkit-select-option:focus-visible { background: var(--lc-bg-tile); color: var(--lc-text-primary); }
+html .dialkit-select-option[data-selected="true"], html .dialkit-preset-item[data-active="true"] { background: var(--lc-accent-subtle); color: var(--lc-text-accent); }
+html .dialkit-select-option[data-selected="true"]::after {
+  content: ""; position: absolute; top: 50%; right: 12px; width: 16px; height: 16px;
+  transform: translateY(-50%); background: currentColor;
+  mask: url("/brand/check.svg") center / contain no-repeat;
+  -webkit-mask: url("/brand/check.svg") center / contain no-repeat;
+}
+html .dialkit-preset-item { min-height: 40px; border-radius: 9px; }
+html .dialkit-preset-name { color: inherit; }
+@media (max-width: 639px), (pointer: coarse) {
+  html .dialkit-root[data-theme] { --dial-row-height: 44px; }
+  .lc-select-trigger, html .dialkit-select-option { min-height: 44px; }
+}

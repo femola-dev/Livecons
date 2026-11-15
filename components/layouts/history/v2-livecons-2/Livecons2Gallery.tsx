@@ -25,7 +25,7 @@ export function Livecons2Gallery() {
   // ⌘K / Ctrl+K or "/" focuses search
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = (e.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable]");
+      const typing = (e.target as HTMLElement | null)?.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable]");
       if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
         e.preventDefault();
         searchRef.current?.focus();

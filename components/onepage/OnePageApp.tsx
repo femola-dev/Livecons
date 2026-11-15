@@ -61,7 +61,7 @@ function SettingsMenu({ s }: { s: OnePage }) {
       <AnimatePresence>
         {open && (
           <motion.div initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: -10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: -6 }} transition={band}
-            style={{ transformOrigin: "top right" }} className="absolute right-0 top-12 z-[60] w-[272px] rounded-[20px] border border-line bg-raised p-2.5 shadow-raised">
+            style={{ transformOrigin: "top right" }} className="absolute right-0 top-12 z-[60] lc-menu-surface w-[272px] p-2.5">
             <p className="px-2 pb-1.5 pt-1 text-[13px] font-semibold">Make room for your flow</p>
             <Switch label="Category rail" icon={Icon.railToggle} checked={s.prefs.rail} onChange={(rail) => s.setPrefs((p) => ({ ...p, rail }))} />
             <Switch label="Inspector" icon={Icon.inspectorToggle} checked={s.prefs.inspector} onChange={(inspector) => s.setPrefs((p) => ({ ...p, inspector }))} />
@@ -294,7 +294,7 @@ export function OnePageApp({ g }: { g: Gallery }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      const typing = Boolean(target.closest("input, textarea, select, [contenteditable], [class*='dialkit']"));
+      const typing = Boolean(target.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable], [class*='dialkit']"));
       if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
         e.preventDefault();
         if (!gridView) s.setView("library");

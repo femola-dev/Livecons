@@ -229,7 +229,7 @@ export function ReviewSheet({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
-      if (el?.closest("input, textarea, select, [contenteditable], [class*='dialkit']")) return;
+      if (el?.closest("input, textarea, select, [role=combobox], [role=listbox], [contenteditable], [class*='dialkit']")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "j") step(1);
       else if (e.key === "k") step(-1);
@@ -282,7 +282,7 @@ export function ReviewSheet({
             </p>
           </div>
           <div className="flex items-center gap-2">
-          <Select aria-label="Playback speed" value={String(playbackRate)} onChange={(e) => setPlaybackRate(Number(e.target.value))}>
+          <Select aria-label="Playback speed" value={String(playbackRate)} onValueChange={(value) => setPlaybackRate(Number(value))}>
             <option value="1">1× speed</option>
             <option value="0.5">0.5× speed</option>
             <option value="0.1">0.1× speed</option>
@@ -319,12 +319,12 @@ export function ReviewSheet({
             </Chip>
           ))}
           <span className="mx-1 h-5 w-px bg-line" />
-          <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
+          <Select value={category} onValueChange={(value) => setCategory(value)} aria-label="Category">
             {categories.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </Select>
-          <Select value={recipe} onChange={(e) => setRecipe(e.target.value)} aria-label="Motion recipe">
+          <Select value={recipe} onValueChange={(value) => setRecipe(value)} aria-label="Motion recipe">
             <option value="all">Any motion</option>
             {recipeOptions.map((r) => (
               <option key={r.id} value={r.id}>

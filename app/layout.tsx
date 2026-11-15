@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import "dialkit/styles.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeProvider, themeInitScript } from "@/components/ui/Theme";
