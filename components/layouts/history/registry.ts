@@ -1,5 +1,5 @@
 /**
- * Every home-page UI Livecons has shipped, oldest first.
+ * Every home-page UI Livecons has shipped, oldest first, followed by any proposed one.
  * Each historical entry is a frozen port of that commit's page + components, living under
  * components/layouts/history/<folder>. "current" renders the live components/workspace UI.
  */
@@ -13,6 +13,8 @@ export type UiVersion = {
   description: string;
   /** Several UIs shipped together in one commit share a group label. */
   group?: string;
+  /** A suggested UI that has not shipped as the default. */
+  proposed?: boolean;
 };
 
 export const UI_VERSIONS: UiVersion[] = [
@@ -137,6 +139,15 @@ export const UI_VERSIONS: UiVersion[] = [
     commit: "c410874",
     commitTitle: "Layout Update",
     description: "Current default: header merged into the canvas, rounded floating surfaces, inspector slides in when you pick an icon.",
+  },
+  {
+    id: "one-page",
+    name: "One-page studio",
+    date: "2026-11-14",
+    commit: "proposal",
+    commitTitle: "Propose a one-page studio with rubber-band layout physics",
+    proposed: true,
+    description: "Suggested next step: Library, Studio, Review and Import as modules of one workspace on the same floating surfaces, with rubber-band layout physics and micro-interactions.",
   },
 ];
 

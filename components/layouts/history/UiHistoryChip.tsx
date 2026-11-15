@@ -109,6 +109,9 @@ export function UiHistoryChip() {
                         {v.id === CURRENT_UI && (
                           <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-medium text-fg-on-accent">Current</span>
                         )}
+                        {v.proposed && (
+                          <span className="rounded-full border border-line-selected px-1.5 py-px text-[10px] font-medium text-fg-accent">Proposed</span>
+                        )}
                       </span>
                       <span className="mt-0.5 block font-mono text-[11px] text-fg-muted">
                         {formatDate(v.date)} · {v.commit}
