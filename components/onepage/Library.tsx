@@ -68,8 +68,7 @@ export function Rail({ g, s }: { g: Gallery; s: OnePage }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* Bottom padding keeps the last category clear of the floating UI-history chip. */}
-      <ScrollArea className="min-h-0 flex-1" contentClassName="px-2.5 pb-16 pt-4">
-        <RailHeading first>Library</RailHeading>
+      <ScrollArea className="min-h-0 flex-1" contentClassName="px-2.5 pb-16 pt-2.5">
         <RailItem group="nav" active={activeKey === "all"} icon={Icon.library} label="All icons" count={g.categories[0]?.count ?? "—"}
           onClick={() => { g.setCategory("All"); s.setSavedOnly(false); }} />
         <RailItem group="nav" active={activeKey === "saved"} icon={Icon.bookmark} label="Saved" count={s.saved.length}
@@ -247,9 +246,9 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
       <div className="flex shrink-0 flex-col gap-2.5 border-b border-line px-5 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex max-w-full shrink-0 items-center gap-2.5">
-            <span className="relative min-w-0">
+            <span className="relative w-[158px] min-w-0 max-w-full shrink-0">
               <Select aria-label="Icon pack" value={g.library} onValueChange={(value) => g.setLibrary(value)} disabled={g.loading || !g.libraries.length}
-                className="op-select !h-11 w-full max-w-[220px] appearance-none !rounded-xl !pl-3.5 !pr-3 font-medium disabled:opacity-60">
+                className="op-select !h-11 w-full max-w-full appearance-none !rounded-xl !pl-3.5 !pr-3 font-medium disabled:opacity-60">
                 {g.libraries.length ? g.libraries.map((pack) => <option key={pack.id} value={pack.id} data-icon="library" data-count={pack.iconCount} data-description={pack.source === "upload" ? "Imported icon pack" : "Built-in library"}>{pack.name}</option>) : <option value="livecons">Universal Icons</option>}
               </Select>
 
