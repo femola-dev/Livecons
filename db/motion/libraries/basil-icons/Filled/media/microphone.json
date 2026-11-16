@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Media/Microphone",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 22.25
+      },
+      "recipe": "tilt",
+      "params": {
+        "amount": -10,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:music",
+  "updatedAt": "2026-11-16T23:39:37.232Z",
+  "intent": "Suggested motion for Microphone. Check path grouping and the final pose in Review before approving."
+}

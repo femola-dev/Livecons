@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/General/Timer",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Hands",
+      "pathIds": [
+        "path-0",
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 13.5
+      },
+      "recipe": "orbit",
+      "params": {
+        "degrees": 360,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1.3,
+        "ease": [
+          0.5,
+          0,
+          0.3,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:clock",
+  "updatedAt": "2026-11-16T23:39:37.221Z",
+  "intent": "Suggested motion for Timer. Check path grouping and the final pose in Review before approving."
+}

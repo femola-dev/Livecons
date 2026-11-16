@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Interface/Settings adjust",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Gear",
+      "pathIds": [
+        "path-0"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 8
+      },
+      "recipe": "spin",
+      "params": {
+        "degrees": 120,
+        "expressive": true
+      },
+      "transition": {
+        "type": "spring",
+        "visualDuration": 0.6,
+        "bounce": 0.25
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 12,
+        "y": 16
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.15,
+        "squash": 0.08,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:gear",
+  "updatedAt": "2026-11-16T23:39:37.230Z",
+  "intent": "Suggested motion for Settings adjust. Check path grouping and the final pose in Review before approving."
+}

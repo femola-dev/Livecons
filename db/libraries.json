@@ -40,9 +40,10 @@
       "Status"
     ],
     "variants": [
-      "Lined"
+      "Lined",
+      "Filled"
     ],
-    "iconCount": 249,
+    "iconCount": 252,
     "createdAt": "2026-11-15T19:41:52.766Z",
     "categoryAliases": {
       "brands": "Brands",

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Media/Volume up",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Part 1",
+      "pathIds": [
+        "path-2"
+      ],
+      "origin": {
+        "x": 17.75,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    },
+    {
+      "id": "part-2",
+      "label": "Part 2",
+      "pathIds": [
+        "path-1"
+      ],
+      "origin": {
+        "x": 20.5,
+        "y": 12
+      },
+      "recipe": "fade",
+      "params": {
+        "dim": 0.15,
+        "flashes": 1,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0.15
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:volume",
+  "updatedAt": "2026-11-16T23:39:37.232Z",
+  "intent": "Suggested motion for Volume up. Check path grouping and the final pose in Review before approving."
+}

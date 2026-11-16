@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/General/Umbrella",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 21.25
+      },
+      "recipe": "wiggle",
+      "params": {
+        "amount": 8,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.95,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:cloud",
+  "updatedAt": "2026-11-16T23:39:37.215Z",
+  "intent": "Suggested motion for Umbrella. Check path grouping and the final pose in Review before approving."
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Communication/Phone miss",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "ring",
+      "params": {
+        "amount": 10,
+        "swings": 5,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1.14,
+        "ease": [
+          0.45,
+          0,
+          0.55,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:phone",
+  "updatedAt": "2026-11-16T23:39:37.169Z",
+  "intent": "Suggested motion for Phone miss. Check path grouping and the final pose in Review before approving."
+}

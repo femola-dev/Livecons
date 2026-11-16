@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Media/Music",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12.5,
+        "y": 12
+      },
+      "recipe": "beat",
+      "params": {
+        "amount": 0.08,
+        "beats": 2,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 1.3,
+        "ease": [
+          0.4,
+          0,
+          0.6,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:rule:music",
+  "updatedAt": "2026-11-16T23:39:37.231Z",
+  "intent": "Suggested motion for Music. Check path grouping and the final pose in Review before approving."
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "iconId": "basil-icons/Brands/Youtube",
+  "variant": "Filled",
+  "trigger": "hover",
+  "loopDelay": 0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Icon",
+      "pathIds": "*",
+      "origin": {
+        "x": 12,
+        "y": 12
+      },
+      "recipe": "pop",
+      "params": {
+        "amount": 0.12,
+        "squash": 0.08,
+        "expressive": true
+      },
+      "transition": {
+        "type": "easing",
+        "duration": 0.855,
+        "ease": [
+          0.34,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "delay": 0
+    }
+  ],
+  "status": "auto",
+  "source": "import:fallback:Brands",
+  "updatedAt": "2026-11-16T23:39:37.148Z",
+  "intent": "Suggested motion for Youtube. Check path grouping and the final pose in Review before approving."
+}
