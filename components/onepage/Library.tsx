@@ -4,13 +4,13 @@ import { Select } from "@/components/ui/Dropdown";
 
 import { AnimatePresence, motion } from "motion/react";
 import React, { memo, useCallback, useEffect, useRef, useState } from "react";
-import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
+import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
 import type { Gallery, TriggerFilter } from "@/components/gallery/useGallery";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { MotionSpec } from "@/lib/motion/types";
 import type { IconMetadata, IconVariant } from "@/lib/types";
-import { cn } from "@/lib/cn";
-import { CATEGORY_ICON, Icon, type IconType } from "./icons";
+import { cn } from "@/lib/utils/cn";
+import { CATEGORY_ICON, Icon, type IconType } from "@/components/ui/brand-icons";
 import { Kbd, Pressable, ScrollArea, Segmented, Swap, Ticker, statusMeta, type StatusKey } from "./micro";
 import { useSprings } from "./physics";
 import { UseCaseName } from "./UseCaseName";

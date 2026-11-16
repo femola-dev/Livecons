@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Gallery } from "@/components/gallery/useGallery";
-import { Icon } from "./icons";
+import { Icon } from "@/components/ui/brand-icons";
 import { Pressable } from "./micro";
 import { OWNER_MODE, type OnePage } from "./useOnePage";
 

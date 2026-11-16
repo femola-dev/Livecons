@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, type HTMLMotionProps } from "motion/react";
 import React, { forwardRef, useId, useRef } from "react";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 import { useRubberScroll, useSprings } from "./physics";
-import type { IconType } from "./icons";
+import type { IconType } from "@/components/ui/brand-icons";
 
 const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 

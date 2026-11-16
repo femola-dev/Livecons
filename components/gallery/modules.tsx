@@ -14,8 +14,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, RotateCw, SlidersHorizontal, type IconType } from "@/components/ui/brand-icons";
-import { cn } from "@/lib/cn";
-import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
+import { cn } from "@/lib/utils/cn";
+import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { IconMetadata } from "@/lib/types";
 import { generateSpecComponent } from "@/lib/codegen/spec";

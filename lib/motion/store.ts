@@ -2,8 +2,8 @@
 
 import fs from "fs";
 import path from "path";
-import { slugify } from "../slugify";
-export { slugify } from "../slugify";
+import { slugify } from "../utils/slugify";
+export { slugify } from "../utils/slugify";
 import type { IconMotion, IconStyle, MotionSpec } from "./types";
 
 const MOTION_DIR = path.join(process.cwd(), "db", "motion");

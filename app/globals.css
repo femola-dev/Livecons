@@ -273,7 +273,7 @@ p, span, li {
 @media (hover: none) { .tile-save { opacity: 1; } }
 
 /* ───────────────────────────────────────────────────────────────────────────────
- * UI history (components/layouts/history). Styles the recorded home-page UIs need
+ * UI history (components/history). Styles the recorded home-page UIs need
  * that today's sheet no longer carries, scoped so they never touch the current UI.
  * ─────────────────────────────────────────────────────────────────────────────── */
 

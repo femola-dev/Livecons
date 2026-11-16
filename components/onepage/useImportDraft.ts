@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { RenderPath } from "@/components/LiveIcon";
+import type { RenderPath } from "@/components/icon/LiveIcon";
 import { classifyIcon, nameFromFile } from "@/lib/import/classify";
 import { IMPORT_LIMITS, type ImportFile, type ImportPreview, type ImportPreviewFile, type ImportRequest, type ImportResult } from "@/lib/import/types";
-import { slugify } from "@/lib/slugify";
+import { slugify } from "@/lib/utils/slugify";
 import { droppedFiles, pickedFiles, type PickedSvg } from "@/lib/import/files";
 import type { IconVariant, Library } from "@/lib/types";
 

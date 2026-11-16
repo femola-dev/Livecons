@@ -2,7 +2,7 @@
 
 import React from "react";
 import { AlertTriangle, Info, Search, X } from "@/components/ui/brand-icons";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 
 /* ------------------------------------------------------------ Badge */
 

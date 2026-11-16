@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Play } from "@/components/ui/brand-icons";
 import type { IconMetadata, IconVariant } from "@/lib/types";
 import type { MotionSpec } from "@/lib/motion/types";
-import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
+import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
 import { Button } from "@/components/ui/Button";
 
 

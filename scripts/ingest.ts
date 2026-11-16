@@ -48,8 +48,8 @@ export function runIngestion(): IngestionSummary {
 
   ensureDirectoryExists(PUBLIC_ICONS_DIR);
 
-  const linedDir = path.join(WORKSPACE_ROOT, "Lined");
-  const filledDir = path.join(WORKSPACE_ROOT, "Filled");
+  const linedDir = path.join(WORKSPACE_ROOT, "source-icons", "Lined");
+  const filledDir = path.join(WORKSPACE_ROOT, "source-icons", "Filled");
 
   const linedFiles = getSvgFiles(linedDir);
   const filledFiles = getSvgFiles(filledDir);

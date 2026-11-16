@@ -3,7 +3,7 @@
 import React from "react";
 import { Slider as DialSlider } from "dialkit";
 import { useTheme } from "./Theme";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-app";

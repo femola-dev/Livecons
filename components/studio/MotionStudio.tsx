@@ -6,15 +6,15 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, Check, Copy, RotateCw } from "@/components/ui/brand-icons";
-import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
-import { PanelBridge } from "@/components/motion/PanelBridge";
+import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
+import { PanelBridge } from "@/components/studio/PanelBridge";
 import { specHolds } from "@/components/gallery/parts";
 import { DIAL_ACTIONS, sameMotion, shapeKey } from "@/lib/motion/dial";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { IconMotion, IconStyle, MotionSpec } from "@/lib/motion/types";
 import type { IconMetadata } from "@/lib/types";
 import { generateSpecComponent } from "@/lib/codegen/spec";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 import { useTheme } from "@/components/ui/Theme";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Segmented, Slider, Tabs } from "@/components/ui/Controls";

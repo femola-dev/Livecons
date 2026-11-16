@@ -1,5 +1,5 @@
 import React from "react";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 
 /** Blank_2.7 › Button (Style Primary / Secondary / Ghost · Size sm / md · Rounded). */
 export type ButtonVariant = "primary" | "secondary" | "ghost";

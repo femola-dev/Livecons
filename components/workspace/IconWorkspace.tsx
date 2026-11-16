@@ -13,7 +13,7 @@ import {
   type IconType, BriefcaseBusiness, CloudSun, CreditCard, Monitor, MessageCircle,
   Navigation, ShoppingBag, UserRound, Image as ImageIcon, Music2,
 } from "@/components/ui/brand-icons";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 import type { MotionPart, MotionSpec, RecipeId } from "@/lib/motion/types";
 import { RECIPES } from "@/lib/motion/recipes";
 import { generateSpecComponent } from "@/lib/codegen/spec";

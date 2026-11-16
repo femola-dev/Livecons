@@ -1,7 +1,7 @@
 // The pack's expressive tempo, shared by hand-authored storyboards and imported packs.
 //
 // Calibrated against frame-by-frame measurements of studied reference packs (see
-// docs/motion-reference.md): a gesture needs roughly 0.75–1.3 s for its anticipation, action and
+// docs/guides/motion-reference.md): a gesture needs roughly 0.75–1.3 s for its anticipation, action and
 // settle to read at icon size. Recipes are authored at a quicker working tempo and lifted here in
 // one place, so every icon in the library, whatever its origin, moves at the same pace.
 

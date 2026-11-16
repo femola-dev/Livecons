@@ -9,11 +9,11 @@
     "lint": "next lint",
     "ingest": "tsx scripts/ingest.ts",
     "motion:generate": "tsx scripts/generate-motion.ts",
-    "check:workspace": "node --import tsx scripts/check-workspace-export.ts",
+    "check:workspace": "node --import tsx scripts/checks/workspace-export.ts",
     "motion:curate": "tsx scripts/curate-motion.ts",
-    "motion:check": "tsx scripts/check-curated-motion.ts",
+    "motion:check": "tsx scripts/checks/curated-motion.ts",
     "motion:filmstrip": "tsx scripts/curation/filmstrip.ts",
-    "check:import": "node --import tsx scripts/check-import.ts"
+    "check:import": "node --import tsx scripts/checks/import.ts"
   },
   "dependencies": {
     "@central-icons-react/square-filled-radius-0-stroke-2": "^1.2.41",

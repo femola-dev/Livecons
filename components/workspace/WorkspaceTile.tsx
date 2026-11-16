@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bookmark, Check } from "@/components/ui/brand-icons";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 import type { IconMetadata } from "@/lib/types";
 import type { Gallery } from "@/components/gallery/useGallery";
 import { Glyph } from "@/components/gallery/parts";

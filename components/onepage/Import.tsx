@@ -3,14 +3,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 import { Combobox } from "@/components/ui/Dropdown";
-import { LiveIcon, type LiveIconHandle, type RenderPath } from "@/components/LiveIcon";
+import { LiveIcon, type LiveIconHandle, type RenderPath } from "@/components/icon/LiveIcon";
 import type { Gallery } from "@/components/gallery/useGallery";
 import { type ImportFile, type ImportPreviewFile, type ImportResult } from "@/lib/import/types";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { MotionSpec } from "@/lib/motion/types";
 import type { IconVariant } from "@/lib/types";
-import { cn } from "@/lib/cn";
-import { Icon, type IconType } from "./icons";
+import { cn } from "@/lib/utils/cn";
+import { Icon, type IconType } from "@/components/ui/brand-icons";
 import { RailHeading, RailItem } from "./Library";
 import { Label, Pressable, ScrollArea, Segmented, Swap, Ticker } from "./micro";
 import { useSprings } from "./physics";

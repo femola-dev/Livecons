@@ -6,9 +6,9 @@ import { Check, Copy, RotateCw, SearchX, SlidersHorizontal } from "@/components/
 import type { IconMetadata, IconVariant } from "@/lib/types";
 import type { IconMotion, MotionSpec } from "@/lib/motion/types";
 import { RECIPES } from "@/lib/motion/recipes";
-import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
+import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
 import { generateSpecComponent } from "@/lib/codegen/spec";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils/cn";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Chip, Segmented } from "@/components/ui/Controls";
 import { Badge, EmptyState } from "@/components/ui/Display";

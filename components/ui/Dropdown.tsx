@@ -2,8 +2,8 @@
 
 import React, { Children, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/lib/cn";
-import { slugify } from "@/lib/slugify";
+import { cn } from "@/lib/utils/cn";
+import { slugify } from "@/lib/utils/slugify";
 import { CATEGORY_ICON, Icon, type IconType } from "./brand-icons";
 
 export interface DropdownOption {

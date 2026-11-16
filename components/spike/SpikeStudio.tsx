@@ -3,8 +3,8 @@
 import "dialkit/styles.css";
 import { DialRoot } from "dialkit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
-import { PanelBridge } from "@/components/motion/PanelBridge";
+import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
+import { PanelBridge } from "@/components/studio/PanelBridge";
 import { DIAL_ACTIONS, sameMotion, shapeKey } from "@/lib/motion/dial";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { MotionSpec } from "@/lib/motion/types";
