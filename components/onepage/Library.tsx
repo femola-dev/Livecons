@@ -271,6 +271,10 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
           </label>
           {review ? (
             <>
+              <Select aria-label="Motion recipe" value={s.recipe} onValueChange={(value) => s.setRecipe(value)} className="op-select !h-11 !rounded-xl">
+                <option value="all">Any motion</option>
+                {RECIPE_OPTIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+              </Select>
               <Segmented size="lg" label="Playback speed" value={String(s.playbackRate)} onChange={(v) => s.setPlaybackRate(Number(v))}
                 options={[{ value: "1", label: "1×" }, { value: "0.5", label: "0.5×" }, { value: "0.1", label: "0.1×" }]} />
               <Pressable tone="outline" size="lg" onClick={playAll} disabled={!s.list.length}><Icon.play size={14} />Play all</Pressable>
@@ -300,39 +304,11 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
 
       {g.category !== "All" && g.libraries.find((p) => p.id === g.library)?.source === "upload" && <div className="px-5 pt-3"><UseCaseName g={g} s={s} /></div>}
 
-      {/* Fixed-height heading; Review controls sit on the right */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 px-5">
-        <div className="flex min-w-0 items-baseline gap-2">
-          <h1 className="truncate text-[13px] font-semibold">{title}</h1>
-          <span className="font-mono text-[11px] text-fg-muted">{g.loading ? "Loading…" : <Ticker value={s.list.length} />}</span>
-        </div>
-        <div className="flex min-w-0 items-center gap-3">
-          {review && (
-            <>
-              <div className="hidden items-center gap-2.5 text-[11px] text-fg-muted md:flex">
-                <div className="h-1.5 w-28 overflow-hidden rounded-full bg-track" role="progressbar" aria-label="Approved" aria-valuemin={0} aria-valuemax={s.reviewCounts.all} aria-valuenow={s.reviewCounts.reviewed}>
-                  <motion.div className="h-full rounded-full bg-success" initial={false} animate={{ width: `${approved * 100}%` }} transition={settle} />
-                </div>
-                <span className="whitespace-nowrap font-mono tabular-nums"><Ticker value={s.reviewCounts.reviewed} /> / {s.reviewCounts.all.toLocaleString()} approved</span>
-              </div>
-              <Select aria-label="Motion recipe" value={s.recipe} onValueChange={(value) => s.setRecipe(value)} className="op-select !h-8">
-                <option value="all">Any motion</option>
-                {RECIPE_OPTIONS.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
-              </Select>
-            </>
-          )}
-          <AnimatePresence initial={false}>
-            {s.filtersActive && (
-              <motion.div key="reset" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={band}>
-                <Pressable size="sm" tone="ghost" className="text-fg-accent hover:text-fg-accent" onClick={s.clearFilters}><Icon.reset size={12} />Reset filters</Pressable>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
+      {/* The rail highlights the current section, so the title is for screen readers only. */}
+      <h1 className="sr-only">{title}</h1>
 
       {/* Grid */}
-      <ScrollArea ref={scrollRef} className="min-h-0 flex-1" contentClassName="px-5 pb-6" aria-busy={g.loading}>
+      <ScrollArea ref={scrollRef} className="min-h-0 flex-1" contentClassName="px-5 pb-6 pt-5" aria-busy={g.loading}>
         {g.loading ? (
           <div className={cn("op-grid", s.prefs.compact && "op-grid-compact")} style={gridStyle} aria-label="Loading icons">
             {Array.from({ length: 28 }, (_, i) => <div key={i} className="op-tile-skeleton rounded-[14px]" style={{ animationDelay: `${i * 40}ms` }} />)}
@@ -364,7 +340,24 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
 
       {/* Footer */}
       <div className="flex h-10 shrink-0 items-center justify-between gap-3 border-t border-line px-5 text-[11px] text-fg-muted">
-        <span>{g.loading ? "Getting things ready" : `${Math.min(limit, s.list.length)} of ${s.list.length.toLocaleString()} shown`}</span>
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="whitespace-nowrap">{g.loading ? "Getting things ready" : `${Math.min(limit, s.list.length)} of ${s.list.length.toLocaleString()} shown`}</span>
+          {review && (
+            <span className="hidden items-center gap-2.5 md:flex">
+              <span className="h-1.5 w-28 overflow-hidden rounded-full bg-track" role="progressbar" aria-label="Approved" aria-valuemin={0} aria-valuemax={s.reviewCounts.all} aria-valuenow={s.reviewCounts.reviewed}>
+                <motion.span className="block h-full rounded-full bg-success" initial={false} animate={{ width: `${approved * 100}%` }} transition={settle} />
+              </span>
+              <span className="whitespace-nowrap font-mono tabular-nums"><Ticker value={s.reviewCounts.reviewed} /> / {s.reviewCounts.all.toLocaleString()} approved</span>
+            </span>
+          )}
+          <AnimatePresence initial={false}>
+            {s.filtersActive && (
+              <motion.span key="reset" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={band}>
+                <Pressable size="sm" tone="ghost" className="text-fg-accent hover:text-fg-accent" onClick={s.clearFilters}><Icon.reset size={12} />Reset filters</Pressable>
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </span>
         <span className="hidden items-center gap-1.5 sm:flex">
           {review
             ? OWNER_MODE ? <><Kbd>R</Kbd> approve<span className="mx-1.5 text-fg-subtle">·</span><Kbd>Space</Kbd> replay</> : <>Read-only outside local dev<span className="mx-1.5 text-fg-subtle">·</span><Kbd>Space</Kbd> replay</>
