@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils/cn";
 import { CATEGORY_ICON, Icon, type IconType } from "@/components/ui/brand-icons";
 import { Kbd, Pressable, ScrollArea, Segmented, Swap, Ticker, statusMeta, type StatusKey } from "./micro";
 import { useSprings } from "./physics";
-import { UseCaseName } from "./UseCaseName";
 import { OWNER_MODE, type OnePage, type StatusFilter } from "./useOnePage";
 
 const PAGE = 72;
@@ -301,8 +300,6 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
           <Pressable iconOnly tone={s.savedOnly ? "soft" : "outline"} aria-label="Show saved icons" aria-pressed={s.savedOnly} onClick={() => s.setSavedOnly(!s.savedOnly)}><Icon.bookmark size={15} /></Pressable>
         </div>
       </div>
-
-      {g.category !== "All" && g.libraries.find((p) => p.id === g.library)?.source === "upload" && <div className="px-5 pt-3"><UseCaseName g={g} s={s} /></div>}
 
       {/* The rail highlights the current section, so the title is for screen readers only. */}
       <h1 className="sr-only">{title}</h1>
