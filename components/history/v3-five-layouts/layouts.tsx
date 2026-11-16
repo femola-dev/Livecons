@@ -52,9 +52,7 @@ function Search_({ g, searchRef, className, ...rest }: LayoutProps & { className
   );
 }
 
-/* ================================================================ 1 · Browse
- * Discovery. Hero + chips + roomy grid. Best for first visits and scanning.
- */
+/* 1 · Browse: hero, chips and a roomy grid for discovery. */
 export function BrowseLayout({ g, searchRef }: LayoutProps) {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-28 pt-10 sm:px-6 lg:px-8 lg:pt-14">
@@ -109,10 +107,7 @@ export function BrowseLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 2 · Library
- * Navigation. Persistent category sidebar with counts, filters in one place,
- * dense grid. Best for working across a large set by category.
- */
+/* 2 · Library: category sidebar and a dense grid for navigation. */
 export function LibraryLayout({ g, searchRef }: LayoutProps) {
   return (
     <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
@@ -191,10 +186,7 @@ export function LibraryLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 3 · Inspector
- * Comparison. Click selects instead of navigating; a sticky panel previews,
- * copies or opens the selection. Best for picking between similar icons.
- */
+/* 3 · Inspector: click to select and compare in a sticky preview panel. */
 export function InspectorLayout({ g, searchRef }: LayoutProps) {
   useStepKeys(g);
   return (
@@ -246,10 +238,7 @@ export function InspectorLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 4 · Focus
- * Review. One icon fills the stage, both styles side by side, J/K to step.
- * Best for QA passes and checking Lined/Filled parity.
- */
+/* 4 · Focus: one icon at a time with both styles side by side, J/K to step. */
 export function FocusLayout({ g, searchRef }: LayoutProps) {
   useStepKeys(g);
   const icon = g.selected;
@@ -365,10 +354,7 @@ export function FocusLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 5 · Spotlight
- * Retrieval. Search is the page; results list + preview, all keyboard.
- * Best for developers who know what they need: type, arrow, Enter to copy.
- */
+/* 5 · Spotlight: search-first results and preview, fully keyboard driven. */
 export function SpotlightLayout({ g, searchRef }: LayoutProps) {
   const icon = g.selected;
   const listRef = useRef<HTMLDivElement>(null);

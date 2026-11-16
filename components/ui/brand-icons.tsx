@@ -1,19 +1,4 @@
-/**
- * All application UI icons, behind one Central adapter.
- *
- * Pack: Central (https://iconists.co/central) in one style only: filled, 2 px stroke, 0 px corner
- * radius with square joins, so every corner is sharp. The solid interface glyphs also keep the
- * chrome visually separate from the library's own icons, which are 1.5 px rounded outlines.
- * A filled set has no outline twin, so "on" states (a saved bookmark) are shown with the accent
- * colour rather than a second glyph.
- *
- * Icons are imported one by one from the per-style package rather than through
- * `@central-icons-react/all`: that package is a single ~58 MB module holding every icon in all
- * 30 styles, and importing its <CentralIcon> would put all of it in the page bundle.
- *
- * Central is licence-gated: installing needs CENTRAL_LICENSE_KEY in the environment.
- * Nothing outside this file imports an icon library, so the style can change here alone.
- */
+/** Single adapter for all app UI icons (Central square, filled, radius 0, stroke 2), imported per icon. */
 import type { ComponentType, ComponentProps } from "react";
 import { IconArrowCornerDownLeft } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowCornerDownLeft";
 import { IconArrowDown } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowDown";
@@ -145,7 +130,7 @@ export const Icon = {
   trash: IconTrashCanSimple,
 } satisfies Record<string, IconType>;
 
-/** Category glyphs for the library rail. Unknown categories fall back to `Icon.shapes`. */
+/** Category glyphs for the library rail, falling back to `Icon.shapes`. */
 export const CATEGORY_ICON: Record<string, IconType> = {
   Interface: IconCursor1,
   General: IconLayoutGrid1,

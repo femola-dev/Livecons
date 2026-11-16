@@ -6,9 +6,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { ThemeProvider, themeInitScript } from "@/components/ui/Theme";
 import { HomeHeaderGate, UiHistoryProvider } from "@/components/history/UiHistoryProvider";
 
-// UI font: Strichpunkt Sans, self-hosted from Google Fonts in public/fonts (see globals.css).
-// next@14's next/font/google list predates it, so it's declared with @font-face instead.
-// Inter only styles the recorded 8617c9b–4600e7f UIs (components/history), so it is not preloaded.
+// Strichpunkt Sans is self-hosted via @font-face; Inter only styles the recorded UIs, so it is not preloaded.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 

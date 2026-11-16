@@ -29,11 +29,7 @@ const actionClass =
   "transition-colors duration-150 hover:text-fg hover:border-line-hover before:absolute before:-inset-1 before:content-[''] " +
   "focus-visible:outline-none focus-visible:ring-2";
 
-/**
- * LC / Icon Tile. Quiet at rest (name only). Hover or keyboard focus reveals
- * copy/open actions and the path count, and plays the icon's motion.
- * The tile itself is a stretched link, so the action buttons are siblings, not nested.
- */
+/** Icon tile that reveals actions and plays its motion on hover or focus. */
 export const IconCard: React.FC<IconCardProps> = ({ icon, animation, activeVariant, isGlobalStopped = false }) => {
   const [copied, setCopied] = useState(false);
   const [active, setActive] = useState(false);

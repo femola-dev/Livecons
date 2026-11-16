@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils/cn";
 
 /* ------------------------------------------------------------ Badge */
 
-/** Blank_2.7 › Badge · sm. Fixed meanings: gray = count, purple = animated, green = approved, orange = flagged. */
+/** Blank_2.7 badge: gray count, purple animated, green approved, orange flagged. */
 export type BadgeTone = "gray" | "purple" | "green" | "orange" | "blue";
 
 const tones: Record<BadgeTone, string> = {
@@ -61,7 +61,7 @@ export function Eyebrow({ value, children }: { value: React.ReactNode; children:
 
 /* ------------------------------------------------------------ Search field */
 
-/** Blank_2.7 › Input · Lead icon (search). Optional shortcut hint on the right. */
+/** Blank_2.7 search input with an optional shortcut hint. */
 export const SearchField = React.forwardRef<
   HTMLInputElement,
   React.InputHTMLAttributes<HTMLInputElement> & { onClear?: () => void; shortcut?: string; wrapperClassName?: string }
@@ -108,7 +108,7 @@ export { Select } from "./Dropdown";
 
 /* ------------------------------------------------------------ Notice */
 
-/** Blank_2.7 › Notification · md · Warning / Info. Inline, dismissible. */
+/** Blank_2.7 inline, dismissible warning or info notification. */
 export function Notice({
   tone = "info",
   title,
@@ -149,7 +149,7 @@ export function Notice({
 
 /* ------------------------------------------------------------ Stat tile */
 
-/** LC / Stat Tile (Livecons-only). Neutral tile, tone dot, mono tabular value. */
+/** Livecons stat tile with a tone dot and a mono tabular value. */
 export function StatTile({
   label,
   value,

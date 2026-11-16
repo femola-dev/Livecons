@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { Sparkles, Library, Layers, RefreshCw, Eye } from "@/components/ui/brand-icons";
 
-/**
- * Snapshot of the original site header, which lived inline in app/layout.tsx
- * at 9f60d1c "First build." (Review link added in d2c196d).
- */
+/** Snapshot of the original site header from 9f60d1c. */
 export function FirstBuildHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#090b10]/85 backdrop-blur-md">

@@ -28,11 +28,7 @@ const TONES = {
 const SIZES = { sm: "h-8 px-2.5 text-xs", md: "h-10 px-3.5 text-[13px]", lg: "h-11 rounded-xl px-4 text-[13px]" };
 const ICON_SIZES = { sm: "h-8 w-8", md: "h-10 w-10", lg: "h-11 w-11 rounded-xl" };
 
-/**
- * A button that squashes under the pointer and springs back. Every control in the UI uses it.
- * `op-press` widens the hit area while it is held, so a press on the very edge still lands
- * even though the button has shrunk away from the pointer.
- */
+/** Button that squashes under the pointer and springs back, with a widened hit area while held. */
 export const Pressable = forwardRef<HTMLButtonElement, PressableProps>(function Pressable(
   { tone = "ghost", size = "md", iconOnly, className, type = "button", title, children, ...props },
   ref
@@ -112,10 +108,7 @@ export function Ticker({ value, className }: { value: number | string; className
 
 export type SegOption<T extends string> = { value: T; label: React.ReactNode; icon?: IconType; disabled?: boolean; title?: string };
 
-/**
- * Segmented control whose thumb travels between options on a spring.
- * `variant="underline"` draws the same control as tabs.
- */
+/** Segmented control with a spring thumb; `variant="underline"` renders it as tabs. */
 export function Segmented<T extends string>({
   options, value, onChange, label, size = "md", variant = "pill", className, iconOnlyBelow,
 }: {
@@ -131,8 +124,7 @@ export function Segmented<T extends string>({
 }) {
   const group = useId();
   const { glide, tap } = useSprings();
-  // Concentric with the track: track radius minus its 3px padding. With the padding, a pill is
-  // 44px tall at lg and 40px at md, the same as the fields and buttons it sits beside.
+  // Pill radius stays concentric with the track so pills match neighbouring field heights.
   const thumbRadius = size === "lg" ? "rounded-[9px]" : "rounded-[7px]";
   const hideLabel = iconOnlyBelow === "sm" ? "hidden sm:inline" : iconOnlyBelow === "md" ? "hidden md:inline" : iconOnlyBelow === "lg" ? "hidden lg:inline" : "";
   const onKey = (e: React.KeyboardEvent) => {
@@ -200,7 +192,7 @@ export function Segmented<T extends string>({
 
 /* ------------------------------------------------------------------ ScrollArea */
 
-/** A scroller with elastic ends. Content stretches against the edge and springs back. */
+/** Scroller with elastic ends. */
 export const ScrollArea = forwardRef<
   HTMLDivElement,
   Omit<HTMLMotionProps<"div">, "children"> & { axis?: "x" | "y"; contentClassName?: string; children?: React.ReactNode }
@@ -229,7 +221,7 @@ export const ScrollArea = forwardRef<
 
 type GlyphPath = Pick<import("@/lib/types").SemanticPath, "id" | "d" | "fill" | "stroke" | "strokeWidth" | "strokeLinecap" | "strokeLinejoin" | "fillRule">;
 
-/** A library icon drawn as plain SVG, with no motion machinery. For long lists of thumbnails. */
+/** Library icon drawn as plain SVG for long thumbnail lists. */
 export function StaticGlyph({ paths, viewBox = "0 0 24 24", size }: { paths: GlyphPath[]; viewBox?: string; size: number }) {
   return (
     <svg viewBox={viewBox} width={size} height={size} fill="none" aria-hidden>

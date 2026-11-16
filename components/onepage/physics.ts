@@ -3,16 +3,9 @@
 import { animate, useMotionValue, useReducedMotion, type MotionValue, type Transition } from "motion/react";
 import { useEffect, type RefObject } from "react";
 
-/**
- * One-page studio motion language. Everything that moves uses one of these springs, so the
- * layout reads as one elastic material rather than a set of unrelated tweens.
- *
- * The rule that keeps it stable: overshoot only ever goes on transforms. Anything that changes
- * real layout (a width, a height) uses `settle`, which cannot overshoot, so a panel never pushes
- * its neighbours past their resting place and back again.
- */
+/** One-page studio springs: overshoot only on transforms, `settle` for anything that changes layout. */
 export const SPRING = {
-  /** Rubber band: one small overshoot, then rest. Transforms only (slide-ins, pops, release). */
+  /** Rubber band: one small overshoot, then rest (transforms only). */
   band: { type: "spring", stiffness: 420, damping: 27, mass: 0.9 },
   /** Travelling indicators and tiles finding a new place (thumbs, underlines, the selection ring). */
   glide: { type: "spring", stiffness: 520, damping: 38, mass: 0.8 },
@@ -36,10 +29,7 @@ export function useSprings() {
   };
 }
 
-/**
- * The iOS rubber-band curve: movement past a limit is resisted more the further you pull.
- * `constant` is the initial slope; the result tends to `dimension`, so callers clamp `distance`.
- */
+/** iOS rubber-band curve: resistance grows the further you pull past a limit. */
 export function rubberband(distance: number, dimension: number, constant = 0.55): number {
   if (dimension <= 0) return 0;
   const d = Math.abs(distance);
@@ -54,8 +44,7 @@ export function rubberClamp(value: number, min: number, max: number, constant = 
   return value;
 }
 
-// Overscroll is a hint that you reached the end, not a second scroll: MAX_OVER × STIFFNESS is the
-// hard ceiling in px (120 × 0.1 = 12), and RETAIN sets how much a held or coasting wheel builds up.
+// Overscroll is capped at MAX_OVER × STIFFNESS px; RETAIN sets how much a held wheel builds up.
 const MAX_OVER = 120;
 const RETAIN = 0.6;
 const STIFFNESS = 0.1;
@@ -73,11 +62,7 @@ function innerScrollerTakes(target: Element | null, root: HTMLElement, axis: "x"
   return false;
 }
 
-/**
- * Elastic overscroll for an inner scroller (browsers only bounce the page itself).
- * Returns a motion value to put on the scroller's content: scrolling past either end stretches
- * the content against the edge and it springs back when the gesture ends.
- */
+/** Elastic overscroll for an inner scroller, returned as a motion value for its content. */
 export function useRubberScroll(
   scrollRef: RefObject<HTMLElement | null>,
   { axis = "y", enabled = true }: { axis?: "x" | "y"; enabled?: boolean } = {}

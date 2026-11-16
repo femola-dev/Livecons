@@ -1,5 +1,4 @@
-// Two-way mapping between a MotionSpec and a DialKit panel config.
-// DialKit labels controls by their keys, so keys are the human labels and are mapped back here.
+// Two-way mapping between a MotionSpec and a DialKit panel config keyed by human labels.
 
 import type { DialConfig } from "dialkit";
 import { RECIPES, RECIPE_IDS, defaultParams, resolveParams } from "./recipes";
@@ -10,7 +9,7 @@ const preciseStep = (value: number, step: number) => {
   return Math.min(step, Math.pow(10, -Math.min(decimals, 3)));
 };
 
-const GRID = 24; // viewBox size; DialKit's pad Y axis points up, the SVG's points down.
+const GRID = 24; // viewBox size; DialKit's pad Y axis is inverted.
 
 const K = {
   trigger: "Trigger",
@@ -85,8 +84,7 @@ type Values = Record<string, any>;
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 export function dialValuesToSpec(values: Values, spec: MotionSpec, previous?: Values): MotionSpec {
-  // DialKit can normalize control values. Only commit fields that actually changed
-  // since the previous panel snapshot, preserving the authored precision elsewhere.
+  // Commit only fields that changed since the last panel snapshot to keep authored precision.
   const changed = (next: unknown, prev: unknown) => !previous || JSON.stringify(next) !== JSON.stringify(prev);
   const pick = <T,>(next: T | undefined, prev: unknown, current: T): T =>
     next !== undefined && changed(next, prev) ? next : current;

@@ -5,11 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { dialValuesToSpec, sameMotion, specToDialConfig } from "@/lib/motion/dial";
 import type { MotionSpec } from "@/lib/motion/types";
 
-/**
- * Registers a DialKit panel for one spec and reports edits back as a new spec.
- * The config is built once per mount, so the parent must remount it (via `key`)
- * whenever the control set changes — use `shapeKey(spec)`.
- */
+/** Registers a DialKit panel for one spec; remount via `key={shapeKey(spec)}` when the control set changes. */
 export function PanelBridge({
   spec,
   title,

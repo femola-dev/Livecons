@@ -1,6 +1,4 @@
-// Auto-assignment: picks motion per icon from its name and shape, not its category.
-// Rules run in order; the first that applies wins. Unmatched icons get a safe
-// category fallback. Every result is status "auto" until reviewed on the contact sheet.
+// Auto-assigns motion per icon from its name and shape, first matching rule wins.
 
 import { contains, measurePath, unionBounds, type Bounds, type PathGeometry } from "./geometry";
 import { RECIPES, defaultParams } from "./recipes";
@@ -34,7 +32,7 @@ interface AddOptions {
 
 const snap = (n: number) => Math.round(n * 4) / 4;
 
-/** Words that mark a "host" shape carrying a small symbol, e.g. "House + Heart". */
+/** Words that mark a host shape carrying a small symbol, e.g. "House + Heart". */
 const HOST = /\b(house|home|bag|basket|cloud|server|wi-?fi|phone|folder|file|user|cart|shield|smart|mobile|sync|calendar)\b|\+|with/;
 
 class Ctx {

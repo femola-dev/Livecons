@@ -15,10 +15,7 @@ import { Kbd, Pressable, ScrollArea, Segmented, StaticGlyph, StatusPill, Swap } 
 import { useSprings } from "./physics";
 import type { OnePage } from "./useOnePage";
 
-/**
- * Centre module in Studio: the old /icon/… page, opened in place. A large stage for the selected
- * icon, its generated code, and a filmstrip of neighbours so tuning never needs a trip back.
- */
+/** Studio centre module: a large stage, generated code and a filmstrip of neighbours. */
 export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetadata }) {
   const preview = useRef<PreviewHandle>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -63,8 +60,7 @@ export function Stage({ g, s, icon }: { g: Gallery; s: OnePage; icon: IconMetada
     }
   };
 
-  // Filmstrip: the whole working list, drawn as plain SVG. Nothing is added or removed as you step,
-  // so the strip only ever scrolls; it never shifts under the selection.
+  // Filmstrip of the whole working list as plain SVG, so it scrolls but never shifts.
   const at = s.list.findIndex((i) => i.id === icon.id);
   const stripReady = useRef(false);
   useEffect(() => {

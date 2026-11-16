@@ -56,8 +56,7 @@ export function runIngestion(): IngestionSummary {
 
   console.log(`Found ${linedFiles.length} Lined SVGs and ${filledFiles.length} Filled SVGs.`);
 
-  // Map icons by Category -> Name
-  // Note: some files might be in subfolders like Devices/Icon/..., we can normalize category
+  // Map icons by Category -> Name, normalizing nested folders like Devices/Icon.
   const iconMap: Map<string, { category: string; name: string; linedFile?: string; filledFile?: string }> = new Map();
 
   function registerFile(file: { relativePath: string; absolutePath: string }, variant: "Lined" | "Filled") {

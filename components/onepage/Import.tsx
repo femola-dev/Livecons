@@ -86,7 +86,7 @@ function Artwork({ paths, spec, size, play, handle }: { paths: RenderPath[] | un
   return <LiveIcon ref={ref} paths={paths} spec={spec} size={size} />;
 }
 
-/** One file in the review grid. Same tile as the Library, so an import looks like the library it is about to join. */
+/** One file in the import review grid, drawn like a Library tile. */
 function FileTile({ file, name, paths, selected, index, onSelect }: { file: ImportPreviewFile; name: string; paths: RenderPath[] | undefined; selected: boolean; index: number; onSelect: () => void }) {
   const [hover, setHover] = useState(false);
   const [lift, setLift] = useState(false);
@@ -156,11 +156,7 @@ function UseCaseGroups({ d, review = false }: { d: ImportDraft; review?: boolean
 
 const FILTERS: { value: ReviewFilter; label: string }[] = [{ value: "all", label: "All" }, { value: "issues", label: "Issues" }, { value: "uncategorized", label: "Unsorted" }, { value: "skipped", label: "Already imported" }];
 
-/**
- * Centre module in Import. One step at a time on the same surface the Library uses: a header that
- * says where you are (and holds the way back), the step's working area, and a footer that carries
- * the step's one main action. Review is a grid of tiles; picking one opens it in the inspector.
- */
+/** Import centre module: one step at a time with a header, working area and main-action footer. */
 export function ImportCentre({ d, s, cols, railVisible, onOpenPack }: { d: ImportDraft; s: OnePage; cols: number | null; railVisible: boolean; onOpenPack: (result: ImportResult, view: "library" | "review") => void }) {
   const fileInput = useRef<HTMLInputElement>(null);
   const folderInput = useRef<HTMLInputElement>(null);

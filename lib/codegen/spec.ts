@@ -1,6 +1,4 @@
-// Compiles a MotionSpec into a standalone, lucide-animated-shaped React component:
-// forwardRef + useImperativeHandle({ startAnimation, stopAnimation }), one useAnimation()
-// shared by every part, and `normal` / `animate` variants per part.
+// Compiles a MotionSpec into a standalone lucide-animated-style React component.
 
 import { compilePart } from "@/lib/motion/compile";
 import { RECIPES } from "@/lib/motion/recipes";

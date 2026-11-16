@@ -1,5 +1,4 @@
-// Livecons motion system — data model.
-// One MotionSpec per icon × variant drives the gallery, the tweak panel and code export.
+// Motion data model: one MotionSpec per icon × variant drives preview, tuning and export.
 
 export type IconStyle = "Lined" | "Filled";
 
@@ -59,7 +58,7 @@ export type RecipeId =
 
 export type ParamValue = number | string | boolean;
 
-/** One moving piece of an icon. `pathIds: "*"` means the whole SVG (root). */
+/** One moving piece of an icon; `pathIds: "*"` means the whole SVG. */
 export interface MotionPart {
   id: string;
   label: string;

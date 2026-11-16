@@ -19,10 +19,7 @@ export const REST: Record<AnimProp, number> = {
 
 const RETURN_TRANSITION: Transition = { duration: 0.2, ease: [0.22, 1, 0.36, 1] };
 
-/**
- * Springs only support two keyframes, so a multi-keyframe gesture with a spring picked
- * in the panel is approximated with an eased tween of the same length.
- */
+/** Multi-keyframe spring gestures are approximated with an eased tween of the same length. */
 export function toMotionTransition(t: MotionTransition, frameCount: number): Transition {
   if (t.type === "easing") return { duration: t.duration, ease: t.ease };
   if (frameCount > 2) {
@@ -40,7 +37,7 @@ export interface CompileOptions {
   loop?: boolean;
   loopDelay?: number;
   reducedMotion?: boolean;
-  /** Preview-only playback rate. Exports keep the authored timing. */
+  /** Preview-only playback rate; exports keep the authored timing. */
   playbackRate?: number;
 }
 
@@ -77,8 +74,7 @@ export function compilePart(part: MotionPart, opts: CompileOptions = {}): Varian
     // [rest, target] → just target, so re-hovering mid-return continues smoothly.
     animate[prop] = arr.length === 2 && arr[0] === rest[prop]
       ? arr[1]
-      // Continue from the current pose when re-entering during a return. Loops need
-      // explicit endpoints, and orbits deliberately restart at an equivalent angle.
+      // Continue from the current pose on re-entry, except loops and orbits.
       : !opts.loop && arr[0] === rest[prop] ? [null, ...arr.slice(1)] : arr;
     normal[prop] = rest[prop];
   }
@@ -93,9 +89,7 @@ export function compilePart(part: MotionPart, opts: CompileOptions = {}): Varian
     if (recipe.hold) transition.repeatType = "reverse";
   }
 
-  // Value-specific transitions keep e.g. a bell's scale peak on its first strike,
-  // even though rotation has more keyframes. Copy the full transition so delays,
-  // slow playback and loop pauses remain identical in previews and exported TSX.
+  // Copy the full value-specific transition so previews and exported TSX stay identical.
   const timing = recipeTiming(part.recipe, resolveParams(part.recipe, part.params), frames);
   const common = { ...transition };
   for (const prop of props) {

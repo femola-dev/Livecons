@@ -1,5 +1,4 @@
-// Dev aid: print per-path geometry for storyboard authoring.
-// Usage: tsx scripts/curation/inspect.ts "Interface/Eye Off" "Weather/Moon"
+// Dev aid: prints per-path geometry (tsx scripts/curation/inspect.ts "Interface/Eye Off").
 import { getAllIcons } from '../../lib/db';
 import { measurePath } from '../../lib/motion/geometry';
 const icons = getAllIcons();

@@ -2,11 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * UI typeface: Strichpunkt Sans (René Bieder), from Google Fonts, SIL OFL 1.1
- * (public/fonts/strichpunkt-sans/OFL.txt). Variable: weight 400–900, width 100–200%.
- * Split into Google's latin / latin-ext subsets so most pages load only the first file.
- */
+/* UI typeface: Strichpunkt Sans (SIL OFL 1.1), split into latin and latin-ext subsets. */
 @font-face {
   font-family: "Strichpunkt Sans";
   font-style: normal;
@@ -32,12 +28,7 @@
   --font-sans: "Strichpunkt Sans";
 }
 
-/*
- * Livecons 2.0 tokens.
- * Source of truth: Figma › Blank_2.7 › Livecons Doc › "v2 · 01 · Color".
- * Each value mirrors a Blank_2.7 Theme token rendered in the
- * "Livecons Light" / "Livecons Dark" modes (source token in the comment).
- */
+/* Livecons 2.0 colour tokens mirrored from the Figma Blank_2.7 Livecons Light and Dark modes. */
 :root,
 [data-theme="light"] {
   color-scheme: light;
@@ -272,10 +263,7 @@ p, span, li {
 }
 @media (hover: none) { .tile-save { opacity: 1; } }
 
-/* ───────────────────────────────────────────────────────────────────────────────
- * UI history (components/history). Styles the recorded home-page UIs need
- * that today's sheet no longer carries, scoped so they never touch the current UI.
- * ─────────────────────────────────────────────────────────────────────────────── */
+/* ── UI history (components/history): scoped styles the recorded home-page UIs still need ── */
 
 /* 9f60d1c "First build." — its body styles and surface classes, scoped to the wrapper. */
 .ui-first-build {
@@ -313,7 +301,7 @@ p, span, li {
   box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-/* 142873d icon workspace — its component sheet with classes prefixed wv1- (today's sheet restyled the originals). */
+/* 142873d icon workspace sheet, prefixed wv1-. */
 @layer components {
   .wv1-icon-workspace { height: calc(100dvh - 65px); min-height: 520px; }
   .wv1-workspace-intro { background: var(--lc-bg-app); }
@@ -361,9 +349,7 @@ p, span, li {
 }
 @media (hover: none) { .wv1-tile-save { opacity: 1; } }
 
-/* ───────────────────────────────────────────────────────────────────────────────
- * One-page studio (components/onepage) — UI 15, the default. Everything is prefixed op-.
- * ─────────────────────────────────────────────────────────────────────────────── */
+/* ── One-page studio (components/onepage), the default UI, prefixed op- ── */
 @layer components {
   .op-app { display: flex; height: 100dvh; min-height: 0; flex-direction: column; overflow: hidden; background: var(--lc-workspace-canvas); }
   .op-surface { border-radius: 20px; background: var(--lc-bg-app); box-shadow: var(--lc-shadow-module); }
@@ -398,7 +384,7 @@ p, span, li {
 }
 @media (hover: none) { .op-tile-save { opacity: 1; } }
 
-/* Shared Livecons menus. Brand tokens are inherited in both themes, including portals. */
+/* Shared Livecons menus that inherit brand tokens in both themes, including portals. */
 @layer components {
   .lc-menu-surface {
     border: 1px solid var(--lc-border-divider);
@@ -410,8 +396,7 @@ p, span, li {
   }
 }
 
-/* DialKit owns the controls and gestures; Livecons owns their theme. The extra specificity
-   keeps this mapping stable when a route loads DialKit's stylesheet after globals.css. */
+/* Livecons theme for DialKit controls, with extra specificity so load order cannot override it. */
 html .dialkit-root[data-theme] {
   --dial-surface: var(--lc-bg-tile);
   --dial-surface-hover: var(--lc-bg-tile-hover);
@@ -494,8 +479,7 @@ html .dialkit-preset-name { color: inherit; }
   .lc-select-trigger, html .dialkit-select-option { min-height: 44px; }
 }
 
-/* Central square / filled / radius 0 / stroke 2 for embedded DialKit chrome only.
-   These selectors never reach artwork previews, easing curves, pivot pads or version captures. */
+/* Central UI glyph masks for embedded DialKit chrome only, never for artwork previews. */
 html :is(
   .dialkit-folder-icon, .dialkit-panel-icon, .dialkit-folder-copy svg,
   .dialkit-toolbar-primary svg, .dialkit-versions-button > svg,
@@ -521,7 +505,7 @@ html .dialkit-timeline-chevron > svg,
 html .dialkit-timeline-group-toggle > svg { --lc-ui-glyph: url("/brand/chevron-down.svg"); }
 html .dialkit-folder-copy svg,
 html .dialkit-toolbar-primary svg { --lc-ui-glyph: url("/brand/copy.svg"); }
-/* DialKit swaps its two-path clipboard for a single-path confirmation. Keep that state change. */
+/* Keep DialKit's single-path copy confirmation state. */
 html .dialkit-toolbar-primary svg:has(> path:only-child),
 html .dialkit-preset-confirm svg { --lc-ui-glyph: url("/brand/check.svg"); }
 html .dialkit-versions-button[data-primary="true"] > svg,

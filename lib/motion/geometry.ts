@@ -1,6 +1,4 @@
-// Path geometry for auto-assignment: bounds, length and endpoints.
-// Handles the commands the Livecons export uses (M L H V C Z, absolute and relative,
-// plus S/Q/T approximated through their control points).
+// Path geometry (bounds, length, endpoints) for auto-assignment.
 
 export interface Bounds {
   minX: number;
@@ -99,8 +97,7 @@ export function measurePath(id: string, d: string): PathGeometry {
       x = e[0];
       y = e[1];
     } else if (C === "A") {
-      // SVG endpoint-to-center conversion. Arcs need their extrema, not just their
-      // endpoints: a bell's arch or a circle can otherwise get a pivot at its base.
+      // SVG arc endpoint-to-centre conversion so arcs contribute their extrema.
       let rx = Math.abs(next()), ry = Math.abs(next());
       const phi = next() * Math.PI / 180, large = next(), sweep = next();
       const ex = next() + ox, ey = next() + oy;

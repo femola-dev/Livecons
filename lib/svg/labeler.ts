@@ -6,9 +6,7 @@ export interface AnalyzedPathWithBounds extends RawExtractedPath {
   bounds: PathBounds;
 }
 
-/**
- * Assigns semantic labels and confidence ratings to SVG paths based on geometric heuristics.
- */
+/** Assigns semantic labels and confidence to SVG paths from geometric heuristics. */
 export function labelPaths(
   rawPaths: RawExtractedPath[],
   iconName: string,
@@ -125,8 +123,7 @@ export function labelPaths(
     };
   }
 
-  // 3+ paths: multi-element choreography
-  // Sort paths by area descending to find the primary structural body
+  // 3+ paths: sort by area to find the primary structural body.
   const sortedByArea = [...analyzed].sort((a, b) => b.bounds.area - a.bounds.area);
   const primaryBody = sortedByArea[0];
 

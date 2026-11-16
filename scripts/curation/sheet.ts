@@ -1,5 +1,4 @@
-// Dev aid: write an HTML sheet with each path colour-coded for storyboard authoring.
-// Usage: tsx scripts/curation/sheet.ts out.html "Interface/Eye Off" ...
+// Dev aid: writes a colour-coded path sheet (tsx scripts/curation/sheet.ts out.html "Interface/Eye Off").
 import fs from 'fs';
 import { getAllIcons } from '../../lib/db';
 const [out, ...names] = process.argv.slice(2);

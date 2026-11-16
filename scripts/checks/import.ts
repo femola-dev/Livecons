@@ -151,7 +151,7 @@ async function main() {
       const exported = generateStaticSvg(newBell, variant, 24, 2, "currentColor");
       assert.match(exported, variant === "Lined" ? /stroke-linecap="square"/ : /fill-rule="evenodd"/);
     }
-    // Simulate a filesystem failure after registries were written. Existing work must survive.
+    // Simulate a filesystem failure after registries are written; existing work must survive.
     const librariesBefore = fs.readFileSync("db/libraries.json", "utf8");
     const write = fs.writeFileSync;
     let failed = false;

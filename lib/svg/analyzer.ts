@@ -1,7 +1,4 @@
-/**
- * SVG Path Geometry Analyzer
- * Computes bounding boxes, centers, and relative dimensions from SVG path `d` strings.
- */
+/** Computes bounding boxes, centres and relative sizes from SVG path data. */
 
 export interface PathBounds {
   minX: number;
@@ -15,9 +12,7 @@ export interface PathBounds {
   area: number;
 }
 
-/**
- * Parses SVG path `d` coordinate points to calculate an approximate bounding box.
- */
+/** Approximates a bounding box from a path's `d` coordinates. */
 export function calculatePathBounds(d: string): PathBounds {
   // Extract all numbers following command letters or standalone
   const numRegex = /[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?/g;

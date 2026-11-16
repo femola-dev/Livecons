@@ -1,13 +1,4 @@
-// Apply authored storyboards to the entire pack. Existing custom/reviewed work is
-// preserved byte-for-byte. Re-running this command never resets owner edits.
-//
-//   npm run motion:curate             write storyboards for icons that have no spec yet (or auto)
-//   npm run motion:curate -- --refresh   also re-author untouched curated specs whose storyboard changed
-//   add --dry to either to report without writing
-//
-// "Untouched" means: status custom, source curated:*, and not saved since the last curate run
-// (tracked in scripts/curation/last-run.json). Anything approved or saved from the review page
-// has a newer updatedAt or a reviewed status, so it is never overwritten.
+// Applies authored storyboards to the pack without touching owner edits (flags: --refresh, --dry).
 import fs from 'fs';
 import path from 'path';
 import { getAllIcons } from '../lib/db';

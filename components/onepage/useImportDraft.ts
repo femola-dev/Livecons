@@ -16,7 +16,7 @@ export const IMPORT_STEPS = [
   { title: "Review & import", hint: "Check each icon’s name, use case and suggested motion." },
 ] as const;
 
-// The server returns validated, path-only SVG. It is parsed into paths here, never injected as HTML.
+// Server SVG is validated and parsed into paths here, never injected as HTML.
 function pathsFromSvg(svg: string): RenderPath[] {
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
   return [...doc.querySelectorAll("path")].map((p) => ({
@@ -31,11 +31,7 @@ function pathsFromSvg(svg: string): RenderPath[] {
   }));
 }
 
-/**
- * The pack being imported: its details, files, server preview and result. It lives in the shell,
- * so the Import rail, centre and inspector are three views of one draft and the draft survives
- * a trip to Library or Review and back.
- */
+/** Import draft shared by the Import rail, centre and inspector, kept across view switches. */
 export function useImportDraft({ onImported }: { onImported: (result: ImportResult) => void }) {
   const [step, setStep] = useState<ImportStep>(0);
   const [packName, setPackNameState] = useState("");
@@ -133,7 +129,7 @@ export function useImportDraft({ onImported }: { onImported: (result: ImportResu
     return data;
   }
 
-  /** Validates files and previews inherited use cases and provisional motion. Saves nothing. */
+  /** Validates files and previews use cases and provisional motion without saving. */
   async function analyze() {
     setBusy("preview"); setError("");
     try {

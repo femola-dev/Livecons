@@ -190,10 +190,7 @@ export const IconRow = React.forwardRef<
 
 /* ------------------------------------------------------------ detail */
 
-/**
- * Selected-icon detail: large looping preview, metadata and the two actions
- * people come for (copy the component, or open it in the Studio).
- */
+/** Selected-icon detail with a looping preview, metadata, copy and open-in-Studio actions. */
 export function IconDetail({
   g,
   icon,

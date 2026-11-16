@@ -1,9 +1,4 @@
-/**
- * Every home-page UI Livecons has shipped, oldest first; the last entry is the default.
- * Entries up to 142873d are frozen ports of that commit's page + components, living under
- * components/history/<folder>. "floating-workspace" renders the live components/workspace
- * UI, and "one-page" renders components/onepage.
- */
+/** Every home-page UI Livecons has shipped, oldest first; the last entry is the default. */
 export type UiVersion = {
   id: string;
   name: string;

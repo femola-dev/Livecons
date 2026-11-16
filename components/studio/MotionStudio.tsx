@@ -38,11 +38,7 @@ const COLOR_PRESETS = [
 
 const STATUS_TONE = { auto: "gray", reviewed: "green", custom: "purple" } as const;
 
-/**
- * Motion Studio for one icon: a large preview on the icon's MotionSpec, the DialKit panel
- * to tune it, and the exported lucide-animated-style component.
- * Owner mode (local dev) adds "Save as default", which writes db/motion/**.
- */
+/** Motion Studio for one icon: live preview, DialKit tuning and the exported component. */
 export function MotionStudio({
   icon,
   motion: initial,

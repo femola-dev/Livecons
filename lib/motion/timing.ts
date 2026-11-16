@@ -1,5 +1,4 @@
-// Choreography in normalized time. Geometry stays in recipes; these tracks coordinate
-// the wind-up, strike and follow-through across properties with different frame counts.
+// Normalized-time tracks that coordinate wind-up, strike and follow-through across properties.
 import type { AnimProp, Bezier, Keyframes, ParamValue, RecipeId } from "./types";
 
 export interface TrackTiming {
@@ -10,8 +9,7 @@ export interface TrackTiming {
 type Timing = Partial<Record<AnimProp, TrackTiming>>;
 const LINEAR: Bezier = [0, 0, 1, 1];
 
-// Keep the authored easing editable in the studio. Only opacity and the invisible
-// stroke-offset reset need linear interpolation independent of that curve.
+// Keep the authored easing editable; only opacity and stroke-offset resets go linear.
 const track = (times: number[]): TrackTiming => ({ times });
 const tail = (count: number, from: number, to: number) =>
   Array.from({ length: count }, (_, i) => from + (to - from) * i / Math.max(1, count - 1));
@@ -33,8 +31,7 @@ export function recipeTiming(id: RecipeId, p: Record<string, ParamValue>, frames
         ? [0, 0.16, 0.29, 0.36, 0.4, 0.52, 0.66, 0.82, 1]
         : [0, 0.16, 0.34, 0.57, 0.77, 1];
       const timing = all(times);
-      // The wrap from +distance to -distance is completely invisible. A short linear
-      // fade avoids an eased, ghost-like trail and reveals the re-entry promptly.
+      // A short linear fade hides the wrap and reveals the re-entry promptly.
       if (frames.opacity) timing.opacity = { times, ease: LINEAR };
       return timing;
     }

@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAllAnimations } from "@/lib/db";
 
-/**
- * Legacy per-icon animation configs (db/animations-registry.json).
- * /api/icons used to attach these as `animation`; it now attaches motion specs instead.
- * The early gallery UIs preserved in components/history still read this shape.
- */
+/** Legacy per-icon animation configs, still read by the early UIs in components/history. */
 export async function GET() {
   try {
     return NextResponse.json({ animations: getAllAnimations() });

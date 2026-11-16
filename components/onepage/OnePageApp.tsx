@@ -82,11 +82,7 @@ function SettingsMenu({ s }: { s: OnePage }) {
 
 const INSTANT = { duration: 0 };
 
-/**
- * A slot that makes room for a docked panel. Its width is real layout, so it moves on `settle`
- * (no overshoot): the centre surface is pushed to its new width once and stays there.
- * The rubber-band feel comes from the panel inside, which slides in on a transform.
- */
+/** Slot that makes room for a docked panel by settling its real width without overshoot. */
 function Slot({ open, width, live, className, children }: { open: boolean; width: number; live: boolean; className?: string; children: React.ReactNode }) {
   const { settle } = useSprings();
   return (
@@ -96,7 +92,7 @@ function Slot({ open, width, live, className, children }: { open: boolean; width
   );
 }
 
-/** Desktop inspector: docked on the right, resizable. Dragging past either limit stretches, then snaps back. */
+/** Desktop inspector docked on the right, resizable with rubber-band limits. */
 function InspectorDock({ open, live, s, children }: { open: boolean; live: boolean; s: OnePage; children: React.ReactNode }) {
   const [dragWidth, setDragWidth] = useState<number | null>(null);
   const [releasing, setReleasing] = useState(false);
@@ -155,7 +151,7 @@ function InspectorDock({ open, live, s, children }: { open: boolean; live: boole
   );
 }
 
-/** Small screens: the same inspector as a bottom sheet. Pull the handle down to dismiss; it resists, then lets go. */
+/** Small-screen inspector as a bottom sheet you pull down to dismiss. */
 function InspectorSheet({ open, onClose, children }: { open: boolean; onClose: () => void; children: React.ReactNode }) {
   const controls = useDragControls();
   const sheet = useRef<HTMLElement>(null);
@@ -211,7 +207,7 @@ function useViewportWidth() {
   return width;
 }
 
-/** False until a frame after stored preferences have been applied, so the first layout appears in place instead of animating to it. */
+/** False until stored preferences apply, so the first layout appears in place. */
 function useLive(ready: boolean) {
   const [live, setLive] = useState(false);
   useEffect(() => {
@@ -229,16 +225,7 @@ const pane = {
 };
 const paneReduced = { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } };
 
-/**
- * UI 15 — the one-page studio. Library, Studio, Review and Import are views of one workspace:
- * the same three floating surfaces (rail, centre, inspector) swap modules in place, so nothing
- * navigates and the selected icon, filters and unsaved motion edits follow you everywhere.
- *
- * Stability rules this shell enforces:
- * - Picking an icon opens the existing inspector dock on desktop or sheet on small screens.
- * - Docks change the centre's width on a spring that cannot overshoot, and the grid is told its
- *   final column count up front, so tiles re-flow once and glide rather than hopping per threshold.
- */
+/** UI 15, the one-page studio: Library, Studio, Review and Import as views over one shared workspace. */
 export function OnePageApp({ g }: { g: Gallery }) {
   const s = useOnePage(g);
   const { theme, setTheme } = useTheme();

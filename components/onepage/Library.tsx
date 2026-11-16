@@ -59,7 +59,7 @@ export const RailHeading = ({ children, first }: { children: React.ReactNode; fi
   <div className={cn("mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-fg-subtle", !first && "pt-5")}>{children}</div>
 );
 
-/** Left module: where you are in the library. In Review it also carries the approval filters. */
+/** Left rail: library location, plus approval filters in Review. */
 export function Rail({ g, s }: { g: Gallery; s: OnePage }) {
   const review = s.view === "review";
   const { settle } = useSprings();
@@ -109,16 +109,11 @@ type TileProps = {
   register: (id: string, handle: LiveIconHandle | null) => void;
 };
 
-/**
- * One icon in the grid. The outer box is the hit area and never moves under the pointer: hover
- * lift and press squash happen on the face inside it, so the pointer cannot fall off a tile it is
- * resting on. The outer box only moves when the column count changes, and then it glides (FLIP).
- */
+/** Library tile whose static outer box is the hit area while the inner face lifts and squashes. */
 const Tile = memo(function Tile({ icon, variant, spec, selected, saved, paused, status, rate, index, cols, onSelect, onOpen, onSave, register }: TileProps) {
   const ref = useRef<LiveIconHandle>(null);
   const [hover, setHover] = useState(false);
-  // The face lifts for a pointer only. Keyboard focus plays the icon too, but the focus ring is on
-  // the static hit area, so a lifted face would sit 2px above its own ring.
+  // Lift the face for pointer hover only, so it never drifts off the keyboard focus ring.
   const [lift, setLift] = useState(false);
   const [pressed, setPressed] = useState(false);
   const { tap, glide, band, reduced } = useSprings();
@@ -197,15 +192,7 @@ function Empty({ icon: EmptyIcon, title, children, action }: { icon: IconType; t
   );
 }
 
-/**
- * Centre module for Library and Review: the same grid, so switching between browsing and approving
- * keeps the scroll position and selection. Review adds status dots, playback speed and "Play all".
- *
- * `cols` is the column count for the width this surface is heading to (worked out by the shell).
- * Setting it explicitly means a panel sliding open changes the columns once, not at every
- * threshold the animated width happens to cross; the tiles then glide to their new places.
- * The toolbar and heading keep the same height in both views, so the grid never jumps vertically.
- */
+/** Shared Library and Review grid that keeps scroll and selection and reflows once per column change. */
 export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage; searchRef: React.RefObject<HTMLInputElement>; cols: number | null }) {
   const review = s.view === "review";
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -227,7 +214,7 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
     scrollRef.current?.scrollTo({ top: 0 });
   }, [g.library, g.query, g.category, g.variant, g.trigger, s.savedOnly, s.status, s.recipe, review]);
 
-  // Follow the selection only when it moved by keyboard or deep link. A click is already under the pointer.
+  // Scroll to the selection only when it moved by keyboard or deep link.
   const activeIndex = s.list.findIndex((i) => i.id === s.activeId);
   useEffect(() => {
     if (s.stepNonce === 0 || activeIndex < 0) return;
@@ -314,7 +301,7 @@ export function LibraryView({ g, s, searchRef, cols }: { g: Gallery; s: OnePage;
 
       {g.category !== "All" && g.libraries.find((p) => p.id === g.library)?.source === "upload" && <div className="px-5 pt-3"><UseCaseName g={g} s={s} /></div>}
 
-      {/* Heading: fixed height; Review's extra controls sit on the right of it */}
+      {/* Fixed-height heading; Review controls sit on the right */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 px-5">
         <div className="flex min-w-0 items-baseline gap-2">
           <h1 className="truncate text-[13px] font-semibold">{title}</h1>

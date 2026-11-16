@@ -217,9 +217,7 @@ export const CATEGORY_PRESET_RULES: Record<string, CategoryPresetRule> = {
   },
 };
 
-/**
- * Creates a default animation configuration for an icon based on its category and paths.
- */
+/** Creates a default animation config from an icon's category and paths. */
 export function createDefaultVariantAnimation(
   category: string,
   paths: SemanticPath[]

@@ -23,10 +23,7 @@ export const OWNER_MODE = process.env.NODE_ENV === "development";
 
 const isView = (v: unknown): v is View => VIEW_ORDER.includes(v as View);
 
-/**
- * All state for the one-page studio. The four views (Library, Studio, Review, Import) are modules
- * over this one store, so the selected icon, filters and unsaved motion edits survive every switch.
- */
+/** All one-page studio state, shared by the Library, Studio, Review and Import views. */
 export function useOnePage(g: Gallery) {
   const [view, setViewState] = useState<View>("library");
   const [direction, setDirection] = useState(1);
@@ -143,7 +140,7 @@ export function useOnePage(g: Gallery) {
       return next;
     });
   }, []);
-  /** Writes the spec as the icon's default. Owner mode only; resolves to whether it was stored. */
+  /** Saves the spec as the icon's default (owner mode only) and resolves to whether it was stored. */
   const persist = useCallback(
     async (spec: MotionSpec, message: string) => {
       if (!OWNER_MODE) {

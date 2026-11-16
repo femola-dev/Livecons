@@ -1,5 +1,4 @@
-// Recipe library: named motion verbs with a few parameters.
-// Every recipe's keyframes start and end at rest, so a gesture always settles cleanly.
+// Recipe library: named motion verbs whose keyframes always start and end at rest.
 
 import type { Keyframes, MotionTransition, ParamValue, RecipeId } from "./types";
 
@@ -28,12 +27,7 @@ const round = (n: number) => Math.round(n * 1000) / 1000;
 const EASE_IN_OUT: [number, number, number, number] = [0.45, 0, 0.55, 1];
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/**
- * Expressive mode (Livecons 2): a three-act gesture modelled on studied reference packs.
- * Anticipation (a small counter-move or squash), a large action, then two or three damped
- * settle swings back to rest. timing.ts coordinates the phases across properties;
- * the authored duration sets the overall pace. Parts without the flag stay classic.
- */
+/** Expressive mode: a three-act gesture of anticipation, action and damped settle. */
 const EXPRESSIVE: ParamDef = { kind: "toggle", label: "Expressive", default: true };
 const on = (p: Record<string, ParamValue>) => p.expressive === true;
 /** Damped oscillation around 0: [0, a·k₀, -a·k₁, …, 0]. */
@@ -130,7 +124,6 @@ export const RECIPES: Record<RecipeId, Recipe> = {
       const o = num(p, "overshoot");
       if (on(p) && p.mode === "through") {
         // Exit along the direction, wrap round unseen, re-enter from the far side and settle.
-        // Visible for most of the exit; only the short wrap segment is unseen.
         const track = (u: number) => [0, round(-u * d * o), round(u * d * 0.55), round(u * d), round(-u * d), round(-u * d * 0.4), round(u * d * o * 0.6), round(-u * d * o * 0.25), 0];
         const out: Keyframes = { opacity: [1, 1, 1, 0, 0, 1, 1, 1, 1] };
         if (dx !== 0) out.x = track(dx);
@@ -342,8 +335,7 @@ export const RECIPES: Record<RecipeId, Recipe> = {
       expressive: EXPRESSIVE,
     },
     defaultTransition: { type: "easing", duration: 0.8, ease: [0.5, 0, 0.3, 1] },
-    // Rests at the end angle: replays jump invisibly from 360° to 0°, and leaving
-    // mid-turn finishes the turn forward instead of rewinding.
+    // Rest at the end angle so replays and mid-turn exits continue forward.
     rest: (p) => ({ rotate: num(p, "degrees") }),
     build: (p) => {
       const d = num(p, "degrees");
@@ -431,10 +423,7 @@ export const RECIPES: Record<RecipeId, Recipe> = {
 
 export const RECIPE_IDS = Object.keys(RECIPES) as RecipeId[];
 
-/**
- * Params as a recipe sees them: defaults for anything missing, except that specs saved
- * before expressive mode existed stay classic (a missing flag means "off").
- */
+/** Recipe params with defaults filled in; a missing expressive flag means off. */
 export function resolveParams(id: RecipeId, params: Record<string, ParamValue>): Record<string, ParamValue> {
   const out = { ...defaultParams(id), ...params };
   if ("expressive" in RECIPES[id].params && params.expressive === undefined) out.expressive = false;

@@ -1,15 +1,6 @@
 "use client";
 
-/*
- * Modular kit for the gallery explorations (layouts 6–10).
- *
- * Two layers, so every layout is the same screen re-arranged:
- *  1. Surfaces — Panel / PanelHeader / PanelBody / PanelFooter, Section, Field, Toolbar.
- *     They only know about chrome (border, radius, scroll), never about icons.
- *  2. Function modules — Stage, MotionModule, ExportModule, AppearanceModule, CategoryNav,
- *     IconList, IconGrid, SearchModule. Each owns one job and reads the shared Gallery state,
- *     so a layout is just "which modules, in which surface, where".
- */
+/* Modular gallery kit: chrome-only surfaces plus single-job function modules over the shared Gallery state. */
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -281,10 +272,7 @@ export function IconList({ g, limit, trailing }: { g: Gallery; limit?: number; t
   );
 }
 
-/**
- * The big preview. Plays once when the icon or style changes, on hover, and on Replay;
- * hold recipes let go after a beat. Hovering a part chip elsewhere highlights it here.
- */
+/** Large preview that plays on icon or style change, hover and Replay. */
 export function Stage({
   g,
   icon,

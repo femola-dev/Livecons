@@ -94,8 +94,7 @@ export function prepareImport(input: ImportRequest) {
       };
       icon.updatedAt = new Date().toISOString();
       icon.tags = Array.from(new Set([...(icon.tags ?? []), packName, category, ...name.toLowerCase().split(/\s+/)]));
-      // The shared name/geometry assignment picks a per-icon gesture; it is then paced to the same
-      // expressive tempo as the curated Livecons pack, so imported icons do not move at half speed.
+      // Pace the assigned gesture to the curated pack's expressive tempo.
       const motion = paceSpec(autoSpec({ id, name, category, variant, paths }));
       motion.intent = `Suggested motion for ${name}. Check path grouping and the final pose in Review before approving.`;
       motion.source = `import:${motion.source}`;

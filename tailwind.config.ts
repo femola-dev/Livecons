@@ -1,11 +1,7 @@
 import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
 
-/**
- * Livecons 2.0 semantic colours. Values live in app/globals.css as --lc-* variables
- * (Light and Dark), mirroring the Blank_2.7 Theme tokens in the Livecons modes.
- * Use these names instead of raw palette classes (slate-*, cyan-*, white/…).
- */
+/** Livecons 2.0 semantic colours backed by --lc-* variables in app/globals.css. */
 const config: Config = {
   darkMode: ["selector", '[data-theme="dark"]'],
   content: [

@@ -10,10 +10,7 @@ const UiHistoryContext = createContext<UiHistoryState>({ version: DEFAULT_UI, se
 
 const PARAM = "ui";
 
-/**
- * Which recorded home-page UI is showing. `?ui=<id>` is the source of truth, so a reload or a shared
- * link keeps the version, and a plain visit always lands on the default UI.
- */
+/** Which recorded home-page UI is showing, driven by `?ui=<id>`. */
 export function UiHistoryProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [version, setVersionState] = useState(DEFAULT_UI);
@@ -38,7 +35,7 @@ export function UiHistoryProvider({ children }: { children: React.ReactNode }) {
 
 export const useUiHistory = () => useContext(UiHistoryContext);
 
-/** Every home-page UI except the floating workspace brings its own header, so the shared one steps aside for them. */
+/** Hides the shared header for UIs that bring their own. */
 export function HomeHeaderGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const { version } = useUiHistory();

@@ -120,12 +120,7 @@ export const specSummary = (spec: MotionSpec | null | undefined) =>
 
 /* ------------------------------------------------------------ glyph */
 
-/**
- * An icon on its per-icon MotionSpec. The parent decides when it plays (`play` is true while
- * its tile or row is hovered/selected), so the whole tile is the hover target.
- * Loop icons keep looping at rest unless previews are paused.
- * `release` lets go of hold recipes after a beat, for previews that play on their own.
- */
+/** An icon on its MotionSpec; the parent controls playback through `play` and `release`. */
 export function Glyph({
   icon,
   variant,
@@ -228,10 +223,7 @@ export const IconRow = React.forwardRef<
 
 /* ------------------------------------------------------------ detail */
 
-/**
- * Selected-icon detail: large looping preview, metadata and the two actions
- * people come for (copy the component, or open it in the Studio).
- */
+/** Selected-icon detail with a looping preview, metadata, copy and open-in-Studio actions. */
 export function IconDetail({
   g,
   icon,

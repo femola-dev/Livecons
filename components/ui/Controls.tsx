@@ -16,10 +16,7 @@ export interface Option<T extends string> {
   disabled?: boolean;
 }
 
-/**
- * Blank_2.7 › Tab Menu · Type Segmented. A neutral thumb on a 4% track:
- * the current choice reads from contrast, so purple stays free for actions.
- */
+/** Blank_2.7 Segmented tab menu: a neutral thumb on a 4% track. */
 export function Segmented<T extends string>({
   options,
   value,
@@ -66,7 +63,7 @@ export function Segmented<T extends string>({
 
 /* ------------------------------------------------------------ Chip */
 
-/** Blank_2.7 › Chip · Pill · md. One selected chip at a time; the label carries the accent. */
+/** Blank_2.7 pill chip; one selected at a time. */
 export function Chip({
   selected,
   className,
@@ -94,10 +91,7 @@ export function Chip({
 
 /* ------------------------------------------------------------ Tabs (line) */
 
-/**
- * Blank_2.7 › Tab Menu · Type Line. Purple underline marks the active tab;
- * idle tabs reserve the 2px border so nothing shifts.
- */
+/** Blank_2.7 line tab menu with a purple active underline. */
 export function Tabs<T extends string>({
   options,
   value,

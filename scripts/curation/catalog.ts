@@ -1,11 +1,4 @@
-/**
- * Authored storyboards, keyed by the exact registry category/name. No regex matching
- * or category fallback: new artwork must get an explicit entry before publication.
- * Columns: name | gesture[:amplitude] | Lined path groups | Filled path groups | intent.
- * Commas/ranges join connected paths; semicolons identify independent moving parts.
- * `*` keeps compound artwork intact. `-` means that style is absent in the registry.
- * A style column may override the gesture for that style only, e.g. `*@nod:18`.
- */
+/** Authored storyboards keyed by exact category/name: name | gesture[:amp] | Lined paths | Filled paths | intent. */
 export const CATALOG: Record<string, string> = {
 Brand: `
 Airbnb|breathe:0.05|*|*|A quiet welcome, keeping the continuous mark intact.

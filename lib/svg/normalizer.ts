@@ -1,7 +1,4 @@
-/**
- * SVG Normalizer
- * Standardizes SVG attributes, cleans up Figma export artifacts, and extracts path data.
- */
+/** Standardizes SVG attributes, cleans Figma export artifacts and extracts path data. */
 
 export interface RawExtractedPath {
   id: string;
@@ -43,8 +40,7 @@ export function normalizeSvg(
 
   // Clean attributes and replace colors with currentColor
   let cleaned = svgContent
-    // Replace black or hex fills/strokes with currentColor
-    // (#1xxxxx and #2xxxxx cover near-black Figma greys such as #231F20)
+    // Replace black and near-black Figma fills/strokes with currentColor.
     .replace(/fill=["'](?:black|#000(?:000)?|#[12][0-9a-fA-F]{5})["']/gi, 'fill="currentColor"')
     .replace(/stroke=["'](?:black|#000(?:000)?|#[12][0-9a-fA-F]{5})["']/gi, 'stroke="currentColor"')
     // Remove figma metadata, comments, or ids

@@ -35,7 +35,7 @@ const TRIGGER_HINT: Record<MotionSpec["trigger"], string> = {
 
 export type PreviewHandle = { replay: () => void };
 
-/** The dotted canvas with one live icon. Click or hover plays it; the parent can replay it too. */
+/** Dotted canvas with one live icon that plays on click or hover. */
 export const Preview = forwardRef<PreviewHandle, {
   icon: IconMetadata; variant: IconVariant; spec: MotionSpec | null; size: number; stroke: number; color: string;
   paused?: boolean; highlight?: string | null; showOrigin?: boolean; rate?: number; plain?: boolean; className?: string; children?: React.ReactNode;
@@ -291,10 +291,7 @@ export function EmptyInspector({ loading, tune }: { loading: boolean; tune: bool
 
 /* ================================================================== Tune inspector (Studio + Review) */
 
-/**
- * Right module in Studio and Review: the full DialKit panel for the selected icon.
- * Review adds the authored intent, a preview and the approve / step controls.
- */
+/** Inspector for Studio and Review: the DialKit panel plus Review's intent, preview and approve controls. */
 export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage; icon: IconMetadata; onClose?: () => void }) {
   const { theme } = useTheme();
   const preview = useRef<PreviewHandle>(null);

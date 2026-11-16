@@ -2,11 +2,7 @@
 
 import { Icon as BrandIcon } from "@/components/ui/brand-icons";
 
-/*
- * Explorations 6–10: one screen, modular panels. Every layout is assembled from the same
- * surfaces and function modules in ./modules, wired to the same Gallery state, so switching
- * layouts keeps your search, style, category and selection.
- */
+/* Explorations 6–10: one screen assembled from shared modules over the same Gallery state. */
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -85,10 +81,7 @@ function PauseToggle({ g, compact = false }: { g: Gallery; compact?: boolean }) 
   );
 }
 
-/* ================================================================ 6 · Workspace
- * Three docked panes, like a chat app with an app panel: library → results → selected icon.
- * Each pane is one job; the right pane switches between Preview, Motion and Code.
- */
+/* 6 · Workspace: three docked panes for library, results and the selected icon. */
 export function WorkspaceLayout({ g, searchRef }: LayoutProps) {
   useStepKeys(g);
   const icon = g.selected;
@@ -173,10 +166,7 @@ export function WorkspaceLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 7 · Canvas
- * Design-tool frame: a dotted canvas with floating panels — layers on the left,
- * a tool pill on top, an inspector on the right. The icon sits alone in the middle.
- */
+/* 7 · Canvas: design-tool frame with floating panels around a single icon. */
 export function CanvasLayout({ g, searchRef }: LayoutProps) {
   useStepKeys(g);
   const icon = g.selected;
@@ -286,10 +276,7 @@ export function CanvasLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 8 · Customize
- * Theme-sheet pattern: the whole grid is the preview, a docked sheet on the right restyles it.
- * Pick a color, size and stroke once and every tile (and the exported code) follows.
- */
+/* 8 · Customize: the grid is the preview and a docked sheet restyles it. */
 function CustomTile({
   icon,
   g,
@@ -435,10 +422,7 @@ export function CustomizeLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 9 · Guided
- * Agent pattern: a short conversation narrows the library. A question card with a step
- * counter docks at the bottom; answers become filters, then the matches appear.
- */
+/* 9 · Guided: a short question flow narrows the library into filters. */
 type Choice = { value: string; label: string; hint?: string };
 
 const LETTERS = "ABCDEFGH";
@@ -503,7 +487,7 @@ export function GuidedLayout({ g, searchRef }: LayoutProps) {
     g.reset();
   };
 
-  // ↑/↓ to move, Enter to answer, A–H to pick, ⌘↵ to decide. Not while typing.
+  // Keyboard: ↑/↓ move, Enter answers, A–H picks, ⌘↵ decides (ignored while typing).
   useEffect(() => {
     if (done) return;
     const onKey = (e: KeyboardEvent) => {
@@ -681,10 +665,7 @@ export function GuidedLayout({ g, searchRef }: LayoutProps) {
   );
 }
 
-/* ================================================================ 10 · Board
- * Widget board: every function is a module you can show or hide ("Manage modules").
- * The bento grid reflows around what's on; your set is remembered in this browser.
- */
+/* 10 · Board: a bento grid of modules you can show or hide, remembered per browser. */
 const MODULES = [
   { id: "filters", label: "Search & filters" },
   { id: "featured", label: "Featured" },

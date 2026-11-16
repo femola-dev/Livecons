@@ -40,9 +40,7 @@ export interface LiveIconProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   showOrigin?: boolean;
 }
 
-// Motion builds `transform-origin` from originX/originY itself (a plain transformOrigin is
-// overwritten), so the pivot goes through those. With transform-box: view-box, px values are
-// viewBox units, so { x: 12, y: 2.75 } is the top of a 24px bell.
+// Pivots go through originX/originY, in viewBox units because of transform-box: view-box.
 const originStyle = (part: MotionPart) => ({
   transformBox: "view-box" as const,
   originX: `${part.origin.x}px`,

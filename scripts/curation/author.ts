@@ -22,13 +22,7 @@ for (const [category, text] of Object.entries(CATALOG)) {
 const r = (n: number) => Math.round(n * 1000) / 1000;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
-/**
- * Expressive pass (v2), calibrated against frame-by-frame measurements of studied reference
- * packs: gestures run ~0.9–1.3s, travel 20–35% of the icon, overshoot scale to ~1.15–1.3 and
- * tilt 12–30°. Storyboards keep their original, quieter numbers; this lifts them in one place
- * so the whole pack stays consistent. Every recipe also switches to its three-act keyframes.
- * The tempo half of the lift (`pace`) lives in lib/motion/expressive, shared with pack import.
- */
+/** Expressive pass: lifts storyboard amplitudes to the measured reference range in one place. */
 function energize(recipe: RecipeId, p: Record<string, ParamValue>): Record<string, ParamValue> {
   const n = (k: string) => Number(p[k]);
   const out: Record<string, ParamValue> = { ...p };
@@ -111,8 +105,7 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
   const g = verb;
 
   if (['up','down','left','right','up-right','up-left','down-right','down-left'].includes(g)) {
-    // A moving part (an arrow leaving its tray) or a travelling object exits and re-enters;
-    // any other whole object stays on stage and bounces in its direction instead.
+    // Moving parts and travelling objects exit and re-enter; other whole objects bounce in place.
     const travels = !whole || /rocket|send|plane|telegram|paper|vehicle|car|bike|truck|bus|train|ship|boat|scooter/i.test(icon.name);
     groups.forEach((ids,i) => nudge(ids,g,amount(1.2),g.includes('-') ? 'Directional cue' : `${g[0].toUpperCase()+g.slice(1)} cue`,i*0.045,travels ? 'through' : 'bounce'));
   } else switch (g) {
@@ -279,8 +272,7 @@ export function authorSpec(icon: IconMetadata, variant: IconStyle): MotionSpec {
     default: throw new Error(`Unknown authored gesture ${g}: ${icon.id}`);
   }
   if (!parts.length) throw new Error(`Empty choreography: ${icon.id} ${variant}`);
-  // Secondary action: the still container (tray, box, frame) answers the main gesture with a
-  // squash at its peak, the way the reference packs do. Skipped where stillness is the point.
+  // Secondary action: the still container squashes at the main gesture's peak.
   const claimed = new Set(parts.flatMap(p => p.pathIds === '*' ? allIds : p.pathIds));
   const rest = allIds.filter(id => !claimed.has(id));
   if (rest.length && !parts.some(p => p.pathIds === '*') && !['signal','loading','clock','sliders','vertical-sliders','candles','bars','bars-down'].includes(g)) {

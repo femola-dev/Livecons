@@ -1,7 +1,4 @@
-// Writes an auto MotionSpec for every icon × variant into db/motion/.
-// Specs marked "reviewed" or "custom" are never overwritten.
-//   npm run motion:generate            → fill in / refresh auto specs
-//   npm run motion:generate -- --dry   → print the rule summary only
+// Writes auto MotionSpecs into db/motion/, never overwriting reviewed or custom specs (--dry to preview).
 
 import { getAllIcons } from "../lib/db";
 import { autoSpec } from "../lib/motion/assign";

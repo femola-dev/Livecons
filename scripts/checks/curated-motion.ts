@@ -29,8 +29,7 @@ for (const icon of icons) for (const variant of ['Lined','Filled'] as IconStyle[
   if (spec.source?.startsWith('curated:')) {
     curated++;
     assert.ok(spec.intent,`${label}: missing intent`);
-    // Detect drift between the checked-in defaults and their editable storyboards.
-    // Owner edits are allowed, so this only applies to the initial authored revision.
+    // Detect drift between checked-in defaults and their initial authored storyboards.
     if (process.argv.includes('--catalog-parity')) {
       assert.deepEqual(spec.parts,authored.parts,`${label}: differs from storyboard`);
     }

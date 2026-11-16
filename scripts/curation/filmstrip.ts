@@ -1,10 +1,4 @@
-// Dev aid: render motion specs as deterministic filmstrips (static SVG frames), so a gesture
-// can be judged frame by frame without depending on browser timing.
-//
-//   tsx scripts/curation/filmstrip.ts out.html [--variant Filled] [--step 80] "Interface/Upload" ...
-//
-// Reads the compiled per-property timing, so reference strips match the live gestures.
-// Spring-only two-frame motions use an eased approximation for this static review aid.
+// Dev aid: renders motion specs as static filmstrips (tsx scripts/curation/filmstrip.ts out.html "Interface/Upload").
 import fs from 'fs';
 import { getAllIcons } from '../../lib/db';
 import { loadSpec } from '../../lib/motion/store';

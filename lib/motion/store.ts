@@ -1,4 +1,4 @@
-// Server-only. Livecons keeps its original paths; uploaded libraries are namespaced.
+// Server-only spec storage; uploaded libraries are namespaced.
 
 import fs from "fs";
 import path from "path";
