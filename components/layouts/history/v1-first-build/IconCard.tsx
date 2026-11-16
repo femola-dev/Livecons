@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { Copy, Check, Sliders, AlertCircle } from "lucide-react";
+import { Copy, Check, Sliders, AlertCircle } from "@/components/ui/brand-icons";
 import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { generateReactFramerComponent } from "@/lib/codegen";
@@ -89,7 +89,7 @@ export const IconCard: React.FC<IconCardProps> = ({
                   exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
                   transition={{ type: "spring", duration: 0.3, bounce: 0 }}
                 >
-                  <Copy className="h-3.5 w-3.5 stroke-[1.75]" />
+                  <Copy className="h-3.5 w-3.5" />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -99,7 +99,7 @@ export const IconCard: React.FC<IconCardProps> = ({
             className="flex items-center justify-center h-7 w-7 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 hover:text-cyan-300 transition-colors duration-150"
             title="Open in Motion Studio"
           >
-            <Sliders className="h-3.5 w-3.5 stroke-[1.75]" />
+            <Sliders className="h-3.5 w-3.5" />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { Play, Pause, SearchX } from "lucide-react";
+import { Play, Pause, SearchX } from "@/components/ui/brand-icons";
 import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
 import { IconCard } from "./IconCard";
 import { fetchLegacyAnimations } from "../legacy-animations";

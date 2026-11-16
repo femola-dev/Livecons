@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@/components/ui/brand-icons";
 import { Button } from "./Button";
 
 export type Theme = "light" | "dark";

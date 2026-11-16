@@ -41,3 +41,11 @@ Considered but rejected:
 - Phone: 390×844 layout, 44px slider rows, category menu and pack suggestions, inspector recipe menu flipping above its trigger. Measured bounds stayed within the viewport. Temporary viewport and theme changes were restored. No import or saved-motion writes were made.
 
 Verdict: approve within the inspected scope. Not interactively verified: every recorded layout and standalone route, every DialKit preset/help menu action, real-device touch or pen input, and changing the OS reduced-motion setting. Historical/standalone consumers are type-checked through the shared components; reduced-motion CSS remains in place.
+
+## Central UI icon contract
+
+All app-owned UI icons now resolve through `components/ui/brand-icons.tsx` to the installed `@central-icons-react/square-filled-radius-0-stroke-2` family: 2px nominal stroke, 0px corner radius, sharp square geometry. Semantic named exports let older layouts use the same family; the UI source no longer imports Lucide. Per-control stroke overrides have been removed from the remaining legacy checkmarks. Imported icon packs and their preview/export artwork retain their own geometry.
+
+The import style cards use Central glyphs, and custom use-case categories now have matching Central navigation glyphs for Communication, Users, Navigation, Business, Media, Files, General, Status and Brands. Embedded DialKit copy, confirmation, add, delete, help, panel and folder controls use scoped masks rendered from the same installed Central assets. Chevron transforms and copy confirmation states remain owned by DialKit. The selectors do not target artwork, easing curves, pivot diagrams or captured version previews.
+
+Verification for the UI icon pass: TypeScript, production build and workspace export checks pass. Browser inspection covered Import, shared navigation, category icons, and the embedded copy/folder assets. Computed styles confirmed the Central copy/chevron SVG resources and the folder's expanded rotation. Older layouts are production/type checked; they were not all individually inspected in the browser.

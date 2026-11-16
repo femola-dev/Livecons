@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AlertTriangle, Info, Search, X } from "lucide-react";
+import { AlertTriangle, Info, Search, X } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 
 /* ------------------------------------------------------------ Badge */

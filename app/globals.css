@@ -493,3 +493,44 @@ html .dialkit-preset-name { color: inherit; }
   html .dialkit-root[data-theme] { --dial-row-height: 44px; }
   .lc-select-trigger, html .dialkit-select-option { min-height: 44px; }
 }
+
+/* Central square / filled / radius 0 / stroke 2 for embedded DialKit chrome only.
+   These selectors never reach artwork previews, easing curves, pivot pads or version captures. */
+html :is(
+  .dialkit-folder-icon, .dialkit-panel-icon, .dialkit-folder-copy svg,
+  .dialkit-toolbar-primary svg, .dialkit-versions-button > svg,
+  .dialkit-version-thumb-delete svg, .dialkit-version-overlay-close svg,
+  .dialkit-preset-delete svg, .dialkit-preset-save-btn svg, .dialkit-preset-confirm svg,
+  .dialkit-shortcuts-trigger svg, .dialkit-timeline-chevron > svg,
+  .dialkit-timeline-group-toggle > svg, .dialkit-timeline-popover-close > svg
+) {
+  background: currentColor;
+  mask: var(--lc-ui-glyph) center / contain no-repeat;
+  -webkit-mask: var(--lc-ui-glyph) center / contain no-repeat;
+}
+html :is(
+  .dialkit-folder-icon, .dialkit-panel-icon, .dialkit-folder-copy svg,
+  .dialkit-toolbar-primary svg, .dialkit-versions-button > svg,
+  .dialkit-version-thumb-delete svg, .dialkit-version-overlay-close svg,
+  .dialkit-preset-delete svg, .dialkit-preset-save-btn svg, .dialkit-preset-confirm svg,
+  .dialkit-shortcuts-trigger svg, .dialkit-timeline-chevron > svg,
+  .dialkit-timeline-group-toggle > svg, .dialkit-timeline-popover-close > svg
+) > * { visibility: hidden; }
+html .dialkit-folder-icon,
+html .dialkit-timeline-chevron > svg,
+html .dialkit-timeline-group-toggle > svg { --lc-ui-glyph: url("/brand/chevron-down.svg"); }
+html .dialkit-folder-copy svg,
+html .dialkit-toolbar-primary svg { --lc-ui-glyph: url("/brand/copy.svg"); }
+/* DialKit swaps its two-path clipboard for a single-path confirmation. Keep that state change. */
+html .dialkit-toolbar-primary svg:has(> path:only-child),
+html .dialkit-preset-confirm svg { --lc-ui-glyph: url("/brand/check.svg"); }
+html .dialkit-versions-button[data-primary="true"] > svg,
+html .dialkit-preset-save-btn svg { --lc-ui-glyph: url("/brand/plus.svg"); }
+html .dialkit-versions-button[data-icon="true"] > svg { --lc-ui-glyph: url("/brand/grid.svg"); }
+html .dialkit-panel-icon,
+html .dialkit-version-thumb-delete svg,
+html .dialkit-version-overlay-close svg,
+html .dialkit-timeline-popover-close > svg { --lc-ui-glyph: url("/brand/close.svg"); }
+html .dialkit-panel-inner[data-collapsed="true"] .dialkit-panel-icon { --lc-ui-glyph: url("/brand/settings.svg"); }
+html .dialkit-preset-delete svg { --lc-ui-glyph: url("/brand/trash.svg"); }
+html .dialkit-shortcuts-trigger svg { --lc-ui-glyph: url("/brand/help.svg"); }

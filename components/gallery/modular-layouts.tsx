@@ -33,7 +33,7 @@ import {
   Sparkles,
   Wand2,
   X,
-} from "lucide-react";
+} from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import { IconCard } from "@/components/gallery/IconCard";
 import { Button } from "@/components/ui/Button";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles, Library, Layers, RefreshCw, Eye } from "lucide-react";
+import { Sparkles, Library, Layers, RefreshCw, Eye } from "@/components/ui/brand-icons";
 
 /**
  * Snapshot of the original site header, which lived inline in app/layout.tsx

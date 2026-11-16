@@ -13,7 +13,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, RotateCw, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { Check, Copy, RotateCw, SlidersHorizontal, type IconType } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
 import { RECIPES } from "@/lib/motion/recipes";
@@ -56,7 +56,7 @@ export function PanelHeader({
   children,
 }: {
   title?: React.ReactNode;
-  icon?: LucideIcon;
+  icon?: IconType;
   actions?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
@@ -96,7 +96,7 @@ export function Section({
   children,
 }: {
   title: string;
-  icon?: LucideIcon;
+  icon?: IconType;
   aside?: React.ReactNode;
   className?: string;
   children: React.ReactNode;

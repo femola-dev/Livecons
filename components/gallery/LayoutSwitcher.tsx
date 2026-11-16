@@ -12,8 +12,8 @@ import {
   PanelLeft,
   PanelRight,
   Wand2,
-  type LucideIcon,
-} from "lucide-react";
+  type IconType,
+} from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 
 export type LayoutId =
@@ -29,7 +29,7 @@ export type LayoutId =
   | "board";
 
 /** 1–5: page explorations. 6–10: modular, one screen built from shared panels (modules.tsx). */
-export const LAYOUTS: { id: LayoutId; label: string; hint: string; icon: LucideIcon; group: "page" | "modular" }[] = [
+export const LAYOUTS: { id: LayoutId; label: string; hint: string; icon: IconType; group: "page" | "modular" }[] = [
   { id: "browse", label: "Browse", hint: "Discover: hero, chips and a roomy grid", icon: LayoutGrid, group: "page" },
   { id: "library", label: "Library", hint: "Navigate: category sidebar and a dense grid", icon: PanelLeft, group: "page" },
   { id: "inspector", label: "Inspector", hint: "Compare: grid with a live detail panel", icon: PanelRight, group: "page" },

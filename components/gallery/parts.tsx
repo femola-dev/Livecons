@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, RotateCw, SearchX, SlidersHorizontal } from "lucide-react";
+import { Check, Copy, RotateCw, SearchX, SlidersHorizontal } from "@/components/ui/brand-icons";
 import type { IconMetadata, IconVariant } from "@/lib/types";
 import type { IconMotion, MotionSpec } from "@/lib/motion/types";
 import { RECIPES } from "@/lib/motion/recipes";

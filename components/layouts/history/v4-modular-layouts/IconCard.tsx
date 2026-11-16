@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { Copy, Check, SlidersHorizontal, AlertCircle } from "lucide-react";
+import { Copy, Check, SlidersHorizontal, AlertCircle } from "@/components/ui/brand-icons";
 import type { IconMetadata, IconVariant } from "@/lib/types";
 import type { IconMotion } from "@/lib/motion/types";
 import { generateSpecComponent } from "@/lib/codegen/spec";

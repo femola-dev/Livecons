@@ -1,5 +1,5 @@
 /**
- * Interface icons for the one-page studio, behind one adapter.
+ * All application UI icons, behind one Central adapter.
  *
  * Pack: Central (https://iconists.co/central) in one style only: filled, 2 px stroke, 0 px corner
  * radius with square joins, so every corner is sharp. The solid interface glyphs also keep the
@@ -14,7 +14,39 @@
  * Central is licence-gated: installing needs CENTRAL_LICENSE_KEY in the environment.
  * Nothing outside this file imports an icon library, so the style can change here alone.
  */
-import type { ComponentType } from "react";
+import type { ComponentType, ComponentProps } from "react";
+import { IconArrowCornerDownLeft } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowCornerDownLeft";
+import { IconArrowDown } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowDown";
+import { IconArrowDownWall } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowDownWall";
+import { IconArrowUp } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowUp";
+import { IconArrowsRepeat } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowsRepeat";
+import { IconBox2 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconBox2";
+import { IconCanvasGrid } from "@central-icons-react/square-filled-radius-0-stroke-2/IconCanvasGrid";
+import { IconChatBubbleSimple } from "@central-icons-react/square-filled-radius-0-stroke-2/IconChatBubbleSimple";
+import { IconCmdBox } from "@central-icons-react/square-filled-radius-0-stroke-2/IconCmdBox";
+import { IconColumns3 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconColumns3";
+import { IconCompassPointer } from "@central-icons-react/square-filled-radius-0-stroke-2/IconCompassPointer";
+import { IconExclamationCircle } from "@central-icons-react/square-filled-radius-0-stroke-2/IconExclamationCircle";
+import { IconExclamationTriangle } from "@central-icons-react/square-filled-radius-0-stroke-2/IconExclamationTriangle";
+import { IconFilter1 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconFilter1";
+import { IconFocusSquare } from "@central-icons-react/square-filled-radius-0-stroke-2/IconFocusSquare";
+import { IconFolder1 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconFolder1";
+import { IconHistory } from "@central-icons-react/square-filled-radius-0-stroke-2/IconHistory";
+import { IconImages1 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconImages1";
+import { IconLayersThree } from "@central-icons-react/square-filled-radius-0-stroke-2/IconLayersThree";
+import { IconLayersTwo } from "@central-icons-react/square-filled-radius-0-stroke-2/IconLayersTwo";
+import { IconLayoutDashboard } from "@central-icons-react/square-filled-radius-0-stroke-2/IconLayoutDashboard";
+import { IconLibrary } from "@central-icons-react/square-filled-radius-0-stroke-2/IconLibrary";
+import { IconMagicWand2 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconMagicWand2";
+import { IconMinusSmall } from "@central-icons-react/square-filled-radius-0-stroke-2/IconMinusSmall";
+import { IconNote2 } from "@central-icons-react/square-filled-radius-0-stroke-2/IconNote2";
+import { IconPencilLine } from "@central-icons-react/square-filled-radius-0-stroke-2/IconPencilLine";
+import { IconPlusSmall } from "@central-icons-react/square-filled-radius-0-stroke-2/IconPlusSmall";
+import { IconQuestionmarkCircle } from "@central-icons-react/square-filled-radius-0-stroke-2/IconQuestionmarkCircle";
+import { IconShuffle } from "@central-icons-react/square-filled-radius-0-stroke-2/IconShuffle";
+import { IconSuitcaseWork } from "@central-icons-react/square-filled-radius-0-stroke-2/IconSuitcaseWork";
+import { IconTrashCanSimple } from "@central-icons-react/square-filled-radius-0-stroke-2/IconTrashCanSimple";
+import { IconUser } from "@central-icons-react/square-filled-radius-0-stroke-2/IconUser";
 import { IconAirplane } from "@central-icons-react/square-filled-radius-0-stroke-2/IconAirplane";
 import { IconAnimationElastic } from "@central-icons-react/square-filled-radius-0-stroke-2/IconAnimationElastic";
 import { IconArrowInbox } from "@central-icons-react/square-filled-radius-0-stroke-2/IconArrowInbox";
@@ -63,7 +95,7 @@ import { IconSun } from "@central-icons-react/square-filled-radius-0-stroke-2/Ic
 import { IconTrophy } from "@central-icons-react/square-filled-radius-0-stroke-2/IconTrophy";
 import { IconWarningSign } from "@central-icons-react/square-filled-radius-0-stroke-2/IconWarningSign";
 
-export type IconProps = { size?: number | string; className?: string };
+export type IconProps = ComponentProps<typeof IconAirplane>;
 export type IconType = ComponentType<IconProps>;
 
 export const Icon = {
@@ -95,7 +127,7 @@ export const Icon = {
   pause: IconPause,
   replay: IconArrowRotateClockwise,
   reset: IconArrowRotateCounterClockwise,
-  history: IconArrowRotateCounterClockwise,
+  history: IconHistory,
   bookmark: IconBookmark,
   tune: IconSettingsSliderThree,
   // Inspector modules and states
@@ -104,14 +136,27 @@ export const Icon = {
   code: IconCode,
   gridCompact: IconDotGrid3x3,
   shapes: IconShapesPlusXSquareCircle,
+  styleLined: IconPencilLine,
+  styleFilled: IconShapesPlusXSquareCircle,
   cursor: IconCursor1,
   info: IconCircleInfo,
   warning: IconWarningSign,
+  help: IconQuestionmarkCircle,
+  trash: IconTrashCanSimple,
 } satisfies Record<string, IconType>;
 
 /** Category glyphs for the library rail. Unknown categories fall back to `Icon.shapes`. */
 export const CATEGORY_ICON: Record<string, IconType> = {
   Interface: IconCursor1,
+  General: IconLayoutGrid1,
+  Communication: IconChatBubbleSimple,
+  Users: IconUser,
+  Navigation: IconCompassPointer,
+  Business: IconSuitcaseWork,
+  Media: IconImages1,
+  Files: IconFolder1,
+  Status: IconCheckCircle2,
+  Brands: IconStar,
   Devices: IconImac,
   Brand: IconStar,
   Finance: IconCreditCard1,
@@ -123,4 +168,71 @@ export const CATEGORY_ICON: Record<string, IconType> = {
   "Real Estate": IconBuildings,
   Weather: IconCloudySun,
   Sport: IconTrophy,
+};
+
+// Semantic named exports let older surfaces share the exact same Central family.
+export {
+  IconExclamationCircle as AlertCircle,
+  IconExclamationTriangle as AlertTriangle,
+  IconArrowDown as ArrowDown,
+  IconArrowDownWall as ArrowDownToLine,
+  IconArrowLeft as ArrowLeft,
+  IconArrowRight as ArrowRight,
+  IconArrowUp as ArrowUp,
+  IconBookmark as Bookmark,
+  IconBox2 as Boxes,
+  IconSuitcaseWork as BriefcaseBusiness,
+  IconCheckmark1Small as Check,
+  IconChevronDownSmall as ChevronDown,
+  IconChevronLeftSmall as ChevronLeft,
+  IconChevronRightSmall as ChevronRight,
+  IconCloudySun as CloudSun,
+  IconCode as Code2,
+  IconColumns3 as Columns3,
+  IconCmdBox as Command,
+  IconSquareBehindSquare1 as Copy,
+  IconArrowCornerDownLeft as CornerDownLeft,
+  IconCreditCard1 as CreditCard,
+  IconEyeOpen as Eye,
+  IconFilter1 as Filter,
+  IconFocusSquare as Focus,
+  IconCanvasGrid as Frame,
+  IconLayoutGrid1 as Grid2X2,
+  IconImages1 as Image,
+  IconCircleInfo as Info,
+  IconLayersThree as Layers,
+  IconLayersTwo as Layers2,
+  IconLayoutDashboard as LayoutDashboard,
+  IconLayoutGrid1 as LayoutGrid,
+  IconLibrary as Library,
+  IconChatBubbleSimple as MessageCircle,
+  IconMinusSmall as Minus,
+  IconImac as Monitor,
+  IconMoon as Moon,
+  IconCursor1 as MousePointer2,
+  IconNote2 as Music2,
+  IconCompassPointer as Navigation,
+  IconColorPalette as Palette,
+  IconSidebarSimpleLeftWide as PanelLeft,
+  IconSidebarSimpleRightWide as PanelRight,
+  IconPause as Pause,
+  IconPencilLine as PencilLine,
+  IconPlay as Play,
+  IconPlusSmall as Plus,
+  IconArrowsRepeat as RefreshCw,
+  IconArrowRotateCounterClockwise as RotateCcw,
+  IconArrowRotateClockwise as RotateCw,
+  IconMagnifyingGlass as Search,
+  IconMagnifyingGlass2 as SearchX,
+  IconSettingsSliderHor as Settings2,
+  IconShapesPlusXSquareCircle as Shapes,
+  IconShoppingBag1 as ShoppingBag,
+  IconShuffle as Shuffle,
+  IconSettingsSliderThree as Sliders,
+  IconSettingsSliderHor as SlidersHorizontal,
+  IconSparklesTwo as Sparkles,
+  IconSun as Sun,
+  IconUser as UserRound,
+  IconMagicWand2 as Wand2,
+  IconCrossSmall as X,
 };

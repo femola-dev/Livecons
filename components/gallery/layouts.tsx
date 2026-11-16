@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, CornerDownLeft, Pause, Play, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, CornerDownLeft, Pause, Play, Search } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import { IconCard } from "@/components/gallery/IconCard";
 import { Button, buttonClass } from "@/components/ui/Button";

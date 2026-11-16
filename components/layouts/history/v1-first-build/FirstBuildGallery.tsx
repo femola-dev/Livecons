@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, Play, Pause, Filter, Sparkles, X, Layers } from "lucide-react";
+import { Search, Play, Pause, Filter, Sparkles, X, Layers } from "@/components/ui/brand-icons";
 import { IconMetadata, IconAnimationConfig, IconVariant } from "@/lib/types";
 import { IconCard } from "./IconCard";
 import { fetchLegacyAnimations } from "../legacy-animations";

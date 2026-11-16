@@ -5,7 +5,7 @@ import { DialRoot } from "dialkit";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowLeft, Check, Copy, RotateCw } from "lucide-react";
+import { ArrowLeft, Check, Copy, RotateCw } from "@/components/ui/brand-icons";
 import { LiveIcon, type LiveIconHandle } from "@/components/LiveIcon";
 import { PanelBridge } from "@/components/motion/PanelBridge";
 import { specHolds } from "@/components/gallery/parts";

@@ -9,9 +9,9 @@ import {
   ChevronRight, Code2, Copy, Grid2X2, Layers2,
   LayoutGrid, MousePointer2, Palette, PanelLeft, PanelRight, Pause,
   Play, RotateCcw, Search, SearchX, Settings2, Shapes, Sparkles, X,
-  type LucideIcon, BriefcaseBusiness, CloudSun, CreditCard, Monitor, MessageCircle,
+  type IconType, BriefcaseBusiness, CloudSun, CreditCard, Monitor, MessageCircle,
   Navigation, ShoppingBag, UserRound, Image as ImageIcon, Music2,
-} from "lucide-react";
+} from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import type { MotionPart, MotionSpec, RecipeId } from "@/lib/motion/types";
 import { RECIPES } from "@/lib/motion/recipes";
@@ -27,7 +27,7 @@ import { WorkspaceTile } from "./WorkspaceTile";
 type Module = "appearance" | "motion" | "code";
 type Preferences = { categories: boolean; compact: boolean; inspector: boolean };
 const DEFAULT_PREFS: Preferences = { categories: true, compact: false, inspector: true };
-const CATEGORY_ICONS: Record<string, LucideIcon> = {
+const CATEGORY_ICONS: Record<string, IconType> = {
   All: LayoutGrid, Interface: MousePointer2, Devices: Monitor, Finance: CreditCard,
   Communication: MessageCircle, Weather: CloudSun, Navigation, Business: BriefcaseBusiness,
   Shopping: ShoppingBag, Users: UserRound, Media: ImageIcon, Music: Music2,

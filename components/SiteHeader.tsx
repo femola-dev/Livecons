@@ -4,7 +4,7 @@ import { Icon as BrandIcon } from "@/components/ui/brand-icons";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import { ThemeToggle } from "@/components/ui/Theme";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Bookmark, Check } from "lucide-react";
+import { Bookmark, Check } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
 import type { IconMetadata } from "@/lib/types";
 import type { Gallery } from "@/components/gallery/useGallery";
@@ -18,7 +18,7 @@ export function WorkspaceTile({ icon, g, onSelect, saved, onSave }: {
       onFocus={() => setActive(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setActive(false); }}>
       <button type="button" aria-label={`Select ${icon.name}`} aria-pressed={selected} onClick={onSelect}
         className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset" />
-      <span className={cn("pointer-events-none absolute left-3 top-3 flex h-4 w-4 items-center justify-center rounded-full", selected ? "bg-accent text-fg-on-accent" : "opacity-0")}><Check size={10} strokeWidth={2.5} /></span>
+      <span className={cn("pointer-events-none absolute left-3 top-3 flex h-4 w-4 items-center justify-center rounded-full", selected ? "bg-accent text-fg-on-accent" : "opacity-0")}><Check size={10} /></span>
       <button type="button" aria-label={`${saved ? "Unsave" : "Save"} ${icon.name}`} aria-pressed={saved} onClick={onSave}
         className={cn("wv1-tile-save absolute right-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-lg transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2", saved ? "text-fg-accent" : "text-fg-muted opacity-0 hover:text-fg group-hover:opacity-100 group-focus-within:opacity-100")}>
         <Bookmark size={14} fill={saved ? "currentColor" : "none"} />

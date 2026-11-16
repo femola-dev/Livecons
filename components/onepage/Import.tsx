@@ -117,14 +117,13 @@ function FileTile({ file, name, paths, selected, index, onSelect }: { file: Impo
 
 function StyleCard({ value, active, onChoose }: { value: IconVariant; active: boolean; onChoose: () => void }) {
   const { glide, tap } = useSprings();
+  const StyleGlyph = value === "Lined" ? Icon.styleLined : Icon.styleFilled;
   return (
     <motion.button type="button" role="radio" aria-checked={active} onClick={onChoose} whileTap={{ scale: 0.96 }} transition={tap}
       className="op-press group relative flex items-start gap-3 rounded-[14px] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
       <span className={cn("absolute inset-0 rounded-[14px] border transition-colors duration-150", active ? "border-transparent bg-accent-subtle" : "border-line bg-app group-hover:border-line-hover")} />
       {active && <motion.span layoutId="op-import-style" transition={glide} style={{ borderRadius: 14 }} className="absolute inset-0 ring-2 ring-inset ring-accent" />}
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden className={cn("relative mt-0.5 shrink-0", active ? "text-fg-accent" : "text-fg-muted")}>
-        <rect x="4" y="4" width="16" height="16" rx="4" fill={value === "Filled" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" />
-      </svg>
+      <StyleGlyph size={22} className={cn("relative mt-0.5 shrink-0", active ? "text-fg-accent" : "text-fg-muted")} />
       <span className="relative min-w-0">
         <span className={cn("block text-[13px] font-medium", active && "text-fg-accent")}>{value}</span>
         <span className="mt-0.5 block text-xs leading-relaxed text-fg-muted">{value === "Lined" ? "Outline and stroke icons" : "Solid and filled icons"}</span>
