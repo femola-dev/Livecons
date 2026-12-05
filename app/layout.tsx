@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "dialkit/styles.css";
 import "./globals.css";
-import { SiteHeader } from "@/components/site/SiteHeader";
 import { ThemeProvider, themeInitScript } from "@/components/ui/Theme";
-import { HomeHeaderGate, UiHistoryProvider } from "@/components/history/UiHistoryProvider";
 
-// Strichpunkt Sans is self-hosted via @font-face; Inter only styles the recorded UIs, so it is not preloaded.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
+// Strichpunkt Sans is self-hosted via @font-face.
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -17,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={mono.variable} suppressHydrationWarning>
       <head>
         <link
           rel="preload"
@@ -30,12 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen bg-app font-sans text-fg antialiased">
         <ThemeProvider>
-          <UiHistoryProvider>
-            <HomeHeaderGate>
-              <SiteHeader />
-            </HomeHeaderGate>
-            <main>{children}</main>
-          </UiHistoryProvider>
+          <main>{children}</main>
         </ThemeProvider>
       </body>
     </html>
