@@ -19,6 +19,7 @@
     "@central-icons-react/square-filled-radius-0-stroke-2": "^1.2.41",
     "clsx": "^2.1.1",
     "dialkit": "2.1.0",
+    "dialkit-inspector": "^2.2.1-inspector.3",
     "lucide-react": "^0.460.0",
     "motion": "14.6.0",
     "next": "^14.2.18",

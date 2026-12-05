@@ -108,6 +108,8 @@ export interface Library {
   source?: "upload";
   /** Original folder slugs retained when an uploaded use case is renamed. */
   categoryAliases?: Record<string, string>;
+  /** Motion skill the pack was last imported with (see lib/motion/skills.ts). */
+  motionSkill?: string;
 }
 
 export interface IngestionSummary {

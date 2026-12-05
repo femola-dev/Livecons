@@ -245,7 +245,7 @@ export function OnePageApp({ g }: { g: Gallery }) {
   // Every view uses the same three surfaces, so switching views swaps modules without moving the layout.
   const railOpen = desktop && s.prefs.rail;
   const dockOpen = desktop && (view === "library" ? s.prefs.inspector : true);
-  const sheetOpen = !desktop && s.sheetOpen && (view === "import" ? Boolean(draft.selected) && draft.step === 2 && !draft.result : Boolean(icon));
+  const sheetOpen = !desktop && s.sheetOpen && (view === "import" ? Boolean(draft.selected) && draft.step === 1 && !draft.result : Boolean(icon));
 
   // Columns for the width the centre surface is heading to (see LibraryView).
   const cols = useMemo(() => {

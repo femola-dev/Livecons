@@ -1,20 +1,14 @@
 "use client";
 
 import { Select } from "@/components/ui/Dropdown";
-
-import "dialkit/styles.css";
-import { DialRoot } from "dialkit";
 import { AnimatePresence, motion } from "motion/react";
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { LiveIcon, type LiveIconHandle } from "@/components/icon/LiveIcon";
 import { COLORS } from "@/components/gallery/modules";
 import type { Gallery } from "@/components/gallery/useGallery";
-import { PanelBridge } from "@/components/studio/PanelBridge";
 import { Slider } from "@/components/ui/Controls";
-import { useTheme } from "@/components/ui/Theme";
 import { generateSpecComponent } from "@/lib/codegen/spec";
 import { generateStaticSvg } from "@/lib/codegen/svg";
-import { DIAL_ACTIONS, shapeKey } from "@/lib/motion/dial";
 import { RECIPES } from "@/lib/motion/recipes";
 import type { MotionPart, MotionSpec, RecipeId } from "@/lib/motion/types";
 import type { IconMetadata, IconVariant } from "@/lib/types";
@@ -22,6 +16,7 @@ import { cn } from "@/lib/utils/cn";
 import { Icon } from "@/components/ui/brand-icons";
 import { Kbd, Label, Pressable, ScrollArea, Segmented, StatusPill, Swap } from "./micro";
 import { useSprings } from "./physics";
+import { TunePanel } from "./TunePanel";
 import { OWNER_MODE, type OnePage } from "./useOnePage";
 
 /** Header icon buttons are 32px on desktop and grow to 40px where the inspector is a touch sheet. */
@@ -39,7 +34,9 @@ export type PreviewHandle = { replay: () => void };
 export const Preview = forwardRef<PreviewHandle, {
   icon: IconMetadata; variant: IconVariant; spec: MotionSpec | null; size: number; stroke: number; color: string;
   paused?: boolean; highlight?: string | null; showOrigin?: boolean; rate?: number; plain?: boolean; className?: string; children?: React.ReactNode;
-}>(function Preview({ icon, variant, spec, size, stroke, color, paused = false, highlight = null, showOrigin = false, rate = 1, plain = false, className, children }, ref) {
+  /** Off while inspecting, so hovering to pick strokes doesn't set the icon moving under the cursor. */
+  hoverPlay?: boolean;
+}>(function Preview({ icon, variant, spec, size, stroke, color, paused = false, highlight = null, showOrigin = false, rate = 1, plain = false, hoverPlay = true, className, children }, ref) {
   const live = useRef<LiveIconHandle>(null);
   const { band, reduced } = useSprings();
   const data = icon.variants[variant];
@@ -64,8 +61,8 @@ export const Preview = forwardRef<PreviewHandle, {
   return (
     <div
       className={cn("relative flex items-center justify-center overflow-hidden rounded-2xl border border-line", plain ? "bg-tile" : "canvas-dots", className)}
-      onMouseEnter={() => { if (spec?.trigger === "hover" && !paused) live.current?.startAnimation(); }}
-      onMouseLeave={() => { if (spec?.trigger === "hover") live.current?.stopAnimation(); }}
+      onMouseEnter={() => { if (spec?.trigger === "hover" && !paused && hoverPlay) live.current?.startAnimation(); }}
+      onMouseLeave={() => { if (spec?.trigger === "hover" && hoverPlay) live.current?.stopAnimation(); }}
     >
       <motion.button type="button" aria-label={`Replay ${icon.name} animation`} onClick={play}
         key={`${icon.id}/${variant}`} initial={reduced ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={band}
@@ -291,11 +288,9 @@ export function EmptyInspector({ loading, tune }: { loading: boolean; tune: bool
 
 /* ================================================================== Tune inspector (Studio + Review) */
 
-/** Inspector for Studio and Review: the DialKit panel plus Review's intent, preview and approve controls. */
+/** Inspector for Studio and Review: the Tune panel plus Review's intent, preview and approve controls. */
 export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage; icon: IconMetadata; onClose?: () => void }) {
-  const { theme } = useTheme();
   const preview = useRef<PreviewHandle>(null);
-  const [nonce, setNonce] = useState(0);
   const { band } = useSprings();
   const review = s.view === "review";
   const variant = g.variant;
@@ -322,17 +317,10 @@ export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage;
     return () => window.removeEventListener("keydown", onKey);
   }, [review, approve]);
 
-  const onAction = useCallback(async (action: string) => {
+  const copySpec = async () => {
     if (!spec) return;
-    if (action === DIAL_ACTIONS.replay) { window.dispatchEvent(new CustomEvent("op:replay")); preview.current?.replay(); }
-    if (action === DIAL_ACTIONS.reset) { s.resetSpec(icon.id, variant); setNonce((n) => n + 1); }
-    if (action === DIAL_ACTIONS.copy) {
-      try { await navigator.clipboard.writeText(JSON.stringify(spec, null, 2)); s.toast("Spec copied"); } catch { s.toast("Clipboard unavailable", "warn"); }
-    }
-    if (action === DIAL_ACTIONS.save) await s.persist({ ...spec, status: "custom" }, "Saved as default");
-  }, [spec, s, icon.id, variant]);
-
-  const panelId = spec ? `${shapeKey(spec)}#${nonce}` : "none";
+    try { await navigator.clipboard.writeText(JSON.stringify(spec, null, 2)); s.toast("Spec copied"); } catch { s.toast("Clipboard unavailable", "warn"); }
+  };
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -362,15 +350,27 @@ export function TuneInspector({ g, s, icon, onClose }: { g: Gallery; s: OnePage;
           </div>
         )}
         {spec ? (
-          <motion.div key={`${icon.id}/${variant}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={band} >
-            <PanelBridge key={panelId} panelId={panelId} spec={spec} title={`${icon.name} · ${variant}`} ownerMode={OWNER_MODE}
-              onChange={(next) => s.editSpec(next)} onAction={onAction} />
-            <DialRoot mode="inline" theme={theme} productionEnabled />
+          <motion.div key={`${icon.id}/${variant}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={band}>
+            <TunePanel s={s} icon={icon} variant={variant} spec={spec} studio={!review} />
           </motion.div>
         ) : (
           <p className="text-xs leading-relaxed text-fg-muted">No {variant} motion for this icon yet.</p>
         )}
       </ScrollArea>
+      {spec && (
+        <div className="flex shrink-0 items-center gap-1.5 border-t border-line p-3">
+          <Pressable size="sm" tone="outline" disabled={!modified} title="Undo every motion change to this icon"
+            onClick={() => { s.resetSpec(icon.id, variant); s.setPartId(null); s.toast("Motion reset"); }}>
+            <Icon.reset size={13} />Reset
+          </Pressable>
+          <Pressable iconOnly size="sm" tone="ghost" aria-label="Copy spec" onClick={copySpec}><Icon.copy size={14} /></Pressable>
+          {OWNER_MODE && (
+            <Pressable size="sm" tone={modified ? "primary" : "soft"} className="ml-auto" disabled={!modified} onClick={() => s.persist({ ...spec, status: "custom" }, "Changes saved")}>
+              Save changes
+            </Pressable>
+          )}
+        </div>
+      )}
     </div>
   );
 }

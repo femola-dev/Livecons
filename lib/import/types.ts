@@ -1,4 +1,5 @@
 import type { IconVariant, Library } from "../types";
+import type { MotionSkillId } from "../motion/skills";
 import type { MotionSpec } from "../motion/types";
 
 export const IMPORT_LIMITS = { files: 500, fileBytes: 256 * 1024, totalBytes: 10 * 1024 * 1024 };
@@ -14,6 +15,8 @@ export interface ImportRequest {
   packName: string;
   libraryId?: string;
   style: IconVariant;
+  /** Which motion skill writes each icon's first-pass motion; defaults to expressive. */
+  motionSkill?: MotionSkillId;
   files: ImportFile[];
 }
 export interface ImportPreviewFile {

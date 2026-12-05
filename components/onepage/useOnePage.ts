@@ -43,6 +43,10 @@ export function useOnePage(g: Gallery) {
   const [edits, setEdits] = useState<Record<string, MotionSpec>>({});
   const [stored, setStored] = useState<Record<string, MotionSpec>>({});
   const [toasts, setToasts] = useState<Toast[]>([]);
+  // Studio editing focus: the part being tuned, the part under the pointer, and the stroke-picking cursor.
+  const [partId, setPartId] = useState<string | null>(null);
+  const [partHover, setPartHover] = useState<string | null>(null);
+  const [inspecting, setInspecting] = useState(false);
   const toastId = useRef(0);
   const pendingIcon = useRef<string | null>(null);
 
@@ -207,6 +211,11 @@ export function useOnePage(g: Gallery) {
 
   const icon: IconMetadata | null = useMemo(() => list.find((i) => i.id === activeId) ?? null, [list, activeId]);
 
+  // A new icon or style starts on its first part.
+  useEffect(() => { setPartId(null); setPartHover(null); }, [activeId, g.variant]);
+  // Inspecting only exists on the Studio stage.
+  useEffect(() => { if (view !== "studio") setInspecting(false); }, [view]);
+
   // Restore ?icon= once the library has loaded.
   useEffect(() => {
     if (g.loading || !pendingIcon.current) return;
@@ -297,6 +306,7 @@ export function useOnePage(g: Gallery) {
     appearance, setAppearance,
     list, clearFilters, filtersActive, refreshLibrary: g.retry,
     baseOf, specOf, isModified, statusOf, editSpec, resetSpec, persist, openInStudio, remapIconIds,
+    partId, setPartId, partHover, setPartHover, inspecting, setInspecting,
     toasts, toast,
   };
 }

@@ -3,7 +3,7 @@ import { writeImportFiles } from "./transaction";
 import { getAllIcons, getAllLibraries } from "../db";
 import { labelPaths } from "../svg/labeler";
 import { autoSpec } from "../motion/assign";
-import { paceSpec } from "../motion/expressive";
+import { DEFAULT_MOTION_SKILL, MOTION_SKILLS, isMotionSkill } from "../motion/skills";
 import { slugify } from "../motion/store";
 import type { IconMetadata, IconVariant, Library, SemanticPath } from "../types";
 import type { MotionSpec } from "../motion/types";
@@ -38,12 +38,13 @@ function validateRequest(input: ImportRequest, libraries: Library[]) {
     bytes += Buffer.byteLength(file.svg);
   }
   if (bytes > IMPORT_LIMITS.totalBytes) throw new ImportError("Import up to 10 MB of SVG files at a time.", 413);
-  return { libraryId, existing, packName: existing?.name ?? input.packName.trim() };
+  if (input.motionSkill !== undefined && !isMotionSkill(input.motionSkill)) throw new ImportError("Choose a motion skill.");
+  return { libraryId, existing, packName: existing?.name ?? input.packName.trim(), skill: MOTION_SKILLS[input.motionSkill ?? DEFAULT_MOTION_SKILL] };
 }
 
 export function prepareImport(input: ImportRequest) {
   const libraries = getAllLibraries(), existingIcons = getAllIcons();
-  const { libraryId, existing, packName } = validateRequest(input, libraries);
+  const { libraryId, existing, packName, skill } = validateRequest(input, libraries);
   const preview: ImportPreview = { libraryId, packName, files: [], iconCount: 0, existingPack: !!existing, existingCategories: existing?.categories ?? [], skippedCount: 0 };
   const additions = new Map<string, IconMetadata>();
   const specs: MotionSpec[] = [];
@@ -94,10 +95,10 @@ export function prepareImport(input: ImportRequest) {
       };
       icon.updatedAt = new Date().toISOString();
       icon.tags = Array.from(new Set([...(icon.tags ?? []), packName, category, ...name.toLowerCase().split(/\s+/)]));
-      // Pace the assigned gesture to the curated pack's expressive tempo.
-      const motion = paceSpec(autoSpec({ id, name, category, variant, paths }));
-      motion.intent = `Suggested motion for ${name}. Check path grouping and the final pose in Review before approving.`;
-      motion.source = `import:${motion.source}`;
+      // The chosen motion skill shapes the rule-based gesture (expressive pacing, or quiet classic motion).
+      const motion = skill.apply(autoSpec({ id, name, category, variant, paths }));
+      motion.intent = `${skill.name} motion for ${name}. Check path grouping and the final pose in Review before approving.`;
+      motion.source = `import:${skill.id}:${motion.source}`;
       specs.push(motion);
       used.add(`${storageKey}/${variant}`);
       additions.set(storageKey, icon);
@@ -129,7 +130,7 @@ export function commitImport(input: ImportRequest): ImportResult {
     targets.add(file.category); folderTargets.set(slugify(folder), targets);
   }
   for (const [folder, targets] of folderTargets) if (targets.size === 1 && !Object.hasOwn(categoryAliases, folder)) categoryAliases[folder] = [...targets][0];
-  const library: Library = { ...prepared.existing, id: libraryId, name: packName, source: "upload", categoryAliases, categories: [...new Set(packIcons.map((i) => i.category))].sort(), variants, iconCount: packIcons.length, createdAt: prepared.existing?.createdAt ?? new Date().toISOString() };
+  const library: Library = { ...prepared.existing, id: libraryId, name: packName, source: "upload", categoryAliases, motionSkill: input.motionSkill ?? DEFAULT_MOTION_SKILL, categories: [...new Set(packIcons.map((i) => i.category))].sort(), variants, iconCount: packIcons.length, createdAt: prepared.existing?.createdAt ?? new Date().toISOString() };
   const root = process.cwd();
   const files = new Map<string, string | null>();
   files.set(path.join(root, "db/icons-registry.json"), JSON.stringify(merged, null, 2));

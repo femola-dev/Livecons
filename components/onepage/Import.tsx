@@ -7,8 +7,8 @@ import { LiveIcon, type LiveIconHandle, type RenderPath } from "@/components/ico
 import type { Gallery } from "@/components/gallery/useGallery";
 import { type ImportFile, type ImportPreviewFile, type ImportResult } from "@/lib/import/types";
 import { RECIPES } from "@/lib/motion/recipes";
+import { MOTION_SKILLS, MOTION_SKILL_IDS } from "@/lib/motion/skills";
 import type { MotionSpec } from "@/lib/motion/types";
-import type { IconVariant } from "@/lib/types";
 import { cn } from "@/lib/utils/cn";
 import { Icon, type IconType } from "@/components/ui/brand-icons";
 import { RailHeading, RailItem } from "./Library";
@@ -17,7 +17,7 @@ import { useSprings } from "./physics";
 import { IMPORT_STEPS, type ImportDraft, type ImportStep, type ReviewFilter } from "./useImportDraft";
 import type { OnePage } from "./useOnePage";
 
-const STEP_ICONS: IconType[] = [Icon.shapes, Icon.importIcons, Icon.review];
+const STEP_ICONS: IconType[] = [Icon.importIcons, Icon.review];
 const field = "h-11 w-full rounded-xl border border-line-control bg-tile px-3.5 text-[13px] text-fg outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-fg-muted focus:border-line-selected focus:bg-app focus:shadow-[0_0_0_4px_rgb(var(--lc-accent-rgb)/0.12)] disabled:opacity-60";
 
 /* ================================================================== Handoff */
@@ -51,7 +51,7 @@ export function ImportRail({ d }: { d: ImportDraft }) {
             const done = d.result ? true : d.step > index;
             return (
               <RailItem key={item.title} group="import-step" active={!d.result && d.step === index} icon={done ? Icon.check : STEP_ICONS[index]} label={item.title}
-                count={index === 1 && d.files.length ? d.files.length : index === 2 && d.preview && !d.dirty && d.files.length ? `${d.ready} ready` : undefined} disabled={!d.canReach(index as ImportStep)} onClick={() => d.goTo(index as ImportStep)} />
+                count={index === 0 && d.files.length ? d.files.length : index === 1 && d.preview && !d.checking && d.files.length ? d.ready : undefined} disabled={!d.canReach(index as ImportStep)} onClick={() => d.goTo(index as ImportStep)} />
             );
           })}
         </nav>
@@ -113,194 +113,210 @@ function FileTile({ file, name, paths, selected, index, onSelect }: { file: Impo
   );
 }
 
+const FILTERS: { value: ReviewFilter; label: string }[] = [{ value: "all", label: "All" }, { value: "issues", label: "Issues" }, { value: "uncategorized", label: "Unsorted" }, { value: "skipped", label: "In pack" }];
+
 /* ================================================================== Centre */
 
-function StyleCard({ value, active, onChoose }: { value: IconVariant; active: boolean; onChoose: () => void }) {
-  const { glide, tap } = useSprings();
-  const StyleGlyph = value === "Lined" ? Icon.styleLined : Icon.styleFilled;
+const spinner = (size = 14) => <motion.span className="inline-flex" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}><Icon.replay size={size} /></motion.span>;
+
+/** Hidden folder and file pickers, opened from any button. */
+function usePickers(d: ImportDraft) {
+  const fileInput = useRef<HTMLInputElement>(null);
+  const folderInput = useRef<HTMLInputElement>(null);
+  const inputs = (
+    <>
+      <input ref={fileInput} type="file" accept=".svg,image/svg+xml" multiple className="hidden" onChange={(e) => { void d.addFiles(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
+      <input ref={folderInput} type="file" multiple {...{ webkitdirectory: "", directory: "" }} className="hidden"
+        onChange={(e) => { const svgs = Array.from(e.target.files ?? []).filter((f) => /\.svg$/i.test(f.name)); if (!svgs.length) d.setError("That folder contains no SVG files."); else void d.addFiles(svgs); e.target.value = ""; }} />
+    </>
+  );
+  return { inputs, chooseFolder: () => folderInput.current?.click(), chooseFiles: () => fileInput.current?.click() };
+}
+
+type Group = ImportDraft["groups"][number];
+
+/** One use case: a quiet, editable heading over its icons. */
+function UseCaseSection({ d, s, group, gridStyle, offset }: { d: ImportDraft; s: OnePage; group: Group; gridStyle?: React.CSSProperties; offset: number }) {
+  const rows = d.rows.filter((r) => group.keys.includes(r.key));
+  const pending = d.filter === "all" ? group.keys.filter((k) => !d.reviewed.some((r) => r.key === k)) : [];
+  if (!rows.length && !pending.length) return null;
+  const locked = d.busy === "import";
   return (
-    <motion.button type="button" role="radio" aria-checked={active} onClick={onChoose} whileTap={{ scale: 0.96 }} transition={tap}
-      className="op-press group relative flex items-start gap-3 rounded-[14px] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-      <span className={cn("absolute inset-0 rounded-[14px] border transition-colors duration-150", active ? "border-transparent bg-accent-subtle" : "border-line bg-app group-hover:border-line-hover")} />
-      {active && <motion.span layoutId="op-import-style" transition={glide} style={{ borderRadius: 14 }} className="absolute inset-0 ring-2 ring-inset ring-accent" />}
-      <StyleGlyph size={22} className={cn("relative mt-0.5 shrink-0", active ? "text-fg-accent" : "text-fg-muted")} />
-      <span className="relative min-w-0">
-        <span className={cn("block text-[13px] font-medium", active && "text-fg-accent")}>{value}</span>
-        <span className="mt-0.5 block text-xs leading-relaxed text-fg-muted">{value === "Lined" ? "Outline and stroke icons" : "Solid and filled icons"}</span>
-      </span>
+    <section aria-label={`Use case ${group.name}`}>
+      <div className="group/heading mb-2 flex items-center gap-2">
+        <input aria-label={`Use case for folder ${group.folder}`} title="Rename this use case" maxLength={80} value={group.name} onChange={(e) => d.renameGroup(group.keys, e.target.value)} disabled={locked}
+          size={Math.max(group.name.length, 4)}
+          className="-ml-1.5 h-7 min-w-0 max-w-full rounded-md bg-transparent px-1.5 text-[13px] font-semibold text-fg outline-none transition-colors hover:bg-tile focus:bg-tile focus:ring-2 focus:ring-accent" />
+        <span className="font-mono text-[11px] tabular-nums text-fg-subtle">{group.count}</span>
+        <Pressable iconOnly size="sm" tone="ghost" aria-label={`Remove ${group.name} from this import`} className="ml-auto opacity-0 transition-opacity focus-visible:opacity-100 group-hover/heading:opacity-100" onClick={() => d.removeGroup(group.keys)} disabled={locked}><Icon.close size={13} /></Pressable>
+      </div>
+      <div className="op-grid" style={gridStyle}>
+        {rows.map((file, index) => (
+          <FileTile key={file.key} file={file} name={d.displayName(file)} paths={d.artwork[file.key]} selected={file.key === d.selectedKey} index={offset + index}
+            onSelect={() => { d.setSelectedKey(file.key); s.setSheetOpen(true); }} />
+        ))}
+        {pending.map((key) => <div key={key} aria-hidden className="op-tile-skeleton rounded-[14px]" />)}
+      </div>
+    </section>
+  );
+}
+
+/** A few of the new icons, each playing its motion in turn. */
+function Showcase({ d }: { d: ImportDraft }) {
+  const shown = d.reviewed.filter((f) => !f.error && !f.skipped).slice(0, 8);
+  return (
+    <div className="flex flex-wrap justify-center gap-1.5">
+      {shown.map((file, i) => <ShowcaseIcon key={file.key} paths={d.artwork[file.key]} spec={file.motion ?? null} delay={300 + i * 110} />)}
+    </div>
+  );
+}
+
+function ShowcaseIcon({ paths, spec, delay }: { paths: RenderPath[] | undefined; spec: MotionSpec | null; delay: number }) {
+  const handle = useRef<LiveIconHandle>(null);
+  const { band, reduced } = useSprings();
+  useEffect(() => {
+    const t = window.setTimeout(() => handle.current?.replay(), delay);
+    return () => window.clearTimeout(t);
+  }, [delay]);
+  return (
+    <motion.button type="button" aria-label="Replay motion" onMouseEnter={() => handle.current?.replay()} onClick={() => handle.current?.replay()}
+      className="flex h-11 w-11 items-center justify-center rounded-xl text-fg transition-colors hover:bg-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ ...band, delay: delay / 1000 - 0.2 }}>
+      <Artwork paths={paths} spec={spec} size={24} handle={handle} />
     </motion.button>
   );
 }
 
-function UseCaseGroups({ d, review = false }: { d: ImportDraft; review?: boolean }) {
-  return <section aria-label="Folder use cases" className="space-y-3">
-    <div className="flex items-center justify-between gap-3">
-      <div><h2 className="text-[13px] font-semibold">{review ? "Check your use cases" : "Your use cases"}{" "}<span className="ml-2 font-mono text-[11px] font-normal text-fg-muted">{d.groups.length}</span></h2><p className="mt-1 text-xs text-fg-muted">Inherited from folders. Edit a name to apply it to every icon inside.</p></div>
-      {!review && <Pressable size="sm" onClick={d.clearFiles} disabled={!!d.busy}>Clear all</Pressable>}
+/** Centred empty and done states, drawn like the Library's empty state. */
+function Centred({ icon: StateIcon, busy, title, children, action, bob }: { icon: IconType; busy?: boolean; title: string; children: React.ReactNode; action?: React.ReactNode; bob?: boolean }) {
+  const { reduced } = useSprings();
+  return (
+    <div className="flex min-h-[360px] flex-col items-center justify-center gap-3 px-8 py-10 text-center">
+      <motion.span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-subtle text-fg-accent"
+        animate={bob && !reduced ? { y: [0, -5, 0] } : undefined} transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}>
+        <Swap id={busy ? "busy" : "idle"}>{busy ? spinner(20) : <StateIcon size={22} />}</Swap>
+      </motion.span>
+      <h2 className="text-sm font-semibold">{title}</h2>
+      <div className="max-w-[340px] text-[13px] leading-relaxed text-fg-muted">{children}</div>
+      {action}
     </div>
-    <div className="overflow-hidden rounded-[14px] border border-line">
-      {d.groups.map((group) => <div key={group.folder} className="flex items-start gap-3 border-b border-line p-3 last:border-b-0 sm:p-4">
-        <span className="mt-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-accent-subtle text-fg-accent"><Icon.shapes size={17} /></span>
-        <div className="min-w-0 flex-1">
-          <label className="mb-1.5 flex flex-wrap items-baseline justify-between gap-1 text-[11px] text-fg-muted" htmlFor={`use-case-${group.keys[0]}`}><span className="truncate" title={group.folder}>From {group.folder === "Uncategorized" ? "loose SVG files" : group.folder}</span><span className="font-mono tabular-nums">{group.count} {group.count === 1 ? "SVG" : "SVGs"}</span></label>
-          <input id={`use-case-${group.keys[0]}`} aria-label={`Use case for folder ${group.folder}`} maxLength={80} value={group.name} onChange={(e) => d.renameGroup(group.keys, e.target.value)} disabled={!!d.busy} className={cn(field, "h-10")} />
-          <p className="mt-2 break-words text-[11px] leading-relaxed text-fg-muted">{d.destinationName} <span className="px-1 text-fg-subtle">/</span> {group.name || "Use case"} <span className="px-1 text-fg-subtle">/</span> {group.sample}</p>
-          {group.mixed && <p className="mt-1 text-[11px] text-warning">Some icons have individual use cases. Editing this name will apply it to all {group.count} icons.</p>}
-          {review && <p className="mt-1 text-[10px] text-fg-subtle">{d.preview?.existingCategories.includes(group.name) ? "Joins an existing use case" : "New use case"}</p>}
-        </div>
-        <Pressable iconOnly size="sm" aria-label={`Remove folder ${group.folder}`} onClick={() => d.removeGroup(group.keys)} disabled={!!d.busy}><Icon.close size={14} /></Pressable>
-      </div>)}
-    </div>
-  </section>;
+  );
 }
 
-const FILTERS: { value: ReviewFilter; label: string }[] = [{ value: "all", label: "All" }, { value: "issues", label: "Issues" }, { value: "uncategorized", label: "Unsorted" }, { value: "skipped", label: "Already imported" }];
-
-/** Import centre module: one step at a time with a header, working area and main-action footer. */
+/** Import centre module: an empty state to drop into, then the icons grouped by use case. */
 export function ImportCentre({ d, s, cols, railVisible, onOpenPack }: { d: ImportDraft; s: OnePage; cols: number | null; railVisible: boolean; onOpenPack: (result: ImportResult, view: "library" | "review") => void }) {
-  const fileInput = useRef<HTMLInputElement>(null);
-  const folderInput = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
   const { band, reduced } = useSprings();
-  const busy = !!d.busy;
+  const [dragging, setDragging] = useState(false);
+  const pick = usePickers(d);
   const gridStyle = cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined;
-  const step = IMPORT_STEPS[d.step];
+  const importing = d.busy === "import";
+  const locked = importing || d.busy === "reading";
+  const reviewing = !d.result && d.step === 1;
+  const canImport = reviewing && !d.checking && !d.busy && d.ready > 0 && d.nameReady && d.enabled;
+  const offsets = d.groups.reduce<number[]>((acc, g, i) => [...acc, (acc[i] ?? 0) + g.count], [0]);
+  const shownGroups = d.groups.filter((g) => d.filter === "all" || d.rows.some((r) => g.keys.includes(r.key)));
+  const count = (f: ReviewFilter) => (f === "all" ? d.files.length : f === "issues" ? d.issues : f === "skipped" ? d.skipped : d.uncategorized);
+  const filters = FILTERS.filter((f) => f.value === "all" || f.value === d.filter || count(f.value) > 0);
 
-  const onDrop = (event: React.DragEvent) => {
-    event.preventDefault();
-    setDragging(false);
-    void d.addDrop(event.dataTransfer);
+  // The whole working area takes drops, so there is no separate drop box once icons are in.
+  const dropProps = d.result ? {} : {
+    onDragOver: (event: React.DragEvent) => { event.preventDefault(); if (!locked) setDragging(true); },
+    onDragLeave: (event: React.DragEvent) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false); },
+    onDrop: (event: React.DragEvent) => { event.preventDefault(); setDragging(false); if (!locked) void d.addDrop(event.dataTransfer); },
   };
 
   return (
     <div className="flex h-full min-h-0 flex-col">
+      {pick.inputs}
       {/* Header */}
-      <div className="flex min-h-[68px] shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-3">
+      <div className="flex min-h-[68px] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line px-5 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          {/* Back lives up here, as in Studio, so nothing actionable sits in the footer's left corner. */}
-          {!d.result && d.step > 0 && (
-            <Pressable iconOnly tone="outline" aria-label={`Back to ${IMPORT_STEPS[d.step - 1].title}`} onClick={() => d.goTo((d.step - 1) as ImportStep)} disabled={busy}><Icon.back size={15} /></Pressable>
-          )}
+          {reviewing && <Pressable iconOnly tone="outline" aria-label="Back to adding icons" onClick={() => d.goTo(0)} disabled={importing}><Icon.back size={15} /></Pressable>}
           <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold tracking-tight">{d.result ? `${d.result.library.name} is in` : "Import an icon pack"}</h1>
-            <p className="mt-0.5 truncate text-xs text-fg-muted">{d.result ? "Your pack is ready in the Library." : step.hint}</p>
+            <h1 className="truncate text-base font-semibold tracking-tight">{d.result ? `${d.result.library.name} is in` : reviewing && d.destinationName ? d.destinationName : "Import an icon pack"}</h1>
+            <p className="mt-0.5 truncate text-xs text-fg-muted">{d.result ? "Your pack is ready in the Library." : reviewing ? `${d.groups.length} use ${d.groups.length === 1 ? "case" : "cases"} · ${d.files.length} ${d.files.length === 1 ? "icon" : "icons"}` : IMPORT_STEPS[0].hint}</p>
           </div>
         </div>
-        {!d.result && (
+        {reviewing ? (
+          <div className="flex items-center gap-2">
+            {filters.length > 1 && (
+              <Segmented size="sm" label="Filter the review" value={d.filter} onChange={d.setFilter}
+                options={filters.map((f) => ({ value: f.value, label: <span className="whitespace-nowrap">{f.label}<span className="ml-1.5 font-mono text-[10px] opacity-60">{count(f.value)}</span></span> }))} />
+            )}
+            <Pressable size="sm" tone="outline" onClick={pick.chooseFolder} disabled={locked}><Icon.importIcons size={13} />Add</Pressable>
+          </div>
+        ) : !d.result && (
           <span className={cn("shrink-0 rounded-md bg-track px-2 py-1 font-mono text-[11px] text-fg-muted", railVisible && "lg:hidden")}>Step {d.step + 1} / {IMPORT_STEPS.length}</span>
         )}
       </div>
 
       {/* Working area */}
-      <ScrollArea className="min-h-0 flex-1" contentClassName="min-h-full px-5 pb-6 pt-5">
-        <AnimatePresence initial={false}>
-          {d.error && (
-            <motion.div key="error" role="alert" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}
-              className="mb-4 flex items-start gap-3 rounded-[14px] border border-line-control bg-tile px-4 py-3 text-[13px]">
-              <Icon.warning size={16} className="mt-0.5 shrink-0 text-warning" />
-              <span className="flex-1 leading-relaxed">{d.error}</span>
-              {!d.enabled && d.loaded && <Pressable size="sm" tone="outline" onClick={d.retryLoad}>Retry</Pressable>}
+      <div className="relative min-h-0 flex-1" {...dropProps}>
+        <ScrollArea className="h-full" contentClassName="min-h-full px-5 pb-6 pt-5">
+          <AnimatePresence initial={false}>
+            {d.error && (
+              <motion.div key="error" role="alert" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}
+                className="mb-4 flex items-start gap-3 rounded-[14px] border border-line-control bg-tile px-4 py-3 text-[13px]">
+                <Icon.warning size={16} className="mt-0.5 shrink-0 text-warning" />
+                <span className="flex-1 leading-relaxed">{d.error}</span>
+                {!d.enabled && d.loaded && <Pressable size="sm" tone="outline" onClick={d.retryLoad}>Retry</Pressable>}
+                <Pressable iconOnly size="sm" aria-label="Dismiss" onClick={() => d.setError("")}><Icon.close size={13} /></Pressable>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {d.loaded && !d.enabled && !d.error && (
+            <p role="status" className="mb-4 rounded-[14px] border border-line bg-tile px-4 py-3 text-[13px] text-fg-muted">Importing saves into the project, so it only works on the local development server.</p>
+          )}
+
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div key={d.result ? "done" : d.step} initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}>
+              {d.result ? (
+                <Centred icon={Icon.approve} title={`${d.result.existingPack ? "Updated" : "Meet"} ${d.result.library.name}`}
+                  action={<div className="mt-1 flex flex-col items-center gap-4"><Showcase d={d} /><Pressable tone="outline" onClick={d.reset}><Icon.importIcons size={14} />Import another pack</Pressable></div>}>
+                  {d.result.variantCount} {d.result.variantCount === 1 ? "icon" : "icons"} added across {d.result.categories.length} use {d.result.categories.length === 1 ? "case" : "cases"}, with motion marked Auto until you review it.
+                  {d.issues > 0 && ` ${d.issues} with issues ${d.issues === 1 ? "was" : "were"} left out.`}
+                </Centred>
+              ) : d.step === 0 ? (
+                <Centred icon={Icon.importIcons} busy={d.busy === "reading"} bob={!d.files.length} title={d.busy === "reading" ? "Reading your icons…" : "Drop an icon pack folder"}
+                  action={<>
+                    <div className="mt-1 flex flex-wrap justify-center gap-2">
+                      <Pressable tone="primary" onClick={pick.chooseFolder} disabled={locked || !d.enabled}><Icon.library size={14} />Choose a folder</Pressable>
+                      <Pressable tone="outline" onClick={pick.chooseFiles} disabled={locked || !d.enabled}>Choose SVG files</Pressable>
+                    </div>
+                    <p className="mt-1 font-mono text-[11px] text-fg-subtle">Basil Icons / Communication / message.svg</p>
+                  </>}>
+                  {d.files.length ? `${d.files.length} ${d.files.length === 1 ? "icon" : "icons"} added. Drop more, or continue to check them.` : "Folders inside it become use cases, and each icon gets motion as it lands."}
+                </Centred>
+              ) : shownGroups.length === 0 ? (
+                <Centred icon={Icon.noResults} title="Nothing in this filter" action={<Pressable tone="outline" onClick={() => d.setFilter("all")}>Show all</Pressable>}>Every icon here is fine on this count.</Centred>
+              ) : (
+                <div className="space-y-6">
+                  {shownGroups.map((group) => (
+                    <UseCaseSection key={group.folder} d={d} s={s} group={group} gridStyle={gridStyle} offset={offsets[d.groups.indexOf(group)] ?? 0} />
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </ScrollArea>
+        <AnimatePresence>
+          {dragging && (
+            <motion.div key="drop" aria-hidden className="pointer-events-none absolute inset-2 flex items-center justify-center rounded-2xl border-2 border-dashed border-accent bg-accent-subtle/60"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+              <span className="rounded-lg bg-app px-3 py-1.5 text-xs font-medium text-fg-accent shadow-xs">Drop to add</span>
             </motion.div>
           )}
         </AnimatePresence>
-        {d.loaded && !d.enabled && !d.error && (
-          <p role="status" className="mb-4 rounded-[14px] border border-line bg-tile px-4 py-3 text-[13px] text-fg-muted">Importing saves into the project, so it only works on the local development server.</p>
-        )}
-
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div key={d.result ? "done" : d.step} initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}>
-            {d.result ? (
-              <div className="mx-auto flex max-w-[520px] flex-col items-center gap-3 py-10 text-center">
-                <motion.span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-subtle text-fg-accent" initial={reduced ? false : { scale: 0.4, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={band}>
-                  <Icon.approve size={24} />
-                </motion.span>
-                <h2 className="text-lg font-semibold tracking-tight">{d.result.existingPack ? "Updated" : "Meet"} {d.result.library.name}</h2>
-                <p className="text-[13px] leading-relaxed text-fg-muted">
-                  <span className="font-medium text-fg">{d.result.variantCount} icon {d.result.variantCount === 1 ? "style" : "styles"} added</span> across {d.result.categories.length} use {d.result.categories.length === 1 ? "case" : "cases"}. {d.result.skippedCount > 0 && `${d.result.skippedCount} already imported ${d.result.skippedCount === 1 ? "file was" : "files were"} skipped.`}
-                  {d.result.variantCount > 0 && " New icons have starter motion marked Auto, ready to review."} Rename any use case from the Library.
-                </p>
-                <div className="flex flex-wrap justify-center gap-1.5">{d.result.categories.map((c) => <span key={c} className="rounded-md bg-track px-2 py-1 text-[11px] text-fg-muted">{c}</span>)}</div>
-                <Pressable className="mt-2" onClick={d.reset}><Icon.importIcons size={14} />Import another pack</Pressable>
-              </div>
-            ) : d.step === 0 ? (
-              <form id="op-import-details" className="mx-auto max-w-[560px] space-y-6 py-2" onSubmit={(event) => { event.preventDefault(); if (d.nameReady && d.enabled) d.goTo(1); }}>
-                <div>
-                  <Label aside={d.libraryId ? "Adding to an existing pack" : "Required"}>Icon pack name</Label>
-                  <Combobox id="pack-name" aria-label="Icon pack name" required maxLength={80} value={d.packName} onValueChange={d.setPackName} className={field} placeholder="e.g. Basic Icons" autoComplete="off"
-                    options={d.uploadedPacks.map((pack) => ({ value: pack.name, label: pack.name, icon: Icon.library, count: pack.iconCount, description: `${pack.categories.length} use ${pack.categories.length === 1 ? "case" : "cases"} · Add to this pack` }))} />
-                  <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-app p-3 text-xs leading-relaxed" role="status">
-                    {d.matchingPack ? <Icon.check size={16} className="shrink-0 text-fg-accent" /> : <Icon.library size={16} className="shrink-0 text-fg-muted" />}
-                    <span>{d.matchingPack ? <><strong className="font-medium text-fg">Adding to {d.matchingPack.name}</strong><span className="mt-0.5 block text-fg-muted">{d.matchingPack.iconCount} icons · {d.matchingPack.categories.length} use {d.matchingPack.categories.length === 1 ? "case" : "cases"}. New folders join this pack; existing icons are skipped.</span></> : <><strong className="font-medium text-fg">{d.destinationName ? "A new pack in your library" : "Start a pack or continue one"}</strong><span className="mt-0.5 block text-fg-muted">Use the same pack name next time to add more use cases.</span></>}</span>
-                  </div>
-                </div>
-                <div>
-                  <Label aside="Required">Icon style</Label>
-                  <div role="radiogroup" aria-label="Icon style" className="grid grid-cols-2 gap-2.5">
-                    {(["Lined", "Filled"] as const).map((value) => <StyleCard key={value} value={value} active={d.style === value} onChoose={() => d.setStyle(value)} />)}
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-fg-muted">All icons in this import use this style. Add another style in a separate import, or change individual icons in review.</p>
-                </div>
-                <div className="rounded-[14px] border border-line p-4">
-                  <span className="flex items-center gap-2 text-xs font-medium"><Icon.shapes size={15} className="text-fg-accent" />Your folders set the use cases</span>
-                  <p className="mt-2 text-xs leading-relaxed text-fg-muted">Select folders such as Communication and Navigation. Their names become use cases you can rename at any time.</p>
-                  <p className="mt-3 break-words rounded-lg bg-tile px-3 py-2.5 text-xs"><span className="font-medium">{d.destinationName || "Basic Icons"}</span><span className="px-1.5 text-fg-subtle">/</span>Communication<span className="px-1.5 text-fg-subtle">/</span>Message</p>
-                </div>
-              </form>
-            ) : d.step === 1 ? (
-              <div className="space-y-5">
-                <div onDragOver={(event) => { event.preventDefault(); if (!busy) setDragging(true); }} onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false); }} onDrop={onDrop}
-                  className={cn("canvas-dots flex flex-col items-center rounded-2xl border px-4 py-10 text-center transition-colors duration-150", dragging ? "border-line-selected" : "border-line")}>
-                  <motion.span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-app text-fg-accent shadow-xs" animate={dragging && !reduced ? { y: -6, scale: 1.08 } : { y: 0, scale: 1 }} transition={band}>
-                    <Icon.importIcons size={22} />
-                  </motion.span>
-                  <p className="text-sm font-semibold">{dragging ? "Let go to add them" : "Drop your use-case folders here"}</p>
-                  <p className="mt-1 max-w-[360px] text-xs leading-relaxed text-fg-muted">Drop several folders together, or choose a folder and keep adding. Subfolders keep their own use-case names.</p>
-                  <p className="mt-2 text-[11px] text-fg-subtle">Up to 500 SVGs · 256 KB each · 10 MB total</p>
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    <Pressable tone="primary" onClick={() => folderInput.current?.click()} disabled={busy}><Icon.library size={14} />{d.files.length ? "Add another folder" : "Choose a folder"}</Pressable>
-                    <Pressable tone="outline" onClick={() => fileInput.current?.click()} disabled={busy}>Choose SVG files</Pressable>
-                  </div>
-                </div>
-                <input ref={fileInput} type="file" accept=".svg,image/svg+xml" multiple className="hidden" onChange={(e) => { void d.addFiles(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
-                <input ref={folderInput} type="file" multiple {...{ webkitdirectory: "", directory: "" }} className="hidden"
-                  onChange={(e) => { const svgs = Array.from(e.target.files ?? []).filter((f) => /\.svg$/i.test(f.name)); if (!svgs.length) d.setError("That folder contains no SVG files."); else void d.addFiles(svgs); e.target.value = ""; }} />
-                {d.files.length > 0 && <UseCaseGroups d={d} />}
-
-              </div>
-            ) : (
-              <div>
-                <div className="mb-5 space-y-4">
-                  <div role="status" className="flex items-start gap-3 rounded-xl border border-line bg-tile p-3.5 text-xs leading-relaxed">
-                    <Icon.library size={17} className="mt-0.5 shrink-0 text-fg-accent" />
-                    <div><p className="font-medium">{d.preview?.existingPack ? `Adding to ${d.preview.packName}` : `Creating ${d.preview?.packName}`}</p><p className="mt-0.5 text-fg-muted">{d.ready} {d.ready === 1 ? "file" : "files"} ready to add · {d.skipped} already imported · {d.issues} issues. Existing icons and saved motion are kept.</p></div>
-                  </div>
-                  <UseCaseGroups d={d} review />
-                </div>
-                <div className="mb-3 flex min-h-9 flex-wrap items-center justify-between gap-2">
-                  <Segmented size="sm" label="Filter the review" value={d.filter} onChange={d.setFilter}
-                    options={FILTERS.map((f) => ({ ...f, label: <span className="whitespace-nowrap">{f.label}{" "}<span className="ml-1.5 font-mono text-[10px] opacity-70">{f.value === "all" ? d.reviewed.length : f.value === "issues" ? d.issues : f.value === "skipped" ? d.skipped : d.uncategorized}</span></span> }))} />
-                  <span className="text-[11px] text-fg-muted">{d.dirty ? "You changed something. Update the preview to re-check it." : d.issues ? "Fix or remove the flagged files to import. Nothing is saved yet." : d.ready === 0 ? "These files are already in the pack. Add more folders or finish." : "Hover a new icon to play its motion. Pick one to edit it."}</span>
-                </div>
-                {d.rows.length === 0 ? (
-                  <p className="rounded-[14px] bg-tile px-6 py-10 text-center text-[13px] text-fg-muted">{d.files.length === 0 ? "No files left. Go back to add SVGs." : "Nothing in this filter."}</p>
-                ) : (
-                  <div className="op-grid" style={gridStyle}>
-                    {d.rows.map((file, index) => (
-                      <FileTile key={file.key} file={file} name={d.displayName(file)} paths={d.artwork[file.key]} selected={file.key === d.selectedKey} index={index}
-                        onSelect={() => { d.setSelectedKey(file.key); s.setSheetOpen(true); }} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </ScrollArea>
+      </div>
 
       {/* Footer: a status line on the left, the step's one main action on the right */}
-      <div className="flex h-14 shrink-0 items-center justify-end gap-3 border-t border-line px-5">
-        <span className="mr-auto hidden min-w-0 truncate pl-1 text-[11px] text-fg-muted lg:block">
-          {d.result ? "Imported icons are marked Auto until you review them." : "Nothing is saved until you press Import."}
+      <div className="flex h-14 shrink-0 items-center justify-end gap-2 border-t border-line px-5">
+        <span className="mr-auto flex min-w-0 items-center gap-2 truncate pl-1 text-[11px] text-fg-muted">
+          {reviewing && d.checking && <span className="text-fg-accent">{spinner(12)}</span>}
+          {d.result ? "Imported icons are marked Auto until you review them."
+            : !reviewing ? "Nothing is saved until you import."
+            : d.checking ? "Checking icons…"
+            : <span className="truncate"><span className="font-mono tabular-nums text-fg">{d.ready}</span> of {d.files.length} ready{d.issues > 0 && <span className="text-warning"> · {d.issues} left out</span>}{d.skipped > 0 && ` · ${d.skipped} already in pack`}</span>}
         </span>
         {d.result ? (
           <>
@@ -308,16 +324,11 @@ export function ImportCentre({ d, s, cols, railVisible, onOpenPack }: { d: Impor
             <Pressable tone="primary" onClick={() => onOpenPack(d.result!, "library")}>Open the pack<Icon.forward size={14} /></Pressable>
           </>
         ) : d.step === 0 ? (
-          <Pressable tone="primary" type="submit" form="op-import-details" disabled={!d.nameReady || !d.enabled}>Continue<Icon.forward size={14} /></Pressable>
-        ) : d.step === 1 || d.dirty ? (
-          <Pressable tone="primary" onClick={d.analyze} disabled={!d.files.length || busy || !d.enabled}>
-            <Swap id={busy ? "busy" : "idle"}>{busy ? <motion.span className="inline-flex" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}><Icon.replay size={14} /></motion.span> : <Icon.review size={14} />}</Swap>
-            {d.busy === "reading" ? "Reading files…" : d.busy === "preview" ? "Checking icons…" : d.step === 1 ? "Review icons" : "Update preview"}
-          </Pressable>
+          <Pressable tone="primary" onClick={() => d.goTo(1)} disabled={!d.files.length || !!d.busy}>Continue<Icon.forward size={14} /></Pressable>
         ) : (
-          <Pressable tone="primary" onClick={d.importPack} disabled={!d.files.length || d.issues > 0 || busy || !d.enabled}>
-            <Swap id={busy ? "busy" : "idle"}>{busy ? <motion.span className="inline-flex" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}><Icon.replay size={14} /></motion.span> : <Icon.importIcons size={14} />}</Swap>
-            {d.busy === "import" ? "Importing…" : d.ready ? `Add ${d.ready} ${d.ready === 1 ? "icon" : "icons"} to pack` : "Finish · all icons already imported"}
+          <Pressable tone="primary" onClick={d.importPack} disabled={!canImport}>
+            <Swap id={importing ? "busy" : "idle"}>{importing ? spinner() : <Icon.importIcons size={14} />}</Swap>
+            {importing ? "Importing…" : !d.nameReady ? "Name the pack" : d.ready || d.checking ? `Import ${d.ready || ""} ${d.ready === 1 ? "icon" : "icons"}` : "Nothing new to import"}
           </Pressable>
         )}
       </div>
@@ -395,13 +406,13 @@ function FileInspector({ d, file, source }: { d: ImportDraft; file: ImportPrevie
 /** Right module in Import: the selected file while reviewing, otherwise a running summary of the import. */
 export function ImportInspector({ d, onClose }: { d: ImportDraft; onClose?: () => void }) {
   const { band, reduced } = useSprings();
-  const file = !d.result && d.step === 2 ? d.selected : null;
+  const file = !d.result && d.step === 1 ? d.selected : null;
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className={cn("flex h-[52px] shrink-0 items-center justify-between border-b border-line pl-4", file || onClose ? "pr-2" : "pr-4")}>
         <span className="flex min-w-0 items-center gap-2 text-xs font-semibold">
           {file ? <Icon.tune size={14} className="shrink-0 text-fg-muted" /> : <Icon.info size={14} className="shrink-0 text-fg-muted" />}
-          <span className="truncate">{file ? "File details" : "This import"}</span>
+          <span className="truncate">{file ? "File details" : d.result ? "Imported" : "Pack setup"}</span>
         </span>
         <div className="flex items-center">
           {file && <Pressable iconOnly size="sm" className="max-lg:h-10 max-lg:w-10" aria-label="Back to the import summary" onClick={() => d.setSelectedKey(null)}><Icon.back size={15} /></Pressable>}
@@ -413,32 +424,47 @@ export function ImportInspector({ d, onClose }: { d: ImportDraft; onClose?: () =
           <motion.div key={file ? file.key : "summary"} initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={band}>
             {file && d.selectedSource ? <FileInspector d={d} file={file} source={d.selectedSource} /> : (
               <div className="space-y-5">
-                <div className="rounded-xl border border-line px-3.5 py-2.5">
-                  <Row label="Pack">{d.destinationName || <span className="font-normal text-fg-subtle">Not named yet</span>}</Row>
-                  <Row label="Goes into">{d.libraryId ? "Existing pack" : "A new pack"}</Row>
-                  <Row label="Icon style">{d.style}</Row>
-                  <Row label="Use cases">{d.groups.length || "None yet"}</Row>
-                  <Row label="Files">{d.files.length ? <Ticker value={d.files.length} /> : <span className="font-normal text-fg-subtle">None yet</span>}</Row>
-                  {d.step === 2 && !d.result && <>
-                    <Row label="Ready">{d.dirty ? "Preview out of date" : <Ticker value={d.ready} />}</Row>
-                    <Row label="Already imported">{d.skipped || "None"}</Row>
-                    <Row label="Issues">{d.issues ? <span className="text-warning">{d.issues}</span> : "None"}</Row>
-                    <Row label="Unsorted">{d.uncategorized || "None"}</Row>
-                  </>}
-                  {d.result && <Row label="Imported">{d.result.iconCount} icons</Row>}
-                </div>
-                <div>
-                  <Label>What importing does</Label>
-                  <ol className="space-y-3.5">
+                {!d.result && (
+                  <>
+                    <div>
+                      <Label aside={d.matchingPack ? <span className="text-fg-accent">Adds to this pack</span> : d.packName && !d.nameReady ? <span className="text-warning">Needs a name</span> : undefined}>Pack name</Label>
+                      <Combobox id="pack-name" aria-label="Icon pack name" maxLength={80} value={d.packName} onValueChange={d.setPackName} className={cn(field, "h-10")} placeholder="Taken from your folder" autoComplete="off" disabled={d.busy === "import"}
+                        options={d.uploadedPacks.map((pack) => ({ value: pack.name, label: pack.name, icon: Icon.library, count: pack.iconCount, description: "Add to this pack" }))} />
+                    </div>
+                    <div>
+                      <Label>Style</Label>
+                      <Segmented label="Icon style" className="flex w-full" value={d.style} onChange={d.setStyle}
+                        options={(["Lined", "Filled"] as const).map((v) => ({ value: v, label: v, disabled: d.busy === "import" }))} />
+                    </div>
+                    <div>
+                      <Label aside={d.matchingPack?.motionSkill ? "Remembered" : undefined}>Motion</Label>
+                      <Segmented label="Motion skill" className="flex w-full" value={d.motionSkill} onChange={d.setMotionSkill}
+                        options={MOTION_SKILL_IDS.map((id) => ({ value: id, label: MOTION_SKILLS[id].name, disabled: d.busy === "import" }))} />
+                      <p className="mt-2 text-[11px] leading-relaxed text-fg-muted">{MOTION_SKILLS[d.motionSkill].summary}</p>
+                    </div>
+                  </>
+                )}
+                {(d.files.length > 0 || d.result) && (
+                  <div className="rounded-xl border border-line px-3.5 py-2.5">
+                    <Row label="Goes into">{(d.result ? d.result.existingPack : !!d.libraryId) ? "Existing pack" : "A new pack"}</Row>
+                    <Row label="Use cases">{d.result ? d.result.categories.length : d.groups.length}</Row>
+                    {d.result ? <Row label="Imported">{d.result.variantCount} icons</Row> : <>
+                      <Row label="Ready">{d.checking ? <span className="font-normal text-fg-subtle">Checking…</span> : <Ticker value={d.ready} />}</Row>
+                      {d.issues > 0 && <Row label="Left out"><span className="text-warning">{d.issues}</span></Row>}
+                      {d.skipped > 0 && <Row label="Already in pack">{d.skipped}</Row>}
+                    </>}
+                  </div>
+                )}
+                {!d.files.length && !d.result && (
+                  <ol className="space-y-3 border-t border-line pt-5">
                     {HOW_IT_WORKS.map(({ icon: ItemIcon, title, text }) => (
-                      <li key={title} className="flex gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-accent-subtle text-fg-accent"><ItemIcon size={15} /></span>
-                        <span className="min-w-0"><span className="block text-xs font-medium">{title}</span><span className="mt-0.5 block text-xs leading-relaxed text-fg-muted">{text}</span></span>
+                      <li key={title} className="flex gap-2.5">
+                        <ItemIcon size={14} className="mt-0.5 shrink-0 text-fg-muted" />
+                        <span className="min-w-0"><span className="block text-xs font-medium">{title}</span><span className="mt-0.5 block text-[11px] leading-relaxed text-fg-muted">{text}</span></span>
                       </li>
                     ))}
                   </ol>
-                </div>
-                <p className="text-[11px] leading-relaxed text-fg-subtle">Files stay in this project. Importing adds to the library and leaves existing icons and saved motion as they are.</p>
+                )}
               </div>
             )}
           </motion.div>
